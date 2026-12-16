@@ -1,0 +1,117 @@
+archetype (adl_version=1.4; uid=ca4832a3-0bbc-4b0d-a475-57992a2b3c21)
+	openEHR-EHR-ADMIN_ENTRY.pregnancy_record.v0
+
+concept
+	[at0000]	-- Pregnancy record
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Operationele Data Catalogus (Claude)">
+				["organisation"] = <"ITCAdvies">
+			>
+			accreditation = <"Vastgesteld door Igor Schoonbrood op 2026-11-19">
+		>
+	>
+description
+	original_author = <
+		["name"] = <"Operationele Data Catalogus">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-11-19">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record one pregnancy (the maternal record) in the record of the mother as an entry of its own, with the identification and the period and status of the pregnancy as an episode of care.">
+			use = <"Use in the record of the mother for each pregnancy (decision K4: one EHR FOLDER per pregnancy), with the pregnancy as episode of care (identifiers, name, start and end, status, care providers) in the CLUSTER.pregnancy_episode slot. Data of the pregnancy refer to the same identification.">
+			keywords = <"pregnancy", "maternal record", "episode of care", "obstetrics">
+			misuse = <"Not to be used for the clinical data of the pregnancy itself (use the pregnancy and birth archetypes) or for other episodes of care than a pregnancy.">
+			copyright = <"© ITCAdvies">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Eén zwangerschap (het zwangerschapsdossier) vastleggen in het dossier van de moeder als eigen entry, met de identificatie en de periode en status van de zwangerschap als zorgepisode.">
+			use = <"Gebruiken in het dossier van de moeder voor elke zwangerschap (besluit K4: een EHR-FOLDER per zwangerschap), met de zwangerschap als zorgepisode (nummers, naam, begin en einde, status, zorgverleners) in het slot CLUSTER.pregnancy_episode. Gegevens van de zwangerschap verwijzen naar dezelfde identificatie.">
+			keywords = <"zwangerschap", "zwangerschapsdossier", "zorgepisode", "verloskunde">
+			misuse = <"Niet gebruiken voor de klinische gegevens van de zwangerschap zelf (gebruik de archetypes voor zwangerschap en bevalling) of voor andere zorgepisodes dan een zwangerschap.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["references"] = <"Nictiz Geboortezorg 4.0.0-beta.2, Perinatale Dataset (PWD) 3.2, concept Zwangerschapsdossier (bc-MaternalRecord, an EpisodeOfCare in FHIR). Usecase Geboortezorg of the Operationele Data Catalogus (19-11-2026): an entry so that the pregnancy can be exchanged via openFHIR (a composition without content cannot be translated).">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	ADMIN_ENTRY[at0000] matches {	-- Pregnancy record
+		data matches {
+			ITEM_TREE[at0001] matches {	-- Tree
+				items cardinality matches {1..*; unordered} matches {
+					allow_archetype CLUSTER[at0002] occurrences matches {1..1} matches {	-- Pregnancy episode
+						include
+							archetype_id/value matches {/openEHR-EHR-CLUSTER\.pregnancy_episode(-[a-zA-Z0-9_]+)*\.v0/}
+					}
+					ELEMENT[at0003] occurrences matches {0..1} matches {	-- Comment
+						value matches {
+							DV_TEXT matches {*}
+						}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	terminologies_available = <"SNOMED-CT", ...>
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Pregnancy record">
+					description = <"One pregnancy (the maternal record), in the record of the mother.">
+				>
+				["at0001"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Pregnancy episode">
+					description = <"The pregnancy as episode of care (identifiers, name, period, status, care providers).">
+				>
+				["at0003"] = <
+					text = <"Comment">
+					description = <"Additional narrative about the pregnancy record not captured in other fields.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Zwangerschapsdossier">
+					description = <"Eén zwangerschap (het zwangerschapsdossier), in het dossier van de moeder.">
+				>
+				["at0001"] = <
+					text = <"Boom">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Zwangerschapsepisode">
+					description = <"De zwangerschap als zorgepisode (nummers, naam, periode, status, zorgverleners).">
+				>
+				["at0003"] = <
+					text = <"Toelichting">
+					description = <"Aanvullende tekst over het zwangerschapsdossier die niet in andere velden past.">
+				>
+			>
+		>
+	>

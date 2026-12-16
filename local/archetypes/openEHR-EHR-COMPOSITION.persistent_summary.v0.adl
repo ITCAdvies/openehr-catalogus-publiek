@@ -1,0 +1,149 @@
+archetype (adl_version=1.4; uid=5990f26d-3794-5d20-afcb-8deb0b39b48f)
+	openEHR-EHR-COMPOSITION.persistent_summary.v0
+
+concept
+	[at0000]	-- Persistent summary
+
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Operationele Data Catalogus (Claude)">
+				["organisation"] = <"ITCAdvies">
+			>
+			accreditation = <"Vastgesteld door Igor Schoonbrood op 2026-11-23">
+		>
+	>
+
+description
+	original_author = <
+		["name"] = <"Operationele Data Catalogus">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-11-23">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record ongoing health information of one kind about the subject of care as a persistent composition, maintained as a single source of truth over the patient's lifetime: either a list of items of which there can be several at the same time (such as problems, allergies, medical devices or wounds), or one ongoing state (such as education or ethnicity). Every change is a new version of that composition, so that both the current state and its history can be seen.">
+			use = <"Use as the root of a template for one data element whose content is an ongoing state rather than an event at one moment. The category is fixed at persistent (431), so that the kind of composition can be read from the template itself (regional policy framework, agreement AF-19 rule 3).
+
+One composition per kind of information per EHR (openEHR EHR IM, Persistent Compositions): for information of which there can be several at the same time, the composition is a list with one ENTRY per item (for example EVALUATION.problem_diagnosis.v1 or EVALUATION.adverse_reaction_risk.v2, occurring 0..*); for a single ongoing state it holds that one entry. A new item, or a change to an item (a new status, an end date, a correction), is committed as a new version of the same composition; the item is found again by the source key in the feeder_audit/originating_system_item_ids of its ENTRY. An item that no longer applies gets a status (for example inactive or resolved) rather than being removed, so that the list keeps its history; an item recorded in error is removed in a new version. Writers update the composition with If-Match on the version they read, and read again when it was changed in the meantime.
+
+The context describes the registration of the current version, not the clinical session in which the state arose: start_time is when this version was recorded, composer is who recorded it, and the time at which the state began belongs in the ENTRY (for example Date/time of onset). Because a persistent composition is updated by different people over time, the provider and participations of each ENTRY record who is responsible for that entry (agreement AF-03); the composition context only says who recorded the latest version.
+
+Relation to CLUSTER.regional_context.v0: in other_context the regional context cluster always comes first, exactly as in every event template (COMPOSITION.encounter.v1), with the department, the encounter, the care pathway, the provenance of the observation time and the enrichment status (agreement AF-08). This archetype only sets the kind of composition and holds the content; it adds no regional data of its own, and the regional context cluster does not determine the category. Because both are in the same place in every template, one query on the regional context works across event and persistent templates. Other context clusters that belong to the registration come after it (for example CLUSTER.pregnancy_episode.v0 or CLUSTER.fetus_identifier.v0).">
+			keywords = <"persistent", "ongoing state", "summary", "problem", "alert", "allergy", "device", "wound", "pregnancy", "version">
+			misuse = <"Not for an event at one moment, such as a measurement, a consultation, a procedure, a score or a completed questionnaire: use an event composition such as COMPOSITION.encounter.v1.
+
+Not for a summary of the health record at one point in time (a snapshot or transfer of care): use COMPOSITION.health_summary.v1 or COMPOSITION.transfer_summary.v1, which are events.
+
+Not for agreements about future care, such as treatment limits, treatment wishes or an advance directive: use COMPOSITION.advance_care.v0 from the international CKM.
+
+Not for information of different kinds in one composition (for example problems and allergies together): each kind has its own template and its own composition.
+
+Do not create a second composition of the same kind for the same patient, and do not register a change to an existing item as a new composition: that creates a second record of the same state, and it can no longer be seen which one applies. Add or change the item in a new version of the existing composition instead.
+
+Not for the regional context of the registration (department, encounter, care pathway, provenance of the observation time): that belongs in CLUSTER.regional_context.v0 in other_context. Not for clinical content in the context.">
+			copyright = <"© ITCAdvies">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Om lopende gegevens van één soort over de gezondheid van de patiënt vast te leggen als persistente compositie, bijgehouden als één bron van waarheid over het hele leven van de patiënt: ofwel een lijst van gegevens waarvan er meer tegelijk kunnen zijn (zoals problemen, allergieën, medische hulpmiddelen of wonden), ofwel één lopende stand (zoals opleiding of herkomst). Elke wijziging is een nieuwe versie van die compositie, zodat zowel de actuele stand als de historie te zien is.">
+			use = <"Gebruik als wortel van een template voor één data-element waarvan de inhoud een lopende stand is en geen gebeurtenis op één moment. De categorie ligt vast op persistent (431), zodat het soort compositie uit de template zelf te lezen is (regionaal beleidskader, afspraak AF-19 regel 3).
+
+Eén compositie per soort gegeven per EHR (openEHR EHR IM, Persistent Compositions): bij gegevens waarvan er meer tegelijk kunnen zijn, is de compositie een lijst met één ENTRY per gegeven (bijvoorbeeld EVALUATION.problem_diagnosis.v1 of EVALUATION.adverse_reaction_risk.v2, 0..*); bij één lopende stand bevat hij die ene entry. Een nieuw gegeven, of een wijziging van een gegeven (nieuwe status, einddatum, correctie), wordt een nieuwe versie van dezelfde compositie; het gegeven wordt teruggevonden op de bronsleutel in feeder_audit/originating_system_item_ids van zijn ENTRY. Een gegeven dat niet meer geldt, krijgt een status (bijvoorbeeld inactief of opgelost) in plaats van te verdwijnen, zodat de lijst zijn historie houdt; een gegeven dat ten onrechte is vastgelegd, gaat eruit in een nieuwe versie. Schrijvers werken de compositie bij met If-Match op de versie die ze lazen, en lezen opnieuw als hij intussen is gewijzigd.
+
+De context beschrijft de registratie van de huidige versie, niet het zorgmoment waarin de stand ontstond: start_time is wanneer deze versie is vastgelegd, composer wie hem vastlegde, en het moment waarop de stand begon hoort in de ENTRY (bijvoorbeeld Datum/tijd van ontstaan). Omdat een persistente compositie in de loop van de tijd door verschillende mensen wordt bijgewerkt, legt de provider met de participaties van elke ENTRY vast wie voor die registratie verantwoordelijk is (afspraak AF-03); de context van de compositie zegt alleen wie de laatste versie vastlegde.
+
+Samenhang met CLUSTER.regional_context.v0: in other_context staat het regionale contextcluster altijd vooraan, precies zoals in elke event-template (COMPOSITION.encounter.v1), met de afdeling, het contactmoment, het zorgpad, de herkomst van de waarnemingstijd en de verrijkingsstatus (afspraak AF-08). Dit archetype bepaalt alleen het soort compositie en draagt de inhoud; het voegt zelf geen regionale gegevens toe, en het regionale contextcluster bepaalt de categorie niet. Omdat beide in elke template op dezelfde plek staan, werkt één bevraging op de regionale context over event- en persistente templates heen. Andere contextclusters die bij de registratie horen, komen erna (bijvoorbeeld CLUSTER.pregnancy_episode.v0 of CLUSTER.fetus_identifier.v0).">
+			keywords = <"persistent", "lopende stand", "samenvatting", "probleem", "alert", "allergie", "hulpmiddel", "wond", "zwangerschap", "versie">
+			misuse = <"Niet voor een gebeurtenis op één moment, zoals een meting, een consult, een verrichting, een score of een ingevulde vragenlijst: gebruik een event-compositie zoals COMPOSITION.encounter.v1.
+
+Niet voor een samenvatting van het dossier op één moment (een momentopname of overdracht): gebruik COMPOSITION.health_summary.v1 of COMPOSITION.transfer_summary.v1, die events zijn.
+
+Niet voor afspraken over toekomstige zorg, zoals behandelgrenzen, behandelwensen of een wilsverklaring: gebruik COMPOSITION.advance_care.v0 uit de internationale CKM.
+
+Niet voor gegevens van verschillende soorten in één compositie (bijvoorbeeld problemen en allergieën samen): elke soort heeft een eigen template en een eigen compositie.
+
+Maak voor dezelfde patiënt geen tweede compositie van dezelfde soort, en leg een wijziging van een bestaand gegeven niet vast als nieuwe compositie: dan staat dezelfde stand er twee keer en is niet meer te zien welke geldt. Voeg het gegeven toe of wijzig het in een nieuwe versie van de bestaande compositie.
+
+Niet voor de regionale context van de registratie (afdeling, contactmoment, zorgpad, herkomst van de waarnemingstijd): die hoort in CLUSTER.regional_context.v0 in other_context. Niet voor klinische inhoud in de context.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["references"] = <"Beleidskader v2.9, afspraken AF-19 regel 3 (soort compositie past bij het data-element), AF-03 (categorie expliciet; bij persistent de context per ENTRY) en AF-08 (één regionaal contextcluster, CLUSTER.regional_context.v0). Aanleiding: in de internationale CKM leggen COMPOSITION.health_summary.v1, problem_list.v2, adverse_reaction_list.v1 en medication_list.v1 de categorie event (433) vast; alleen advance_care.v0, therapeutic_precautions.v0 en care_plan.v0 zijn persistent (431), alle drie in ontwikkeling en elk voor één onderwerp. Plan: docs/plan-af19-persistent.md in de Operationele Data Catalogus. Kandidaat om voor te stellen aan openEHR International als algemene persistente compositie.">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	COMPOSITION[at0000] matches {	-- Persistent summary
+		category matches {
+			DV_CODED_TEXT matches {
+				defining_code matches {
+					[openehr::431]
+				}
+			}
+		}
+		context matches {
+			EVENT_CONTEXT matches {
+				other_context matches {
+					ITEM_TREE[at0001] matches {	-- Tree
+						items cardinality matches {0..*; unordered} matches {
+							allow_archetype CLUSTER[at0002] occurrences matches {0..*} matches {	-- Context
+								include
+									archetype_id/value matches {/.*/}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Persistent summary">
+					description = <"One ongoing item of health information about the subject of care, valid until revised; every change is a new version.">
+				>
+				["at0001"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Context">
+					description = <"Context of the registration of the current version, with CLUSTER.regional_context.v0 first.">
+					comment = <"For example: the regional context cluster (department, encounter, care pathway), followed by context clusters that belong to the registration, such as a pregnancy episode.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Persistente samenvatting">
+					description = <"Eén lopend gegeven over de gezondheid van de patiënt, geldig totdat het wordt herzien; elke wijziging is een nieuwe versie.">
+				>
+				["at0001"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Context">
+					description = <"Context van de registratie van de huidige versie, met CLUSTER.regional_context.v0 vooraan.">
+				>
+			>
+		>
+	>

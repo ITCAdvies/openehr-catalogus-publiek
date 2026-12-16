@@ -1,0 +1,947 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="openEHR/v1/Template">
+	<id>47c576f8-efe5-5945-b793-87fdf6b8e69c</id>
+	<name>ITCAdvies Geboortezorg - Childbirth.v12</name>
+	<description>
+		<original_author>
+			<item><key>name</key><value>Operationele Data Catalogus</value></item>
+			<item><key>organisation</key><value>ITCAdvies</value></item>
+			<item><key>email</key><value>igor.schoonbrood@itcadvies.nl</value></item>
+		</original_author>
+		<lifecycle_state>Initial</lifecycle_state>
+		<details>
+			<purpose>The course of labour for the mother: uterine activity, vaginal examination, CTG, the birth and assistance at birth, blood loss and perineum, procedures, administered medication and vital signs.</purpose>
+			<keywords>
+				<item>Childbirth</item>
+				<item>Geboortezorg</item>
+				<item>Process template</item>
+				<item>Usecase template</item>
+				<item>ITCAdvies</item>
+				<item>Operational Data Catalogue</item>
+			</keywords>
+			<use>Process template of the use case Geboortezorg (Labour and delivery), composed by the Data Catalogue (ITCAdvies) from the templates of the data elements Uterine activity, Vaginal examination, Fetal monitoring (CTG), Childbirth, Assistance at birth, Blood loss at birth, Perineum after birth, Procedure, MedicationAdministration, Blood pressure, Pulse rate, Body temperature. Each data element is an optional section; within it the paths equal those of the template of the data element. Open item (licence, still to be done): route of administration according to the G-Standaard. Dutch MP9 2.0.0 codes the route with the G-Standaard table of routes (OID 2.16.840.1.113883.2.4.4.9, Z-Index/KNMP); this proof of concept uses EDQM Standard Terms (EEHRxF), so the HL7 validator reports the route as not in the MP9 value set. This can be solved with the hospital's G-Standaard licence (the hospital pharmacy's Z-Index subscription): add the table as a code list, allow the G-Standaard code next to EDQM in the template, and send both codes in FHIR (G-Standaard for MP9, EDQM for the EHDS). It is not allowed in the proof of concept: the table is licensed by Z-Index/KNMP and the proof-of-concept environment has no licence; the codes may not be copied from other sources either. (Building blocks: MedicationAdministration.) Building blocks (data element templates, taken over unchanged): Uterine activity (nl.itcadvies::openEHR-EHR-COMPOSITION.uterine_activity.v1.0.0); Vaginal examination (nl.itcadvies::openEHR-EHR-COMPOSITION.vaginal_examination.v2.0.0); Fetal monitoring (CTG) (nl.itcadvies::openEHR-EHR-COMPOSITION.fetal_monitoring_ctg.v1.1.0); Childbirth (nl.itcadvies::openEHR-EHR-COMPOSITION.childbirth.v1.0.1); Assistance at birth (nl.itcadvies::openEHR-EHR-COMPOSITION.assistance_at_birth.v1.0.0); Blood loss at birth (nl.itcadvies::openEHR-EHR-COMPOSITION.blood_loss_at_birth.v1.0.0); Perineum after birth (nl.itcadvies::openEHR-EHR-COMPOSITION.perineum_after_birth.v2.0.0); Procedure (nl.itcadvies::openEHR-EHR-COMPOSITION.procedure.v1.3.0); MedicationAdministration (nl.itcadvies::openEHR-EHR-COMPOSITION.medication_administration.v3.2.0); Blood pressure (nl.itcadvies::openEHR-EHR-COMPOSITION.blood_pressure.v1.1.0); Pulse rate (nl.itcadvies::openEHR-EHR-COMPOSITION.pulse_rate.v2.0.0); Body temperature (nl.itcadvies::openEHR-EHR-COMPOSITION.body_temperature.v2.0.0). This use case does not narrow them.</use>
+			<misuse>Not for data outside this process step; for a single data element use the template of that data element.</misuse>
+			<copyright>© ITCAdvies</copyright>
+		</details>
+		<other_details>
+			<item><key>custodian_organisation</key><value>ITCAdvies</value></item>
+			<item><key>original_namespace</key><value>nl.itcadvies</value></item>
+			<item><key>original_publisher</key><value>ITCAdvies</value></item>
+			<item><key>custodian_namespace</key><value>nl.itcadvies</value></item>
+			<item><key>licence</key><value>This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</value></item>
+			<item><key>references</key><value>Use case Geboortezorg in the Data Catalogue, proof of concept by ITCAdvies; process step: Labour and delivery; building blocks: the templates of the data elements Uterine activity, Vaginal examination, Fetal monitoring (CTG), Childbirth, Assistance at birth, Blood loss at birth, Perineum after birth, Procedure, MedicationAdministration, Blood pressure, Pulse rate, Body temperature; Regional CDR Standards Framework (ITCAdvies), agreements AF-35 and AF-48.</value></item>
+			<item><key>purpose_nl</key><value>Het verloop van de baring bij de moeder: weeënactiviteit, vaginaal toucher, CTG, de bevalling en de partusassistentie, bloedverlies en perineum, verrichtingen, toegediende medicatie en de vitale functies.</value></item>
+			<item><key>use_nl</key><value>Procestemplate van de usecase Geboortezorg (Baring en partus), door de Operationele Data Catalogus (ITCAdvies) samengesteld uit de templates van de data-elementen Uterusactiviteit, Vaginaal toucher, Foetale monitoring (CTG), Bevalling, Partusassistentie, Bloedverlies bevalling, Perineum na bevalling, Verrichting, Medicatietoediening, Bloeddruk, Polsfrequentie, Lichaamstemperatuur. Elk data-element is een optionele sectie; daarbinnen zijn de paden gelijk aan die in de template van het data-element. Open punt (licentie, nog te doen): toedieningsweg volgens de G-Standaard. MP9 2.0.0 codeert de toedieningsweg met de G-Standaard-tabel Toedieningswegen (OID 2.16.840.1.113883.2.4.4.9, Z-Index/KNMP); deze PoC gebruikt de EDQM Standard Terms (EEHRxF), daarom meldt de HL7-validator bij MP9 dat de route niet in de waardelijst staat. Oplossen kan met de G-Standaard-licentie van het ziekenhuis (abonnement van de ziekenhuisapotheek bij Z-Index): de tabel Toedieningswegen als codelijst opnemen, in de template de G-Standaard-code naast EDQM toestaan en in FHIR beide codes meegeven (G-Standaard voor MP9, EDQM voor de EHDS). In de PoC mag dat niet: de tabel valt onder de licentie van Z-Index/KNMP en de PoC-omgeving heeft die licentie niet; de codes mogen er ook niet uit andere bronnen in worden overgenomen. (Bouwstenen: Medicatietoediening.) Bouwstenen (templates van de data-elementen, ongewijzigd overgenomen): Uterusactiviteit (nl.itcadvies::openEHR-EHR-COMPOSITION.uterine_activity.v1.0.0); Vaginaal toucher (nl.itcadvies::openEHR-EHR-COMPOSITION.vaginal_examination.v2.0.0); Foetale monitoring (CTG) (nl.itcadvies::openEHR-EHR-COMPOSITION.fetal_monitoring_ctg.v1.1.0); Bevalling (nl.itcadvies::openEHR-EHR-COMPOSITION.childbirth.v1.0.1); Partusassistentie (nl.itcadvies::openEHR-EHR-COMPOSITION.assistance_at_birth.v1.0.0); Bloedverlies bevalling (nl.itcadvies::openEHR-EHR-COMPOSITION.blood_loss_at_birth.v1.0.0); Perineum na bevalling (nl.itcadvies::openEHR-EHR-COMPOSITION.perineum_after_birth.v2.0.0); Verrichting (nl.itcadvies::openEHR-EHR-COMPOSITION.procedure.v1.3.0); Medicatietoediening (nl.itcadvies::openEHR-EHR-COMPOSITION.medication_administration.v3.2.0); Bloeddruk (nl.itcadvies::openEHR-EHR-COMPOSITION.blood_pressure.v1.1.0); Polsfrequentie (nl.itcadvies::openEHR-EHR-COMPOSITION.pulse_rate.v2.0.0); Lichaamstemperatuur (nl.itcadvies::openEHR-EHR-COMPOSITION.body_temperature.v2.0.0). Deze usecase perkt ze niet in.</value></item>
+			<item><key>misuse_nl</key><value>Niet voor gegevens buiten deze processtap; gebruik voor één data-element de template van dat data-element.</value></item>
+		</other_details>
+	</description>
+	<definition xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Uterine activity" max="1">
+			<Item xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.uterine_contractions.v0" path="/items" min="1" max="1">
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0012]/items[at0013]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0012]/items[at0035]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0015]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0024]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0037]" max="0" />
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.exam.v2" path="/protocol[at0027]/items" max="1">
+					<Rule path="/items[at0003]" max="0" />
+					<Rule path="/items[at0007]" max="0" />
+					<Rule path="/items[at0012]" max="0" />
+					<Rule path="/items[at0001]">
+						<constraint xsi:type="textConstraint">
+							<includedValues>SNOMED-CT::364277008::Contractietoestand van de uterus</includedValues>
+						</constraint>
+					</Rule>
+					<Rule path="/items[at0006]">
+						<constraint xsi:type="textConstraint" limitToList="false">
+							<includedValues>SNOMED-CT::289738001::Uteruscontracties normaal</includedValues>
+							<includedValues>SNOMED-CT::289701001::Uteruscontracties afwezig</includedValues>
+							<includedValues>SNOMED-CT::32644009::Braxton-Hicks-contracties</includedValues>
+							<includedValues>SNOMED-CT::34981006::Hypertone uterusdisfunctie</includedValues>
+						</constraint>
+					</Rule>
+				</Items>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Vaginal examination" max="1">
+			<Item xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.exam.v1" path="/items" min="1" max="1">
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0004]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0006]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0011]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/state[at0009]/items[at0013]" max="0" />
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.exam.v2" path="/data[at0001]/events[at0002]/data[at0003]/items" max="1">
+					<Rule path="/items[at0003]" max="0" />
+					<Rule path="/items[at0012]" max="0" />
+					<Rule path="/items[at0001]">
+						<constraint xsi:type="textConstraint">
+							<includedValues>SNOMED-CT::249021005::Portio (verstrijking)</includedValues>
+							<includedValues>SNOMED-CT::248920001::Positie portio</includedValues>
+							<includedValues>SNOMED-CT::289761004::Ontsluiting</includedValues>
+							<includedValues>SNOMED-CT::112074005::Vliezen</includedValues>
+							<includedValues>SNOMED-CT::364611006::Indaling (Hodge)</includedValues>
+							<includedValues>SNOMED-CT::364612004::Aard voorliggend deel</includedValues>
+							<includedValues>SNOMED-CT::364607000::Stand</includedValues>
+						</constraint>
+					</Rule>
+					<Rule path="/items[at0006]">
+						<constraint xsi:type="textConstraint" limitToList="false">
+							<includedValues>SNOMED-CT::278056007::Geen verstrijking</includedValues>
+							<includedValues>SNOMED-CT::278058008::Gedeeltelijke verstrijking</includedValues>
+							<includedValues>SNOMED-CT::19337000::Volledige verstrijking</includedValues>
+							<includedValues>SNOMED-CT::289783000::Portio centraal</includedValues>
+							<includedValues>SNOMED-CT::289784006::Portio posterieur</includedValues>
+							<includedValues>SNOMED-CT::289785007::Portio midposterieur</includedValues>
+							<includedValues>SNOMED-CT::289764007::Nog geen ontsluiting</includedValues>
+							<includedValues>SNOMED-CT::320003::Ontsluiting 1 cm</includedValues>
+							<includedValues>SNOMED-CT::58699001::Ontsluiting 2 cm</includedValues>
+							<includedValues>SNOMED-CT::23652008::Ontsluiting 3 cm</includedValues>
+							<includedValues>SNOMED-CT::43808007::Ontsluiting 4 cm</includedValues>
+							<includedValues>SNOMED-CT::23128002::Ontsluiting 5 cm</includedValues>
+							<includedValues>SNOMED-CT::66895001::Ontsluiting 6 cm</includedValues>
+							<includedValues>SNOMED-CT::74522004::Ontsluiting 7 cm</includedValues>
+							<includedValues>SNOMED-CT::39333005::Ontsluiting 8 cm</includedValues>
+							<includedValues>SNOMED-CT::62774004::Ontsluiting 9 cm</includedValues>
+							<includedValues>SNOMED-CT::62472004::Volledige ontsluiting</includedValues>
+							<includedValues>SNOMED-CT::46914009::Vliezen intact</includedValues>
+							<includedValues>SNOMED-CT::169734005::Vliezen spontaan gebroken</includedValues>
+							<includedValues>SNOMED-CT::237264000::Vliezen gebroken achter voorliggend deel</includedValues>
+							<includedValues>SNOMED-CT::289377000::Niveau -5</includedValues>
+							<includedValues>SNOMED-CT::62098001::Hoofd niet ingedaald</includedValues>
+							<includedValues>SNOMED-CT::289379002::Niveau -3</includedValues>
+							<includedValues>SNOMED-CT::157171000146107::Hodge 1</includedValues>
+							<includedValues>SNOMED-CT::289381000::Niveau -1</includedValues>
+							<includedValues>SNOMED-CT::157181000146109::Hodge 2</includedValues>
+							<includedValues>SNOMED-CT::289382007::Niveau 0</includedValues>
+							<includedValues>SNOMED-CT::157461000146106::Hodge 3</includedValues>
+							<includedValues>SNOMED-CT::289385009::Niveau +3</includedValues>
+							<includedValues>SNOMED-CT::157191000146106::Hodge 4</includedValues>
+							<includedValues>SNOMED-CT::289417008::Kleine fontanel palpabel</includedValues>
+							<includedValues>SNOMED-CT::289411009::Grote fontanel palpabel</includedValues>
+							<includedValues>SNOMED-CT::684711000146101::Kin palpabel</includedValues>
+							<includedValues>SNOMED-CT::289390007::Kruin palpabel</includedValues>
+							<includedValues>SNOMED-CT::289410005::Fontanel palpabel</includedValues>
+							<includedValues>SNOMED-CT::684721000146106::Sacrum palpabel</includedValues>
+							<includedValues>SNOMED-CT::289398000::Stuit palpabel</includedValues>
+							<includedValues>SNOMED-CT::684671000146102::Schouder palpabel</includedValues>
+							<includedValues>SNOMED-CT::684681000146100::Romp palpabel</includedValues>
+							<includedValues>SNOMED-CT::684691000146103::Heup palpabel</includedValues>
+							<includedValues>SNOMED-CT::289395002::Hand palpabel</includedValues>
+							<includedValues>SNOMED-CT::289396001::Voet palpabel</includedValues>
+							<includedValues>SNOMED-CT::249069008::Geen lichaamsdelen voelbaar</includedValues>
+							<includedValues>SNOMED-CT::90381008::Achterhoofd voor</includedValues>
+							<includedValues>SNOMED-CT::37235006::Achterhoofd achter</includedValues>
+							<includedValues>SNOMED-CT::11409005::Achterhoofd linksvoor</includedValues>
+							<includedValues>SNOMED-CT::31477000::Achterhoofd linksachter</includedValues>
+							<includedValues>SNOMED-CT::39889007::Achterhoofd rechtsvoor</includedValues>
+							<includedValues>SNOMED-CT::36547009::Achterhoofd rechtsachter</includedValues>
+							<includedValues>SNOMED-CT::18905000::Achterhoofd linksdwars</includedValues>
+							<includedValues>SNOMED-CT::37040008::Achterhoofd rechtsdwars</includedValues>
+							<includedValues>SNOMED-CT::46917002::Asynclitisme anterior</includedValues>
+							<includedValues>SNOMED-CT::90731001::Asynclitisme posterior</includedValues>
+							<includedValues>SNOMED-CT::79888005::Sacrum voor</includedValues>
+							<includedValues>SNOMED-CT::58261003::Sacrum achter</includedValues>
+							<includedValues>SNOMED-CT::64433002::Sacrum linksvoor</includedValues>
+							<includedValues>SNOMED-CT::2138000::Sacrum linksachter</includedValues>
+							<includedValues>SNOMED-CT::79643007::Sacrum rechtsvoor</includedValues>
+							<includedValues>SNOMED-CT::112073004::Sacrum rechtsachter</includedValues>
+							<includedValues>SNOMED-CT::54486001::Sacrum linksdwars</includedValues>
+							<includedValues>SNOMED-CT::89550007::Sacrum rechtsdwars</includedValues>
+						</constraint>
+					</Rule>
+				</Items>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.device.v1" path="/protocol[at0007]/items" max="1">
+					<Rule path="/items[at0002]" max="0" />
+					<Rule path="/items[at0004]" max="0" />
+					<Rule path="/items[at0005]" max="0" />
+					<Rule path="/items[at0006]" max="0" />
+					<Rule path="/items[at0007]" max="0" />
+					<Rule path="/items[at0008]" max="0" />
+					<Rule path="/items[at0020]" max="0" />
+					<Rule path="/items[at0021]" max="0" />
+					<Rule path="/items[at0022]" max="0" />
+					<Rule path="/items[at0023]" max="0" />
+					<Rule path="/items[at0024]" max="0" />
+					<Rule path="/items[at0025]" max="0" />
+				</Items>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Fetal monitoring (CTG)" max="1">
+			<Item xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.fetal_heart-monitoring.v0" path="/items" min="1" max="1">
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0.1]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0.2]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0.3]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0.4]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0.5]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0.6]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0.7]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0.8]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0.9]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0004]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/state[at0011]/items[at0012]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/state[at0011]/items[at0022]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0010]">
+					<constraint xsi:type="textConstraint" limitToList="false">
+						<includedValues>SNOMED-CT::289342000::Normaal CTG</includedValues>
+						<includedValues>SNOMED-CT::113601000146109::Suboptimaal CTG</includedValues>
+						<includedValues>SNOMED-CT::735205007::Afwijkend CTG</includedValues>
+						<includedValues>SNOMED-CT::113561000146109::Preterminaal CTG</includedValues>
+						<includedValues>SNOMED-CT::427565006::Afwezige variabiliteit</includedValues>
+						<includedValues>SNOMED-CT::289340008::Slechte variabiliteit</includedValues>
+						<includedValues>SNOMED-CT::289339006::Goede variabiliteit (vervallen code)</includedValues>
+						<includedValues>SNOMED-CT::1417866005::Goede variabiliteit</includedValues>
+						<includedValues>SNOMED-CT::426173002::Opvallende variabiliteit (vervallen code)</includedValues>
+						<includedValues>SNOMED-CT::1417868006::Opvallende variabiliteit</includedValues>
+						<includedValues>SNOMED-CT::251676007::Acceleraties aanwezig</includedValues>
+						<includedValues>SNOMED-CT::113551000146106::Ongecompliceerde deceleraties</includedValues>
+						<includedValues>SNOMED-CT::113541000146108::Gecompliceerde deceleraties</includedValues>
+						<includedValues>SNOMED-CT::421656001::Bradycardie (basisfrequentie)</includedValues>
+						<includedValues>SNOMED-CT::278084002::Normale basisfrequentie</includedValues>
+						<includedValues>SNOMED-CT::421348006::Tachycardie (basisfrequentie)</includedValues>
+						<includedValues>SNOMED-CT::289443009::Regelmatig hartritme</includedValues>
+						<includedValues>SNOMED-CT::289444003::Onregelmatig hartritme</includedValues>
+					</constraint>
+				</Rule>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.fetus_identifier.v0" path="/protocol[at0018]/items" max="1">
+					<Rule path="/items[at0002]" max="0" />
+					<Rule path="/items[at0003]" max="0" />
+				</Items>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Childbirth" max="1">
+			<Item xsi:type="ACTION" archetype_id="openEHR-EHR-ACTION.procedure.v1" path="/items" min="1" max="1">
+				<Rule path="/description[at0001]/items[at0006]" max="0" />
+				<Rule path="/description[at0001]/items[at0014]" max="0" />
+				<Rule path="/description[at0001]/items[at0048]" max="0" />
+				<Rule path="/description[at0001]/items[at0049]" max="0" />
+				<Rule path="/description[at0001]/items[at0058]" max="0" />
+				<Rule path="/description[at0001]/items[at0060]" max="0" />
+				<Rule path="/description[at0001]/items[at0061]" max="0" />
+				<Rule path="/description[at0001]/items[at0063]" max="0" />
+				<Rule path="/description[at0001]/items[at0065]" max="0" />
+				<Rule path="/description[at0001]/items[at0066]" max="0" />
+				<Rule path="/description[at0001]/items[at0067]" max="0" />
+				<Rule path="/description[at0001]/items[at0069]" max="0" />
+				<Rule path="/description[at0001]/items[at0070]" max="0" />
+				<Rule path="/description[at0001]/items[at0071]" max="0" />
+				<Rule path="/description[at0001]/items[at0072]" max="0" />
+				<Rule path="/description[at0001]/items[at0073]" max="0" />
+				<Rule path="/description[at0001]/items[at0074]" max="0" />
+				<Rule path="/protocol[at0053]/items[at0054]" max="0" />
+				<Rule path="/protocol[at0053]/items[at0056]" max="0" />
+				<Rule path="/description[at0001]/items[at0002]">
+					<constraint xsi:type="textConstraint" limitToList="false">
+						<includedValues>SNOMED-CT::65243006::Vaginaal onder begeleiding van een verloskundige</includedValues>
+						<includedValues>SNOMED-CT::289259007::Vaginaal onder begeleiding van de gynaecoloog</includedValues>
+						<includedValues>SNOMED-CT::11466000::Keizersnede</includedValues>
+						<includedValues>SNOMED-CT::1351339005::Klinische bevalling</includedValues>
+						<includedValues>SNOMED-CT::236973005::Bevalling, niet nader omschreven</includedValues>
+						<includedValues>SNOMED-CT::177141003::Electieve sectio caesarea</includedValues>
+						<includedValues>SNOMED-CT::177184002::Begeleiding van normale bevalling</includedValues>
+						<includedValues>SNOMED-CT::274130007::Spoedkeizersnede</includedValues>
+						<includedValues>SNOMED-CT::80771000146107::Primaire sectio caesarea (vervallen code)</includedValues>
+						<includedValues>SNOMED-CT::447972007::Medicamenteuze zwangerschapsafbreking met prostaglandine</includedValues>
+						<includedValues>SNOMED-CT::236990004::Postmortale keizersnede</includedValues>
+					</constraint>
+				</Rule>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.childbirth_details.v0" path="/protocol[at0053]/items" max="1">
+					<Rule path="/items[at0002]/items[at0044]">
+						<constraint xsi:type="textConstraint" limitToList="false">
+							<includedValues>SNOMED-CT::70028003::Hoofdligging (achterhoofdsligging)</includedValues>
+							<includedValues>SNOMED-CT::37235006::Achterhoofdsligging, achterhoofd achter</includedValues>
+							<includedValues>SNOMED-CT::90381008::Achterhoofdsligging, achterhoofd voor</includedValues>
+							<includedValues>SNOMED-CT::249071008::Achterhoofdsligging, achterhoofd dwars</includedValues>
+							<includedValues>SNOMED-CT::21882006::Aangezichtsligging</includedValues>
+							<includedValues>SNOMED-CT::8014007::Voorhoofdsligging</includedValues>
+							<includedValues>SNOMED-CT::73161006::Dwarsligging</includedValues>
+							<includedValues>SNOMED-CT::49168004::Volkomen stuitligging</includedValues>
+							<includedValues>SNOMED-CT::38049006::Half-onvolkomen stuitligging</includedValues>
+							<includedValues>SNOMED-CT::18559007::Onvolkomen stuitligging</includedValues>
+						</constraint>
+					</Rule>
+					<Rule path="/items[at0040]">
+						<constraint xsi:type="textConstraint" limitToList="false">
+							<includedValues>SNOMED-CT::84457005::Spontaan begin van de baring</includedValues>
+							<includedValues>SNOMED-CT::169734005::Spontaan breken van de vliezen</includedValues>
+							<includedValues>SNOMED-CT::236958009::Inleiding van de baring</includedValues>
+						</constraint>
+					</Rule>
+					<Rule path="/items[at0050]/items[at0052]">
+						<constraint xsi:type="textConstraint" limitToList="false">
+							<includedValues>SNOMED-CT::408819007::Op kracht van de moeder</includedValues>
+							<includedValues>SNOMED-CT::302384005::Controlled cord traction</includedValues>
+							<includedValues>SNOMED-CT::28233006::Manueel verwijderd</includedValues>
+							<includedValues>SNOMED-CT::149161000146109::Via sectio caesarea</includedValues>
+							<includedValues>SNOMED-CT::265640003::Handgreep van Credé</includedValues>
+						</constraint>
+					</Rule>
+					<Rule path="/items[at0050]/items[at0053]">
+						<constraint xsi:type="textConstraint" limitToList="false">
+							<includedValues>SNOMED-CT::249170006::Placenta compleet</includedValues>
+							<includedValues>SNOMED-CT::268479002::Placenta incompleet</includedValues>
+							<includedValues>SNOMED-CT::149151000146106::Compleetheid placenta onzeker</includedValues>
+						</constraint>
+					</Rule>
+					<Rule path="/items[at0050]/items[at0054]">
+						<constraint xsi:type="textConstraint" limitToList="false">
+							<includedValues>SNOMED-CT::249181009::Vliezen compleet</includedValues>
+							<includedValues>SNOMED-CT::249182002::Vliezen incompleet</includedValues>
+							<includedValues>SNOMED-CT::29751000146103::Compleetheid vliezen dubieus</includedValues>
+						</constraint>
+					</Rule>
+				</Items>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Assistance at birth" max="1">
+			<Item xsi:type="ACTION" archetype_id="openEHR-EHR-ACTION.service.v1" path="/items" min="1" max="1">
+				<Rule path="/description[at0001]/items[at0012]" max="0" />
+				<Rule path="/description[at0001]/items[at0013]" max="0" />
+				<Rule path="/description[at0001]/items[at0014]" max="0" />
+				<Rule path="/description[at0001]/items[at0021]" max="0" />
+				<Rule path="/description[at0001]/items[at0025]" max="0" />
+				<Rule path="/description[at0001]/items[at0032]" max="0" />
+				<Rule path="/protocol[at0015]/items[at0016]" max="0" />
+				<Rule path="/protocol[at0015]/items[at0018]" max="0" />
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.maternity_care_details.v0" path="/description[at0001]/items" max="1">
+					<Rule path="/items[at0001]" max="0" />
+					<Rule path="/items[at0002]" max="0" />
+					<Rule path="/items[at0003]" max="0" />
+				</Items>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Blood loss at birth" max="1">
+			<Item xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.fluid_output.v1" path="/items" min="1" max="1">
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0041]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0036]">
+					<constraint xsi:type="textConstraint">
+						<includedValues>SNOMED-CT::87612001::Bloed</includedValues>
+					</constraint>
+				</Rule>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Perineum after birth" max="1">
+			<Item xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.exam.v1" path="/items" min="1" max="1">
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0004]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0006]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0011]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/state[at0009]/items[at0013]" max="0" />
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.exam.v2" path="/data[at0001]/events[at0002]/data[at0003]/items" max="1">
+					<Rule path="/items[at0003]" max="0" />
+					<Rule path="/items[at0012]" max="0" />
+					<Rule path="/items[at0001]">
+						<constraint xsi:type="textConstraint">
+							<includedValues>SNOMED-CT::364297003::Perineum</includedValues>
+							<includedValues>SNOMED-CT::366252005::Anussfincter</includedValues>
+							<includedValues>SNOMED-CT::248842004::Vrouwelijke geslachtsorganen</includedValues>
+						</constraint>
+					</Rule>
+					<Rule path="/items[at0006]">
+						<constraint xsi:type="textConstraint" limitToList="false">
+							<includedValues>SNOMED-CT::289854007::Perineum intact</includedValues>
+							<includedValues>SNOMED-CT::57759005::Eerstegraads perineumruptuur</includedValues>
+							<includedValues>SNOMED-CT::6234006::Tweedegraads perineumruptuur</includedValues>
+							<includedValues>SNOMED-CT::10217006::Derdegraads perineumruptuur</includedValues>
+							<includedValues>SNOMED-CT::449807005::Derdegraads perineumruptuur type 3a</includedValues>
+							<includedValues>SNOMED-CT::449808000::Derdegraads perineumruptuur type 3b</includedValues>
+							<includedValues>SNOMED-CT::449809008::Derdegraads perineumruptuur type 3c</includedValues>
+							<includedValues>SNOMED-CT::399031001::Vierdegraads perineumruptuur</includedValues>
+							<includedValues>SNOMED-CT::286554000::Letsel van het perineum</includedValues>
+							<includedValues>SNOMED-CT::249641001::Anussfincter intact</includedValues>
+							<includedValues>SNOMED-CT::249642008::Anussfincter beschadigd</includedValues>
+							<includedValues>SNOMED-CT::159781000146100::Vaginawand normaal</includedValues>
+							<includedValues>SNOMED-CT::262935001::Laceratie vaginawand</includedValues>
+							<includedValues>SNOMED-CT::289829007::Cervix normaal</includedValues>
+							<includedValues>SNOMED-CT::237090005::Laceratie cervix</includedValues>
+							<includedValues>SNOMED-CT::289499007::Vulva normaal</includedValues>
+							<includedValues>SNOMED-CT::249221003::Laceratie labia</includedValues>
+							<includedValues>SNOMED-CT::289620008::Uterus normaal</includedValues>
+							<includedValues>SNOMED-CT::283963001::Laceratie uterus</includedValues>
+							<includedValues>SNOMED-CT::159771000146102::Urethra normaal</includedValues>
+							<includedValues>SNOMED-CT::283922007::Laceratie urethra</includedValues>
+						</constraint>
+					</Rule>
+				</Items>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.device.v1" path="/protocol[at0007]/items" max="1">
+					<Rule path="/items[at0002]" max="0" />
+					<Rule path="/items[at0004]" max="0" />
+					<Rule path="/items[at0005]" max="0" />
+					<Rule path="/items[at0006]" max="0" />
+					<Rule path="/items[at0007]" max="0" />
+					<Rule path="/items[at0008]" max="0" />
+					<Rule path="/items[at0020]" max="0" />
+					<Rule path="/items[at0021]" max="0" />
+					<Rule path="/items[at0022]" max="0" />
+					<Rule path="/items[at0023]" max="0" />
+					<Rule path="/items[at0024]" max="0" />
+					<Rule path="/items[at0025]" max="0" />
+				</Items>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Procedure" max="1">
+			<Item xsi:type="ACTION" archetype_id="openEHR-EHR-ACTION.procedure.v1" path="/items" min="1" max="1">
+				<Rule path="/description[at0001]/items[at0049]" max="0" />
+				<Rule path="/description[at0001]/items[at0058]" max="0" />
+				<Rule path="/description[at0001]/items[at0061]" max="0" />
+				<Rule path="/description[at0001]/items[at0063]" max="0" />
+				<Rule path="/description[at0001]/items[at0066]" max="0" />
+				<Rule path="/description[at0001]/items[at0069]" max="0" />
+				<Rule path="/description[at0001]/items[at0071]" max="0" />
+				<Rule path="/description[at0001]/items[at0072]" max="0" />
+				<Rule path="/description[at0001]/items[at0074]" max="0" />
+				<Rule path="/protocol[at0053]/items[at0054]" max="0" />
+				<Rule path="/protocol[at0053]/items[at0056]" max="0" />
+				<Rule path="/description[at0001]/items[at0002]">
+					<constraint xsi:type="textConstraint" limitToList="false">
+						<includedValues>SNOMED-CT::80146002::Appendectomie</includedValues>
+						<includedValues>SNOMED-CT::52734007::Totale heupprothese</includedValues>
+						<includedValues>SNOMED-CT::712470002::ERCP</includedValues>
+						<includedValues>SNOMED-CT::73761001::Coloscopie</includedValues>
+						<includedValues>SNOMED-CT::42238002::Proctoscopie</includedValues>
+						<includedValues>SNOMED-CT::24420007::Sigmoïdoscopie</includedValues>
+						<includedValues>SNOMED-CT::76009000::Oesofagogastroduodenoscopie (OGD)</includedValues>
+						<includedValues>SNOMED-CT::235147008::Enteroscopie</includedValues>
+						<includedValues>SNOMED-CT::41939004::Ileoscopie via stoma</includedValues>
+						<includedValues>SNOMED-CT::427595003::Videocapsule-endoscopie</includedValues>
+						<includedValues>SNOMED-CT::173422009::Tonsillectomie</includedValues>
+						<includedValues>SNOMED-CT::174392009::Drainage van perianaal abces</includedValues>
+						<includedValues>SNOMED-CT::302354002::Strictuurplastiek van de dunne darm</includedValues>
+						<includedValues>SNOMED-CT::276190007::Ileocoecale resectie</includedValues>
+						<includedValues>SNOMED-CT::26390003::Totale colectomie</includedValues>
+						<includedValues>SNOMED-CT::858579005::Proctocolectomie</includedValues>
+						<includedValues>SNOMED-CT::116859006::Transfusie van bloedproducten</includedValues>
+						<includedValues>SNOMED-CT::387713003::Operatie</includedValues>
+						<includedValues>SNOMED-CT::12658000::Operatie van vrouwelijk geslachtsorgaan</includedValues>
+						<includedValues>SNOMED-CT::68688001::Curettage</includedValues>
+						<includedValues>SNOMED-CT::11466000::Sectio caesarea</includedValues>
+						<includedValues>SNOMED-CT::28233006::Manueel verwijderen van achtergebleven placenta</includedValues>
+						<includedValues>SNOMED-CT::79876008::Operatie van uterus</includedValues>
+						<includedValues>SNOMED-CT::110469002::Conisatie</includedValues>
+						<includedValues>SNOMED-CT::120038005::Excisie van cervix uteri</includedValues>
+						<includedValues>SNOMED-CT::42010004::Uteriene myomectomie</includedValues>
+						<includedValues>SNOMED-CT::64887002::Operatie van ovarium</includedValues>
+						<includedValues>SNOMED-CT::112697007::Operatie van bewegingsapparaat</includedValues>
+						<includedValues>SNOMED-CT::609638001::Operatie van bekkenregio van romp</includedValues>
+						<includedValues>SNOMED-CT::21371007::Abdominale chirurgie</includedValues>
+						<includedValues>SNOMED-CT::86481000::Laparotomie</includedValues>
+						<includedValues>SNOMED-CT::177250006::Abdominoplastiek</includedValues>
+						<includedValues>SNOMED-CT::34853001::Operatie van darm</includedValues>
+						<includedValues>SNOMED-CT::392090004::Operatie van mamma</includedValues>
+						<includedValues>SNOMED-CT::175898006::Operatie van nier</includedValues>
+						<includedValues>SNOMED-CT::15463004::Operatie van schildklier</includedValues>
+						<includedValues>SNOMED-CT::64915003::Operatie van hart</includedValues>
+						<includedValues>SNOMED-CT::13119002::Operatie van bijnier</includedValues>
+						<includedValues>SNOMED-CT::16545005::Operatie van zenuwstelsel</includedValues>
+						<includedValues>SNOMED-CT::773261007::Verrichting betreffende voortplanting</includedValues>
+						<includedValues>SNOMED-CT::61285001::Ovulatie-inductie</includedValues>
+						<includedValues>SNOMED-CT::63487001::Kunstmatige bevruchting</includedValues>
+						<includedValues>SNOMED-CT::236896006::Kunstmatige inseminatie met sperma van donor</includedValues>
+						<includedValues>SNOMED-CT::265064001::Intra-uteriene inseminatie</includedValues>
+						<includedValues>SNOMED-CT::52637005::In-vitrofertilisatie</includedValues>
+						<includedValues>SNOMED-CT::425901007::Intracytoplasmatische sperma-injectie</includedValues>
+						<includedValues>SNOMED-CT::425866000::In-vitrofertilisatie met donoreicellen</includedValues>
+						<includedValues>SNOMED-CT::386639001::Afbreken van zwangerschap</includedValues>
+						<includedValues>SNOMED-CT::447972007::Medicamenteuze zwangerschapsafbreking met prostaglandine</includedValues>
+						<includedValues>SNOMED-CT::236990004::Postmortale keizersnede</includedValues>
+						<includedValues>SNOMED-CT::236959001::Induceren van cervicale rijping</includedValues>
+						<includedValues>SNOMED-CT::236960006::Strippen van vliezen</includedValues>
+						<includedValues>SNOMED-CT::425861005::Cervicale rijping met ballon</includedValues>
+						<includedValues>SNOMED-CT::236966000::Cervicale rijping met prostaglandine E2</includedValues>
+						<includedValues>SNOMED-CT::236958009::Inleiding van bevalling</includedValues>
+						<includedValues>SNOMED-CT::408818004::Inleiden van partus door kunstmatig breken van vliezen</includedValues>
+						<includedValues>SNOMED-CT::177135005::Inleiden van partus met oxytocine</includedValues>
+						<includedValues>SNOMED-CT::177136006::Inleiden van partus met prostaglandinen</includedValues>
+						<includedValues>SNOMED-CT::408816000::Kunstmatig breken van vliezen</includedValues>
+						<includedValues>SNOMED-CT::51597003::Vaginaal toucher</includedValues>
+						<includedValues>SNOMED-CT::85548006::Episiotomie</includedValues>
+						<includedValues>SNOMED-CT::1359940004::Defibulatie van labia minora tijdens tweede fase van partus voor faciliteren van vaginale verlossing</includedValues>
+						<includedValues>SNOMED-CT::114961000146100::Episiotomie mediolateraal links</includedValues>
+						<includedValues>SNOMED-CT::236992007::Episiotomie mediolateraal rechts</includedValues>
+						<includedValues>SNOMED-CT::1345224008::Mediane episiotomie</includedValues>
+						<includedValues>SNOMED-CT::278414003::Pijnbeleid</includedValues>
+						<includedValues>SNOMED-CT::18946005::Epidurale anesthesie</includedValues>
+						<includedValues>SNOMED-CT::231249005::Intrathecale anesthesie</includedValues>
+						<includedValues>SNOMED-CT::50697003::Algehele anesthesie</includedValues>
+						<includedValues>SNOMED-CT::144681000146108::Toedienen van morfinomimeticum</includedValues>
+						<includedValues>SNOMED-CT::426060003::Analgesie met lachgas en zuurstof durante partu</includedValues>
+						<includedValues>SNOMED-CT::229559001::Transcutane elektrische zenuwstimulatie</includedValues>
+						<includedValues>SNOMED-CT::144711000146107::Injectie met steriel water</includedValues>
+						<includedValues>SNOMED-CT::72641008::Toediening van sedativum</includedValues>
+						<includedValues>SNOMED-CT::237001001::Bijstimulatie durante partu</includedValues>
+						<includedValues>SNOMED-CT::49149002::Manuele postpartumexploratie van uterus</includedValues>
+						<includedValues>SNOMED-CT::18629005::Toediening van medicatie</includedValues>
+						<includedValues>SNOMED-CT::26799004::Hechten van perineum van vrouw</includedValues>
+						<includedValues>SNOMED-CT::29701000146104::Doorlopende intracutane hechting van huid</includedValues>
+						<includedValues>SNOMED-CT::29731000146109::Doorlopende transcutane hechting van huid</includedValues>
+						<includedValues>SNOMED-CT::29711000146102::Geknoopte intracutane hechting van huid</includedValues>
+						<includedValues>SNOMED-CT::29721000146107::Geknoopte transcutane hechting van huid</includedValues>
+						<includedValues>SNOMED-CT::870534008::Toedienen van humaan anti-D-immunoglobuline</includedValues>
+						<includedValues>SNOMED-CT::391906003::Hechten van huid</includedValues>
+						<includedValues>SNOMED-CT::32485007::Opname in ziekenhuis</includedValues>
+						<includedValues>SNOMED-CT::409073007::Voorlichting</includedValues>
+						<includedValues>SNOMED-CT::135892000::Voorlichten over antenatale zorg</includedValues>
+						<includedValues>SNOMED-CT::445283009::Aanbieden van voorlichtingsmateriaal</includedValues>
+						<includedValues>SNOMED-CT::386460002::Voorlichten van groep</includedValues>
+						<includedValues>SNOMED-CT::149821000146109::Counselen over prenatale screening en diagnostiek</includedValues>
+						<includedValues>SNOMED-CT::39343008::Vaccinatie tegen kinkhoest</includedValues>
+						<includedValues>SNOMED-CT::386053000::Beoordeling</includedValues>
+						<includedValues>SNOMED-CT::396550006::Bloedonderzoek</includedValues>
+						<includedValues>SNOMED-CT::167217005::Onderzoek van urine</includedValues>
+						<includedValues>SNOMED-CT::440090009::Bepalen van zwangerschap-geassocieerd plasma-eiwit-A</includedValues>
+						<includedValues>SNOMED-CT::268445003::Obstetrische echografie</includedValues>
+						<includedValues>SNOMED-CT::711490008::Foetale Doppler-echocardiografie</includedValues>
+						<includedValues>SNOMED-CT::241491007::Echografie van foetus</includedValues>
+						<includedValues>SNOMED-CT::34536000::Vruchtwaterpunctie</includedValues>
+						<includedValues>SNOMED-CT::303720006::Chorionvlokkenbiopsie</includedValues>
+						<includedValues>SNOMED-CT::386637004::Obstetrische verrichting</includedValues>
+						<includedValues>SNOMED-CT::163497009::Obstetrische beoordeling</includedValues>
+						<includedValues>SNOMED-CT::18114009::Prenataal onderzoek en zorg voor moeder</includedValues>
+						<includedValues>SNOMED-CT::386638009::Obstetrische operatie</includedValues>
+						<includedValues>SNOMED-CT::177118006::Operatie van uterus gravidus</includedValues>
+						<includedValues>SNOMED-CT::236949002::Operatie van placenta</includedValues>
+						<includedValues>SNOMED-CT::265636007::Cerclage van cervix uteri</includedValues>
+						<includedValues>SNOMED-CT::46681009::Cerclage van cervix uteri tijdens zwangerschap met abdominale benadering</includedValues>
+						<includedValues>SNOMED-CT::90442009::Cerclage van cervix uteri tijdens zwangerschap met vaginale benadering</includedValues>
+						<includedValues>SNOMED-CT::285409006::Medicamenteuze zwangerschapsafbreking</includedValues>
+						<includedValues>SNOMED-CT::302375005::Operatieve zwangerschapsafbreking</includedValues>
+						<includedValues>SNOMED-CT::1373789005::Verwijderen van zwangerschapsproduct van ectopische zwangerschap</includedValues>
+						<includedValues>SNOMED-CT::265642006::Obstetrisch monitoren</includedValues>
+						<includedValues>SNOMED-CT::252948004::Cardiotocografische bewaking antepartum</includedValues>
+						<includedValues>SNOMED-CT::398143009::Monitoren van weeën</includedValues>
+						<includedValues>SNOMED-CT::140841000146105::Medicamenteuze evacuatie van achtergebleven zwangerschapsproduct na miskraam</includedValues>
+						<includedValues>SNOMED-CT::81681000146108::Curettage van endometrium na spontane abortus</includedValues>
+						<includedValues>SNOMED-CT::71281000146104::Hysteroscopisch verwijderen van rest na spontane abortus</includedValues>
+						<includedValues>SNOMED-CT::177112007::Therapeutische amniodrainage</includedValues>
+						<includedValues>SNOMED-CT::45372001::Inbrengen van steunpessarium in vagina</includedValues>
+						<includedValues>SNOMED-CT::281789004::Antibiotische therapie</includedValues>
+						<includedValues>SNOMED-CT::103747003::Tocolyse</includedValues>
+						<includedValues>SNOMED-CT::432054008::Intraveneus toedienen van medicatie via infuus</includedValues>
+						<includedValues>SNOMED-CT::410175003::Dieetmanagement</includedValues>
+						<includedValues>SNOMED-CT::182777000::Monitoren van patiënt</includedValues>
+						<includedValues>SNOMED-CT::235419001::Inbrengen van gastro-intestinale sonde</includedValues>
+						<includedValues>SNOMED-CT::230114001::Toedienen van voeding via centraal veneuze katheter</includedValues>
+						<includedValues>SNOMED-CT::386811000::Verrichting op foetus</includedValues>
+						<includedValues>SNOMED-CT::386809009::Operatie van foetus</includedValues>
+						<includedValues>SNOMED-CT::387678005::Uitwendige versie van foetus</includedValues>
+						<includedValues>SNOMED-CT::45460008::Intra-uteriene transfusie</includedValues>
+						<includedValues>SNOMED-CT::265633004::Selectieve destructie van foetus</includedValues>
+						<includedValues>SNOMED-CT::281568006::Monitoren van foetale hart</includedValues>
+						<includedValues>SNOMED-CT::110465008::Klinisch wetenschappelijk onderzoek</includedValues>
+						<includedValues>SNOMED-CT::252957005::Gehoortest bij kind</includedValues>
+						<includedValues>SNOMED-CT::77262006::Hielprik</includedValues>
+						<includedValues>SNOMED-CT::1263932002::Voorlichting over veilig slapen</includedValues>
+						<includedValues>SNOMED-CT::118791000146100::Voorlichting over toedienen van vitamine D</includedValues>
+						<includedValues>SNOMED-CT::150811000119101::Voorlichting over anticonceptie</includedValues>
+						<includedValues>SNOMED-CT::122462000::Drainage</includedValues>
+						<includedValues>SNOMED-CT::65801008::Resectie (excisie)</includedValues>
+						<includedValues>SNOMED-CT::275018007::Operatie van anale fistel</includedValues>
+						<includedValues>SNOMED-CT::1805005::Opheffen van stoma</includedValues>
+					</constraint>
+				</Rule>
+				<Rule path="/description[at0001]/items[at0006]">
+					<constraint xsi:type="textConstraint" limitToList="false">
+						<includedValues>SNOMED-CT::51111000087102::Conversie naar laparotomie</includedValues>
+						<includedValues>SNOMED-CT::236085004::Naadlekkage</includedValues>
+						<includedValues>SNOMED-CT::58126003::Wondinfectie</includedValues>
+						<includedValues>SNOMED-CT::439127006::Trombose</includedValues>
+						<includedValues>SNOMED-CT::2471009::Postoperatief intra-abdominaal abces</includedValues>
+						<includedValues>SNOMED-CT::110265006::Nabloeding</includedValues>
+					</constraint>
+				</Rule>
+				<Rule path="/description[at0001]/items[at0065]">
+					<constraint xsi:type="textConstraint" limitToList="false">
+						<includedValues>SNOMED-CT::129236007::Open</includedValues>
+						<includedValues>SNOMED-CT::73632009::Laparoscopisch</includedValues>
+						<includedValues>SNOMED-CT::6706003::Transrectaal</includedValues>
+						<includedValues>SNOMED-CT::129223007::Transanaal</includedValues>
+						<includedValues>SNOMED-CT::103388001::Percutaan</includedValues>
+						<includedValues>SNOMED-CT::711364006::Robotgeassisteerd</includedValues>
+					</constraint>
+				</Rule>
+				<Rule path="/description[at0001]/items[at0070]">
+					<constraint xsi:type="textConstraint" limitToList="false">
+						<includedValues>SNOMED-CT::257552002::Actieve inflammatie</includedValues>
+						<includedValues>SNOMED-CT::236104004::Stenose van de naad (anastomose)</includedValues>
+						<includedValues>SNOMED-CT::8543007::Stenose van colon</includedValues>
+						<includedValues>SNOMED-CT::1162577003::Stenose van dunne darm</includedValues>
+						<includedValues>SNOMED-CT::710572000::Ileus</includedValues>
+						<includedValues>SNOMED-CT::56905009::Intestinale perforatie</includedValues>
+						<includedValues>SNOMED-CT::128477000::Intestinaal abces</includedValues>
+						<includedValues>SNOMED-CT::82127005::Perianaal abces</includedValues>
+						<includedValues>SNOMED-CT::58103005::Perianale fistel</includedValues>
+						<includedValues>SNOMED-CT::74474003::Bloeding van tractus digestivus</includedValues>
+						<includedValues>SNOMED-CT::128600008::Acute ernstige colitis</includedValues>
+						<includedValues>SNOMED-CT::428905002::Maligne neoplasma</includedValues>
+						<includedValues>SNOMED-CT::308870004::Dysplasie (colon)</includedValues>
+						<includedValues>SNOMED-CT::1805005::Herstel continuïteit (stoma opheffen)</includedValues>
+						<includedValues>SNOMED-CT::70190001::Adhesies</includedValues>
+					</constraint>
+				</Rule>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.anatomical_location.v1" path="/description[at0001]/items" max="1">
+					<Rule path="/items[at0023]" max="0" />
+					<Rule path="/items[at0055]" max="0" />
+					<Rule path="/items[at0064]" max="0" />
+					<Rule path="/items[at0065]" max="0" />
+					<Rule path="/items[at0001]">
+						<constraint xsi:type="textConstraint" limitToList="false">
+							<includedValues>SNOMED-CT::80891009::Hart</includedValues>
+							<includedValues>SNOMED-CT::39607008::Long</includedValues>
+							<includedValues>SNOMED-CT::10200004::Lever</includedValues>
+							<includedValues>SNOMED-CT::64033007::Nier</includedValues>
+							<includedValues>SNOMED-CT::12738006::Hersenen</includedValues>
+							<includedValues>SNOMED-CT::69536005::Hoofd</includedValues>
+							<includedValues>SNOMED-CT::45048000::Hals</includedValues>
+							<includedValues>SNOMED-CT::51185008::Thorax</includedValues>
+							<includedValues>SNOMED-CT::818983003::Buik</includedValues>
+							<includedValues>SNOMED-CT::77568009::Rug</includedValues>
+							<includedValues>SNOMED-CT::421060004::Wervelkolom</includedValues>
+							<includedValues>SNOMED-CT::76752008::Borst (mamma)</includedValues>
+							<includedValues>SNOMED-CT::69695003::Maag</includedValues>
+							<includedValues>SNOMED-CT::71854001::Colon</includedValues>
+							<includedValues>SNOMED-CT::32849002::Slokdarm</includedValues>
+							<includedValues>SNOMED-CT::15776009::Alvleesklier</includedValues>
+							<includedValues>SNOMED-CT::28231008::Galblaas</includedValues>
+							<includedValues>SNOMED-CT::89837001::Urineblaas</includedValues>
+							<includedValues>SNOMED-CT::41216001::Prostaat</includedValues>
+							<includedValues>SNOMED-CT::35039007::Baarmoeder</includedValues>
+							<includedValues>SNOMED-CT::69748006::Schildklier</includedValues>
+							<includedValues>SNOMED-CT::39937001::Huid</includedValues>
+							<includedValues>SNOMED-CT::81745001::Oog</includedValues>
+							<includedValues>SNOMED-CT::117590005::Oor</includedValues>
+							<includedValues>SNOMED-CT::16982005::Schouder</includedValues>
+							<includedValues>SNOMED-CT::72696002::Knie</includedValues>
+							<includedValues>SNOMED-CT::24136001::Heupgewricht</includedValues>
+							<includedValues>SNOMED-CT::85562004::Hand</includedValues>
+							<includedValues>SNOMED-CT::56459004::Voet</includedValues>
+							<includedValues>SNOMED-CT::38848004::Duodenum</includedValues>
+							<includedValues>SNOMED-CT::21306003::Jejunum</includedValues>
+							<includedValues>SNOMED-CT::34516001::Ileum</includedValues>
+							<includedValues>SNOMED-CT::85774003::Terminaal ileum</includedValues>
+							<includedValues>SNOMED-CT::32713005::Caecum</includedValues>
+							<includedValues>SNOMED-CT::9040008::Colon ascendens</includedValues>
+							<includedValues>SNOMED-CT::485005::Colon transversum</includedValues>
+							<includedValues>SNOMED-CT::32622004::Colon descendens</includedValues>
+							<includedValues>SNOMED-CT::60184004::Sigmoïd</includedValues>
+							<includedValues>SNOMED-CT::34402009::Rectum</includedValues>
+						</constraint>
+					</Rule>
+				</Items>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.anastomosis.v0" path="/protocol[at0053]/items" max="1">
+					<Rule path="/items[at0004]" max="0" />
+				</Items>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.device.v1" path="/description[at0001]/items" name="Used device" max="1">
+					<Rule path="/items[at0002]" max="0" />
+					<Rule path="/items[at0004]" max="0" />
+					<Rule path="/items[at0005]" max="0" />
+					<Rule path="/items[at0006]" max="0" />
+					<Rule path="/items[at0007]" max="0" />
+					<Rule path="/items[at0008]" max="0" />
+					<Rule path="/items[at0020]" max="0" />
+					<Rule path="/items[at0022]" max="0" />
+					<Rule path="/items[at0023]" max="0" />
+					<Rule path="/items[at0024]" max="0" />
+					<Rule path="/items[at0025]" max="0" />
+				</Items>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.device.v1" path="/description[at0001]/items" name="Focal device" max="1">
+					<Rule path="/items[at0002]" max="0" />
+					<Rule path="/items[at0004]" max="0" />
+					<Rule path="/items[at0005]" max="0" />
+					<Rule path="/items[at0006]" max="0" />
+					<Rule path="/items[at0007]" max="0" />
+					<Rule path="/items[at0008]" max="0" />
+					<Rule path="/items[at0020]" max="0" />
+					<Rule path="/items[at0022]" max="0" />
+					<Rule path="/items[at0023]" max="0" />
+					<Rule path="/items[at0024]" max="0" />
+					<Rule path="/items[at0025]" max="0" />
+				</Items>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="MedicationAdministration" max="1">
+			<Item xsi:type="ACTION" archetype_id="openEHR-EHR-ACTION.medication.v1" path="/items" min="1" max="1">
+				<Rule path="/description[at0017]/items[at0025]" max="0" />
+				<Rule path="/description[at0017]/items[at0033]" max="0" />
+				<Rule path="/description[at0017]/items[at0043]" max="0" />
+				<Rule path="/description[at0017]/items[at0132]" max="0" />
+				<Rule path="/description[at0017]/items[at0133]" max="0" />
+				<Rule path="/description[at0017]/items[at0140]/items[at0143]" max="0" />
+				<Rule path="/description[at0017]/items[at0149]" max="0" />
+				<Rule path="/description[at0017]/items[at0154]" max="0" />
+				<Rule path="/description[at0017]/items[at0155]" max="0" />
+				<Rule path="/description[at0017]/items[at0156]" max="0" />
+				<Rule path="/protocol[at0030]/items[at0103]" max="0" />
+				<Rule path="/description[at0017]/items[at0020]">
+					<constraint xsi:type="textConstraint" limitToList="false">
+						<includedValues>ATC::N05CD08::Midazolam</includedValues>
+						<includedValues>ATC::N01AH01::Fentanyl</includedValues>
+						<includedValues>ATC::N01AX10::Propofol</includedValues>
+						<includedValues>ATC::B02BA01::Fytomenadion (vitamine K)</includedValues>
+					</constraint>
+				</Rule>
+				<Rule path="/description[at0017]/items[at0021]">
+					<constraint xsi:type="textConstraint" limitToList="false">
+						<includedValues>SNOMED-CT::705046008::Product niet meer leverbaar</includedValues>
+						<includedValues>SNOMED-CT::274512008::Medicatieafspraak is gestopt</includedValues>
+						<includedValues>SNOMED-CT::152741000146103::Uitgespuugd door patiënt</includedValues>
+						<includedValues>SNOMED-CT::153221000146105::Toediener niet aanwezig</includedValues>
+						<includedValues>SNOMED-CT::153211000146100::Vergeten toe te dienen</includedValues>
+						<includedValues>SNOMED-CT::408366001::Toediening volgens voorschrift niet mogelijk</includedValues>
+						<includedValues>SNOMED-CT::406149000::Patiënt heeft geweigerd</includedValues>
+						<includedValues>SNOMED-CT::153241000146104::Patiënt niet beschikbaar</includedValues>
+						<includedValues>SNOMED-CT::159691000146109::Foutieve registratie van medicatie</includedValues>
+					</constraint>
+				</Rule>
+				<Rule path="/description[at0017]/items[at0140]/items[at0147]">
+					<constraint xsi:type="textConstraint" limitToList="false">
+						<includedValues>EDQM::20001000::Auriculair</includedValues>
+						<includedValues>EDQM::20002500::Buccaal</includedValues>
+						<includedValues>EDQM::20003000::Cutaan</includedValues>
+						<includedValues>EDQM::20004000::Dentaal</includedValues>
+						<includedValues>EDQM::20006000::Endocervicaal</includedValues>
+						<includedValues>EDQM::20007000::Endosinusiaal</includedValues>
+						<includedValues>EDQM::20008000::Endotracheopulmonaal</includedValues>
+						<includedValues>EDQM::20009000::Epiduraal</includedValues>
+						<includedValues>EDQM::20010000::Epilesionaal</includedValues>
+						<includedValues>EDQM::20011000::Extra-amniotisch</includedValues>
+						<includedValues>EDQM::20011500::Extracorporaal</includedValues>
+						<includedValues>EDQM::20013000::Gastro-enteraal</includedValues>
+						<includedValues>EDQM::20013500::Gastrisch</includedValues>
+						<includedValues>EDQM::20014000::Gingivaal</includedValues>
+						<includedValues>EDQM::20015000::Hemodialyse</includedValues>
+						<includedValues>EDQM::20015500::Implantatie</includedValues>
+						<includedValues>EDQM::20019500::Infiltratie</includedValues>
+						<includedValues>EDQM::20020000::Inhalatie</includedValues>
+						<includedValues>EDQM::20021000::Intestinaal</includedValues>
+						<includedValues>EDQM::20022000::Intra-amniotisch</includedValues>
+						<includedValues>EDQM::20023000::Intra-arterieel</includedValues>
+						<includedValues>EDQM::20024000::Intra-articulair</includedValues>
+						<includedValues>EDQM::20025000::Intrabursaal</includedValues>
+						<includedValues>EDQM::20025500::Intracameraal</includedValues>
+						<includedValues>EDQM::20026000::Intracardiaal</includedValues>
+						<includedValues>EDQM::20026500::Intracartilagineus</includedValues>
+						<includedValues>EDQM::20027000::Intracaverneus</includedValues>
+						<includedValues>EDQM::20027010::Intracerebraal</includedValues>
+						<includedValues>EDQM::20028000::Intracervicaal</includedValues>
+						<includedValues>EDQM::20028300::Intracholangiopancreatisch</includedValues>
+						<includedValues>EDQM::20028500::Intracisternaal</includedValues>
+						<includedValues>EDQM::20029000::Intracoronair</includedValues>
+						<includedValues>EDQM::20030000::Intradermaal</includedValues>
+						<includedValues>EDQM::20031000::Intradiscaal</includedValues>
+						<includedValues>EDQM::20031500::Intra-epidermaal</includedValues>
+						<includedValues>EDQM::20031700::Intraglandulair</includedValues>
+						<includedValues>EDQM::20032000::Intralesionaal</includedValues>
+						<includedValues>EDQM::20033000::Intralymfatisch</includedValues>
+						<includedValues>EDQM::20035000::Intramusculair</includedValues>
+						<includedValues>EDQM::20036000::Intra-oculair</includedValues>
+						<includedValues>EDQM::20036500::Intra-ossaal</includedValues>
+						<includedValues>EDQM::20037000::Intrapericardiaal</includedValues>
+						<includedValues>EDQM::20038000::Intraperitoneaal</includedValues>
+						<includedValues>EDQM::20039000::Intrapleuraal</includedValues>
+						<includedValues>EDQM::20039200::Intraportaal</includedValues>
+						<includedValues>EDQM::20039500::Intraprostatisch</includedValues>
+						<includedValues>EDQM::20041000::Intrasternaal</includedValues>
+						<includedValues>EDQM::20042000::Intrathecaal</includedValues>
+						<includedValues>EDQM::20043000::Intratumoraal</includedValues>
+						<includedValues>EDQM::20044000::Intra-uterien</includedValues>
+						<includedValues>EDQM::20045000::Intraveneus</includedValues>
+						<includedValues>EDQM::20046000::Intravesicaal</includedValues>
+						<includedValues>EDQM::20047000::Intravitreaal</includedValues>
+						<includedValues>EDQM::20047500::Iontoforese</includedValues>
+						<includedValues>EDQM::20048000::Laryngofaryngeaal</includedValues>
+						<includedValues>EDQM::20049000::Nasaal</includedValues>
+						<includedValues>EDQM::20051000::Oculair</includedValues>
+						<includedValues>EDQM::20053000::Oraal</includedValues>
+						<includedValues>EDQM::20054000::Oromucosaal</includedValues>
+						<includedValues>EDQM::20055000::Orofaryngeaal</includedValues>
+						<includedValues>EDQM::20057000::Periarticulair</includedValues>
+						<includedValues>EDQM::20058000::Perineuraal</includedValues>
+						<includedValues>EDQM::20059000::Parodontaal</includedValues>
+						<includedValues>EDQM::20059300::Periossaal</includedValues>
+						<includedValues>EDQM::20059400::Peritumoraal</includedValues>
+						<includedValues>EDQM::20059500::Posterieur juxtascleraal</includedValues>
+						<includedValues>EDQM::20061000::Rectaal</includedValues>
+						<includedValues>EDQM::20061500::Retrobulbair</includedValues>
+						<includedValues>EDQM::20062000::Toedieningsweg niet van toepassing</includedValues>
+						<includedValues>EDQM::20063000::Scarificatie van de huid</includedValues>
+						<includedValues>EDQM::20065000::Subconjunctivaal</includedValues>
+						<includedValues>EDQM::20066000::Subcutaan</includedValues>
+						<includedValues>EDQM::20067000::Sublinguaal</includedValues>
+						<includedValues>EDQM::20067500::Submucosaal</includedValues>
+						<includedValues>EDQM::20070000::Transdermaal</includedValues>
+						<includedValues>EDQM::20071000::Urethraal</includedValues>
+						<includedValues>EDQM::20072000::Vaginaal</includedValues>
+						<includedValues>EDQM::20080000::Intracerebroventriculair</includedValues>
+						<includedValues>EDQM::20081000::Subretinaal</includedValues>
+						<includedValues>EDQM::20084000::Intracorneaal</includedValues>
+						<includedValues>EDQM::20086000::Intraputaminaal</includedValues>
+						<includedValues>EDQM::20087000::Extrapleuraal</includedValues>
+						<includedValues>EDQM::20088000::Perilesionaal</includedValues>
+						<includedValues>EDQM::20089000::Cardioplegisch</includedValues>
+						<includedValues>EDQM::20090000::Intradetrusoriaal</includedValues>
+					</constraint>
+				</Rule>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.dosage.v2" path="/description[at0017]/items" max="1">
+					<Rule path="/items[at0102]" max="0" />
+					<Rule path="/items[at0135]" max="0" />
+					<Rule path="/items[at0164]" max="0" />
+					<Rule path="/items[at0176]" max="0" />
+					<Rule path="/items[at0178]" max="0" />
+					<Rule path="/items[at0134]">
+						<constraint xsi:type="multipleConstraint">
+							<includedTypes>Quantity</includedTypes>
+						</constraint>
+					</Rule>
+					<Rule path="/items[at0144]">
+						<constraint xsi:type="multipleConstraint">
+							<includedTypes>Quantity</includedTypes>
+						</constraint>
+					</Rule>
+				</Items>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.anatomical_location.v1" path="/description[at0017]/items[at0140]/items" max="1">
+					<Rule path="/items[at0023]" max="0" />
+					<Rule path="/items[at0055]" max="0" />
+					<Rule path="/items[at0064]" max="0" />
+					<Rule path="/items[at0065]" max="0" />
+				</Items>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.medication_building_block.v0" path="/protocol[at0030]/items" max="1">
+					<Rule path="/items[at0009]" max="0" />
+					<Rule path="/items[at0010]" max="0" />
+				</Items>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Blood pressure" max="1">
+			<Item xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.blood_pressure.v2" path="/items" min="1" max="1">
+				<Rule path="/data[at0001]/events[at0006]/data[at0003]/items[at1007]" max="0" />
+				<Rule path="/data[at0001]/events[at0006]/data[at0003]/items[at1059]" max="0" />
+				<Rule path="/data[at0001]/events[at0006]/state[at0007]/items[at1005]" max="0" />
+				<Rule path="/data[at0001]/events[at0006]/state[at0007]/items[at1043]" max="0" />
+				<Rule path="/data[at0001]/events[at0006]/state[at0007]/items[at1052]" max="0" />
+				<Rule path="/data[at0001]/events[at1042]" max="0" />
+				<Rule path="/protocol[at0011]/items[at0014]" max="0" />
+				<Rule path="/protocol[at0011]/items[at1038]" max="0" />
+				<Rule path="/protocol[at0011]/items[at1054]" max="0" />
+				<Rule path="/protocol[at0011]/items[at1055]" max="0" />
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.anatomical_location.v1" path="/protocol[at0011]/items" name="AnatomicalLocation-v1.0.4(2024EN)" max="1">
+					<Rule path="/items[at0023]" max="0" />
+					<Rule path="/items[at0055]" max="0" />
+					<Rule path="/items[at0064]" max="0" />
+					<Rule path="/items[at0065]" max="0" />
+					<Rule path="/items[at0001]">
+						<constraint xsi:type="textConstraint" limitToList="false">
+							<includedValues>SNOMED-CT::40983000::Structuur van bovenarm</includedValues>
+							<includedValues>SNOMED-CT::68367000::Structuur van bovenbeen</includedValues>
+							<includedValues>SNOMED-CT::8205005::Structuur van polsregio</includedValues>
+							<includedValues>SNOMED-CT::344001::Structuur van regio van enkel</includedValues>
+							<includedValues>SNOMED-CT::125685002::Structuur van digitus van hand</includedValues>
+							<includedValues>SNOMED-CT::30021000::Structuur van onderbeen</includedValues>
+						</constraint>
+					</Rule>
+				</Items>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.device.v1" path="/protocol[at0011]/items" max="1">
+					<Rule path="/items[at0002]" max="0" />
+					<Rule path="/items[at0004]" max="0" />
+					<Rule path="/items[at0005]" max="0" />
+					<Rule path="/items[at0006]" max="0" />
+					<Rule path="/items[at0007]" max="0" />
+					<Rule path="/items[at0008]" max="0" />
+					<Rule path="/items[at0022]" max="0" />
+					<Rule path="/items[at0023]" max="0" />
+					<Rule path="/items[at0024]" max="0" />
+					<Rule path="/items[at0025]" max="0" />
+				</Items>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Pulse rate" max="1">
+			<Item xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.pulse.v2" path="/items" min="1" max="1">
+				<Rule path="/data[at0002]/events[at0003]/data[at0001]/items[at1005]" max="0" />
+				<Rule path="/data[at0002]/events[at0003]/data[at0001]/items[at1022]" max="0" />
+				<Rule path="/data[at0002]/events[at0003]/data[at0001]/items[at1023]" max="0" />
+				<Rule path="/data[at0002]/events[at0003]/data[at0001]/items[at1030]" max="0" />
+				<Rule path="/data[at0002]/events[at0003]/data[at0001]/items[at1055]" max="0" />
+				<Rule path="/data[at0002]/events[at0003]/state[at0012]/items[at1018]" max="0" />
+				<Rule path="/data[at0002]/events[at1036]" max="0" />
+				<Rule path="/protocol[at0010]/items[at1037]" max="0" />
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.device.v1" path="/protocol[at0010]/items" max="1">
+					<Rule path="/items[at0002]" max="0" />
+					<Rule path="/items[at0004]" max="0" />
+					<Rule path="/items[at0005]" max="0" />
+					<Rule path="/items[at0006]" max="0" />
+					<Rule path="/items[at0007]" max="0" />
+					<Rule path="/items[at0008]" max="0" />
+					<Rule path="/items[at0022]" max="0" />
+					<Rule path="/items[at0023]" max="0" />
+					<Rule path="/items[at0024]" max="0" />
+					<Rule path="/items[at0025]" max="0" />
+				</Items>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Body temperature" max="1">
+			<Item xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.body_temperature.v2" path="/items" min="1" max="1">
+				<Rule path="/data[at0002]/events[at0003]/state[at0029]/items[at0030]" max="0" />
+				<Rule path="/data[at0002]/events[at0003]/state[at0029]/items[at0041]" max="0" />
+				<Rule path="/data[at0002]/events[at0003]/state[at0029]/items[at0065]" max="0" />
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.device.v1" path="/protocol[at0020]/items" max="1">
+					<Rule path="/items[at0002]" max="0" />
+					<Rule path="/items[at0004]" max="0" />
+					<Rule path="/items[at0005]" max="0" />
+					<Rule path="/items[at0006]" max="0" />
+					<Rule path="/items[at0007]" max="0" />
+					<Rule path="/items[at0008]" max="0" />
+					<Rule path="/items[at0022]" max="0" />
+					<Rule path="/items[at0023]" max="0" />
+					<Rule path="/items[at0024]" max="0" />
+					<Rule path="/items[at0025]" max="0" />
+				</Items>
+			</Item>
+		</Content>
+		<Context>
+			<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.regional_context.v0" path="/context/other_context[at0001]/items" />
+		</Context>
+	</definition>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-ACTION.medication.v1">
+		<digest id="MD5-CAM-1.0.1">F37648882B3DD5A6D87B8A14F7E02892</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-ACTION.procedure.v1">
+		<digest id="MD5-CAM-1.0.1">91AEB451145319A9810AA9703E608596</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-ACTION.service.v1">
+		<digest id="MD5-CAM-1.0.1">925AA0073C71763B0E55BDF7C35E4E86</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.anatomical_location.v1">
+		<digest id="MD5-CAM-1.0.1">61B86EA63636A66BAA3EA9EAC6B0BE58</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.device.v1">
+		<digest id="MD5-CAM-1.0.1">B4AF4C8AA2F8BFB7EC593F747120036D</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.dosage.v2">
+		<digest id="MD5-CAM-1.0.1">7642B7C6FD3E445EA35DA32279728164</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.exam.v2">
+		<digest id="MD5-CAM-1.0.1">419545A4ABAC8966511DFB6F7F5993EA</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+		<digest id="MD5-CAM-1.0.1">3B0765A6B395C9D01595FDF2D440E6CB</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-OBSERVATION.blood_pressure.v2">
+		<digest id="MD5-CAM-1.0.1">537933EFC88246EA43F6C7F16751362E</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-OBSERVATION.body_temperature.v2">
+		<digest id="MD5-CAM-1.0.1">DA33968AFF5F8A0CE79B4EBBE43C6334</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-OBSERVATION.exam.v1">
+		<digest id="MD5-CAM-1.0.1">61D18256DA550BBFD431F41EF7307BE0</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-OBSERVATION.fetal_heart-monitoring.v0">
+		<digest id="MD5-CAM-1.0.1">96E11E016F0ED92A24010E62B4D7648A</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-OBSERVATION.fluid_output.v1">
+		<digest id="MD5-CAM-1.0.1">8B847255B553E219501181472295CF26</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-OBSERVATION.pulse.v2">
+		<digest id="MD5-CAM-1.0.1">2A940E09AE1750C1009EE5F77FFC95B3</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-OBSERVATION.uterine_contractions.v0">
+		<digest id="MD5-CAM-1.0.1">F7B45915CF01B2D63F8C7209569FE1E5</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-SECTION.adhoc.v1">
+		<digest id="MD5-CAM-1.0.1">9FC6BA2D63BE451F034CE25153F4E298</digest>
+	</integrity_checks>
+</template>

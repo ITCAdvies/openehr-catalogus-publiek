@@ -1,0 +1,272 @@
+archetype (adl_version=1.4; uid=31368b82-5e42-5509-bef2-e250994bdfe0)
+	openEHR-EHR-OBSERVATION.nrs_buikpijn_ibd.v0
+
+concept
+	[at0000]	-- Numeric rating scale pain and discomfort
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Igor Schoonbrood EngD MSc">
+				["organisation"] = <"ITCAdvies">
+				["email"] = <"igor.schoonbrood@itcadvies.nl">
+				["date"] = <"2026-10-08">
+			>
+			accreditation = <"De Nederlandse versie van het instrument (vragen en antwoorden uit de vragenlijst van Nictiz of IKNL); het Engels is de officiële formulering van het instrument (zie het gebruik).">
+		>
+	>
+description
+	original_author = <
+		["name"] = <"Igor Schoonbrood EngD MSc">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-10-08">
+	>
+	details = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Vastleggen van de antwoorden op de NRS buikpijn IBD - Numerieke beoordelingsschaal pijn en ongemak.">
+			use = <"Gebruiken om de antwoorden op de NRS buikpijn IBD - Numerieke beoordelingsschaal pijn en ongemak vast te leggen, zoals de patiënt of zorgverlener ze invult. Ontworpen naar het principe van de internationale CKM voor gevalideerde instrumenten (zoals PHQ-9 en GAD-7): elke vraag is een element met een korte naam en de volledige vraagtekst als omschrijving; de antwoorden zijn ordinaal (met de ordinale waarde uit het instrument) of gecodeerd, met de oorspronkelijke code als binding. Het instrument is publiek domein of door de rechthebbende vrijgegeven. Voorwaarden: Een numerieke beoordelingsschaal is vrij te gebruiken; de vraagtekst komt uit de IBD-dataset. De licentie van dit archetype (CC BY-SA 4.0) geldt alleen voor het informatiemodel, niet voor de inhoud van het instrument (vragen, antwoorden, scoring); die blijft van de rechthebbende.">
+			keywords = <"vragenlijst", "PROM", "NRS buikpijn IBD">
+			misuse = <"Niet gebruiken voor een andere vragenlijst of voor een afwijkende versie van deze vragenlijst. Niet gebruiken voor losse screeningsvragen: daarvoor zijn de screening-archetypes van de CKM.">
+			copyright = <"© ITCAdvies">
+		>
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record the answers to the Numeric rating scale pain and discomfort.">
+			use = <"Use to record the answers to the *NRS buikpijn IBD - Numerieke beoordelingsschaal pijn en ongemak(nl), as completed by the patient or clinician. Designed following the principle of the international CKM for validated instruments (such as PHQ-9 and GAD-7): each question is an element with a short name and the full question text as its description; the answers are ordinal (with the ordinal value from the instrument) or coded, with the original code as a binding. English wording: translated from the Dutch version (no official English version); the same texts are the base language of the FHIR Questionnaire. The instrument is in the public domain or has been released for free use by its rights holder. Conditions: A numeric rating scale is free to use; the wording comes from the IBD dataset. The licence of this archetype (CC BY-SA 4.0) covers the information model only, not the content of the instrument (questions, answers, scoring), which remains the property of its rights holder.">
+			keywords = <"questionnaire", "PROM", "NRS buikpijn IBD">
+			misuse = <"Not to be used for another questionnaire or for a different version of this questionnaire. Not to be used for individual screening questions: use the screening archetypes of the CKM for those.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["current_contact"] = <"Igor Schoonbrood EngD MSc, ITCAdvies<igor.schoonbrood@itcadvies.nl>">
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["references"] = <"Dutch questionnaire this archetype is based on: NRS buikpijn IBD - Numerieke beoordelingsschaal pijn en ongemak (IBD), https://itcadvies.nl/fhir/Questionnaire/nrs-buikpijn-ibd">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	OBSERVATION[at0000] matches {	-- Numeric rating scale pain and discomfort
+		data matches {
+			HISTORY[at0001] matches {	-- Event Series
+				events cardinality matches {1..*; unordered} matches {
+					EVENT[at0002] occurrences matches {0..*} matches {	-- Any event
+						data matches {
+							ITEM_TREE[at0003] matches {	-- Tree
+								items cardinality matches {0..*; unordered} matches {
+									ELEMENT[at0006] occurrences matches {0..1} matches {	-- *Hoeveel last had u de afgelopen 24 uur van buikpijn, op een schaal van 0 tot 10
+										value matches {
+											0|[local::at0007],
+											1|[local::at0008],
+											2|[local::at0009],
+											3|[local::at0010],
+											4|[local::at0011],
+											5|[local::at0012],
+											6|[local::at0013],
+											7|[local::at0014],
+											8|[local::at0015],
+											9|[local::at0016],
+											10|[local::at0017]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		protocol matches {
+			ITEM_TREE[at0004] matches {	-- Tree
+				items cardinality matches {0..*; unordered} matches {
+					allow_archetype CLUSTER[at0005] occurrences matches {0..*} matches {	-- Extension
+						include
+							archetype_id/value matches {/.*/}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	term_definitions = <
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"NRS buikpijn IBD - Numerieke beoordelingsschaal pijn en ongemak">
+					description = <"Vastleggen van de antwoorden op de NRS buikpijn IBD - Numerieke beoordelingsschaal pijn en ongemak.">
+				>
+				["at0001"] = <
+					text = <"Event Series">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Willekeurig moment">
+					description = <"Het moment waarop de vragenlijst is ingevuld.">
+				>
+				["at0003"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0005"] = <
+					text = <"Extensie">
+					description = <"Aanvullende informatie, bijvoorbeeld om aan te sluiten op FHIR.">
+				>
+				["at0006"] = <
+					text = <"Hoeveel last had u de afgelopen 24 uur van buikpijn, op een schaal van 0 tot 10? Op deze schaal betekent 0 'geen buikpijn', 10 betekent 'erg veel buikpijn'">
+					description = <"1. Hoeveel last had u de afgelopen 24 uur van buikpijn, op een schaal van 0 tot 10? Op deze schaal betekent 0 'geen buikpijn', 10 betekent 'erg veel buikpijn'">
+				>
+				["at0007"] = <
+					text = <"0">
+					description = <"0">
+				>
+				["at0008"] = <
+					text = <"1">
+					description = <"1">
+				>
+				["at0009"] = <
+					text = <"2">
+					description = <"2">
+				>
+				["at0010"] = <
+					text = <"3">
+					description = <"3">
+				>
+				["at0011"] = <
+					text = <"4">
+					description = <"4">
+				>
+				["at0012"] = <
+					text = <"5">
+					description = <"5">
+				>
+				["at0013"] = <
+					text = <"6">
+					description = <"6">
+				>
+				["at0014"] = <
+					text = <"7">
+					description = <"7">
+				>
+				["at0015"] = <
+					text = <"8">
+					description = <"8">
+				>
+				["at0016"] = <
+					text = <"9">
+					description = <"9">
+				>
+				["at0017"] = <
+					text = <"10">
+					description = <"10">
+				>
+			>
+		>
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Numeric rating scale pain and discomfort">
+					description = <"To record the answers to the Numeric rating scale pain and discomfort.">
+				>
+				["at0001"] = <
+					text = <"Event Series">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Any event">
+					description = <"The moment the questionnaire was completed.">
+				>
+				["at0003"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0005"] = <
+					text = <"Extension">
+					description = <"Additional information, for example to align with FHIR.">
+				>
+				["at0006"] = <
+					text = <"*Hoeveel last had u de afgelopen 24 uur van buikpijn, op een schaal van 0 tot 10? Op deze schaal betekent 0 'geen buikpijn', 10 betekent 'erg veel buikpijn'(nl)">
+					description = <"How much did abdominal pain bother you over the past 24 hours, on a scale from 0 to 10? On this scale 0 means 'no abdominal pain' and 10 means 'very much abdominal pain'">
+				>
+				["at0007"] = <
+					text = <"0">
+					description = <"*Antwoord 0 (code nrs-buikpijn-ibd-buikpijn-0)(nl)">
+				>
+				["at0008"] = <
+					text = <"1">
+					description = <"*Antwoord 1 (code nrs-buikpijn-ibd-buikpijn-1)(nl)">
+				>
+				["at0009"] = <
+					text = <"2">
+					description = <"*Antwoord 2 (code nrs-buikpijn-ibd-buikpijn-2)(nl)">
+				>
+				["at0010"] = <
+					text = <"3">
+					description = <"*Antwoord 3 (code nrs-buikpijn-ibd-buikpijn-3)(nl)">
+				>
+				["at0011"] = <
+					text = <"4">
+					description = <"*Antwoord 4 (code nrs-buikpijn-ibd-buikpijn-4)(nl)">
+				>
+				["at0012"] = <
+					text = <"5">
+					description = <"*Antwoord 5 (code nrs-buikpijn-ibd-buikpijn-5)(nl)">
+				>
+				["at0013"] = <
+					text = <"6">
+					description = <"*Antwoord 6 (code nrs-buikpijn-ibd-buikpijn-6)(nl)">
+				>
+				["at0014"] = <
+					text = <"7">
+					description = <"*Antwoord 7 (code nrs-buikpijn-ibd-buikpijn-7)(nl)">
+				>
+				["at0015"] = <
+					text = <"8">
+					description = <"*Antwoord 8 (code nrs-buikpijn-ibd-buikpijn-8)(nl)">
+				>
+				["at0016"] = <
+					text = <"9">
+					description = <"*Antwoord 9 (code nrs-buikpijn-ibd-buikpijn-9)(nl)">
+				>
+				["at0017"] = <
+					text = <"*10(nl)">
+					description = <"*Antwoord 10 (code nrs-buikpijn-ibd-buikpijn-10)(nl)">
+				>
+			>
+		>
+	>
+	term_bindings = <
+		["ibd-proms"] = <
+			items = <
+				["at0007"] = <[ibd-proms::nrs-buikpijn-ibd-buikpijn-0]>
+				["at0008"] = <[ibd-proms::nrs-buikpijn-ibd-buikpijn-1]>
+				["at0009"] = <[ibd-proms::nrs-buikpijn-ibd-buikpijn-2]>
+				["at0010"] = <[ibd-proms::nrs-buikpijn-ibd-buikpijn-3]>
+				["at0011"] = <[ibd-proms::nrs-buikpijn-ibd-buikpijn-4]>
+				["at0012"] = <[ibd-proms::nrs-buikpijn-ibd-buikpijn-5]>
+				["at0013"] = <[ibd-proms::nrs-buikpijn-ibd-buikpijn-6]>
+				["at0014"] = <[ibd-proms::nrs-buikpijn-ibd-buikpijn-7]>
+				["at0015"] = <[ibd-proms::nrs-buikpijn-ibd-buikpijn-8]>
+				["at0016"] = <[ibd-proms::nrs-buikpijn-ibd-buikpijn-9]>
+				["at0017"] = <[ibd-proms::nrs-buikpijn-ibd-buikpijn-10]>
+			>
+		>
+	>

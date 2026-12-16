@@ -1,0 +1,247 @@
+archetype (adl_version=1.4; uid=4b0f6c2e-8d31-5a7e-9c42-1e7a5d3b9f60)
+	openEHR-EHR-CLUSTER.anastomosis.v0
+
+concept
+	[at0000]	-- Anastomosis
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Operationele Data Catalogus (Claude)">
+				["organisation"] = <"ITCAdvies">
+			>
+			accreditation = <"Vastgesteld door Igor Schoonbrood op 2026-11-24">
+		>
+	>
+description
+	original_author = <
+		["name"] = <"Operationele Data Catalogus">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-11-24">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record the details of a surgical anastomosis created during an intestinal operation: the configuration of the anastomosis, the technique used to create it and whether it was created inside or outside the abdominal cavity.">
+			use = <"Use in the slot Extension of ACTION.procedure for an operation in which an intestinal anastomosis is created, for example an ileocaecal resection or a (sub)total colectomy in inflammatory bowel disease. One instance per anastomosis. The procedure itself (name, approach, body site, indication, complications) is recorded in ACTION.procedure; an anastomotic leak or stricture as a complication or a problem/diagnosis.">
+			keywords = <"anastomosis", "intestinal surgery", "resection", "stapled", "hand-sewn", "Kono-S", "inflammatory bowel disease">
+			misuse = <"Not to be used for vascular or biliary anastomoses without review of the value sets, nor for a stoma: use EVALUATION.stoma.">
+			copyright = <"© ITCAdvies">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Vastleggen van de kenmerken van een chirurgische anastomose die bij een darmoperatie is aangelegd: de configuratie van de anastomose, de techniek waarmee hij is aangelegd en of hij binnen of buiten de buikholte is gemaakt.">
+			use = <"Gebruiken in het slot Extension van ACTION.procedure bij een operatie waarbij een darmanastomose wordt aangelegd, bijvoorbeeld een ileocoecaalresectie of een (sub)totale colectomie bij een inflammatoire darmziekte. Eén exemplaar per anastomose. De verrichting zelf (naam, benadering, locatie, indicatie, complicaties) staat in ACTION.procedure; naadlekkage of naadstenose als complicatie of als probleem/diagnose.">
+			keywords = <"anastomose", "darmchirurgie", "resectie", "gestapeld", "handgelegd", "Kono-S", "inflammatoire darmziekte">
+			misuse = <"Niet gebruiken voor vaatanastomosen of galweganastomosen zonder de waardelijsten te herzien, en niet voor een stoma: gebruik daarvoor EVALUATION.stoma.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["references"] = <"Kono T, Ashida T, Ebisawa Y, et al. A new antimesenteric functional end-to-end handsewn anastomosis: surgical prevention of anastomotic recurrence in Crohn's disease. Dis Colon Rectum. 2011;54(5):586-592. Usecase IBD of the Operationele Data Catalogus (final IBD data set 23-11-2026, phase 1b, 24-11-2026). The international CKM has no anastomosis archetype (searched 24-11-2026).">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	CLUSTER[at0000] matches {	-- Anastomosis
+		items cardinality matches {1..*; unordered} matches {
+			ELEMENT[at0001] occurrences matches {0..1} matches {	-- Anastomosis configuration
+				value matches {
+					DV_CODED_TEXT matches {
+						defining_code matches {
+							[local::
+							at0010, 	-- End-to-end
+							at0011, 	-- End-to-side
+							at0012, 	-- Side-to-end
+							at0013, 	-- Side-to-side
+							at0014] 	-- Kono-S
+						}
+					}
+				}
+			}
+			ELEMENT[at0002] occurrences matches {0..1} matches {	-- Anastomosis technique
+				value matches {
+					DV_CODED_TEXT matches {
+						defining_code matches {
+							[local::
+							at0020, 	-- Hand-sewn, single layer
+							at0021, 	-- Hand-sewn, multi-layer
+							at0022] 	-- Stapled
+						}
+					}
+				}
+			}
+			ELEMENT[at0003] occurrences matches {0..1} matches {	-- Anastomosis location
+				value matches {
+					DV_CODED_TEXT matches {
+						defining_code matches {
+							[local::
+							at0030, 	-- Intracorporeal
+							at0031] 	-- Extracorporeal
+						}
+					}
+				}
+			}
+			ELEMENT[at0004] occurrences matches {0..1} matches {	-- Comment
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
+		}
+	}
+
+ontology
+	terminologies_available = <"SNOMED-CT", ...>
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Anastomosis">
+					description = <"The details of a surgical anastomosis created during an intestinal operation.">
+				>
+				["at0001"] = <
+					text = <"Anastomosis configuration">
+					description = <"How the two bowel ends are joined.">
+				>
+				["at0002"] = <
+					text = <"Anastomosis technique">
+					description = <"The technique used to create the anastomosis.">
+				>
+				["at0003"] = <
+					text = <"Anastomosis location">
+					description = <"Whether the anastomosis was created inside or outside the abdominal cavity (in laparoscopic surgery).">
+				>
+				["at0004"] = <
+					text = <"Comment">
+					description = <"Additional narrative about the anastomosis not captured in other fields.">
+				>
+				["at0010"] = <
+					text = <"End-to-end">
+					description = <"End-to-end anastomosis.">
+				>
+				["at0011"] = <
+					text = <"End-to-side">
+					description = <"End-to-side anastomosis.">
+				>
+				["at0012"] = <
+					text = <"Side-to-end">
+					description = <"Side-to-end anastomosis.">
+				>
+				["at0013"] = <
+					text = <"Side-to-side">
+					description = <"Side-to-side anastomosis.">
+				>
+				["at0014"] = <
+					text = <"Kono-S">
+					description = <"Antimesenteric functional end-to-end hand-sewn anastomosis (Kono-S), used in Crohn's disease.">
+				>
+				["at0020"] = <
+					text = <"Hand-sewn, single layer">
+					description = <"Hand-sewn anastomosis in a single layer.">
+				>
+				["at0021"] = <
+					text = <"Hand-sewn, multi-layer">
+					description = <"Hand-sewn anastomosis in more than one layer.">
+				>
+				["at0022"] = <
+					text = <"Stapled">
+					description = <"Anastomosis created with a stapling device.">
+				>
+				["at0030"] = <
+					text = <"Intracorporeal">
+					description = <"The anastomosis was created inside the abdominal cavity.">
+				>
+				["at0031"] = <
+					text = <"Extracorporeal">
+					description = <"The anastomosis was created outside the abdominal cavity, through a small incision.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Anastomose">
+					description = <"De kenmerken van een chirurgische anastomose die bij een darmoperatie is aangelegd.">
+				>
+				["at0001"] = <
+					text = <"Type anastomose">
+					description = <"Hoe de twee darmuiteinden met elkaar zijn verbonden.">
+				>
+				["at0002"] = <
+					text = <"Methode anastomose">
+					description = <"De techniek waarmee de anastomose is aangelegd.">
+				>
+				["at0003"] = <
+					text = <"Plaats aanleggen anastomose">
+					description = <"Of de anastomose binnen of buiten de buikholte is aangelegd (bij laparoscopische chirurgie).">
+				>
+				["at0004"] = <
+					text = <"Toelichting">
+					description = <"Aanvullende toelichting bij de anastomose die niet in de andere velden past.">
+				>
+				["at0010"] = <
+					text = <"End-to-end">
+					description = <"End-to-end-anastomose.">
+				>
+				["at0011"] = <
+					text = <"End-to-side">
+					description = <"End-to-side-anastomose.">
+				>
+				["at0012"] = <
+					text = <"Side-to-end">
+					description = <"Side-to-end-anastomose.">
+				>
+				["at0013"] = <
+					text = <"Side-to-side">
+					description = <"Side-to-side-anastomose.">
+				>
+				["at0014"] = <
+					text = <"Kono-S">
+					description = <"Antimesenteriale functionele end-to-end handgelegde anastomose (Kono-S), gebruikt bij de ziekte van Crohn.">
+				>
+				["at0020"] = <
+					text = <"Handgelegd, enkellaags">
+					description = <"Handgelegde anastomose in één laag.">
+				>
+				["at0021"] = <
+					text = <"Handgelegd, meerlaags">
+					description = <"Handgelegde anastomose in meer dan één laag.">
+				>
+				["at0022"] = <
+					text = <"Gestapeld">
+					description = <"Anastomose aangelegd met een staplerapparaat.">
+				>
+				["at0030"] = <
+					text = <"Intracorporeel">
+					description = <"De anastomose is binnen de buikholte aangelegd.">
+				>
+				["at0031"] = <
+					text = <"Extracorporeel">
+					description = <"De anastomose is buiten de buikholte aangelegd, via een kleine incisie.">
+				>
+			>
+		>
+	>
+	term_bindings = <
+		["SNOMED-CT"] = <
+			items = <
+				["at0010"] = <[SNOMED-CT::18568009]>
+				["at0011"] = <[SNOMED-CT::257746000]>
+				["at0012"] = <[SNOMED-CT::46573002]>
+				["at0013"] = <[SNOMED-CT::52934001]>
+				["at0020"] = <[SNOMED-CT::395152004]>
+				["at0021"] = <[SNOMED-CT::395151006]>
+				["at0022"] = <[SNOMED-CT::50015006]>
+			>
+		>
+	>

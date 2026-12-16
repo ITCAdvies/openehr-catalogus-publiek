@@ -1,0 +1,106 @@
+archetype (adl_version=1.4; uid=00af3a11-343e-5a70-a094-0d266e29d85d)
+	openEHR-EHR-CLUSTER.substance_exception.v0
+
+concept
+	[at0000]	-- Substance exception
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Operationele Data Catalogus (Claude)">
+				["organisation"] = <"ITCAdvies">
+			>
+			accreditation = <"Vastgesteld door Igor Schoonbrood op 2026-11-20">
+		>
+	>
+description
+	original_author = <
+		["name"] = <"Operationele Data Catalogus">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-11-20">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record a substance or product that is excluded from a statement about a group of substances.">
+			use = <"Use within an ENTRY that makes a statement about a group of substances, for example in the Extension slot of EVALUATION.contraindication when medication surveillance applies to a group of substances except some products. Substance is a free text element that is coded in a template (the Dutch zib BewakingBesluit uses the G-Standard code systems HPK, SNK and SSK). Use one instance per excluded substance.">
+			keywords = <"exception", "substance", "medication surveillance", "safe within group">
+			misuse = <"Not to be used for the substance of an adverse reaction or contraindication itself.">
+			copyright = <"© ITCAdvies">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Vastleggen van een stof of product dat is uitgezonderd van een uitspraak over een groep stoffen.">
+			use = <"Gebruiken binnen een ENTRY die een uitspraak doet over een groep stoffen, bijvoorbeeld in het slot Uitbreiding van EVALUATION.contraindication als medicatiebewaking geldt voor een groep stoffen behalve enkele producten. Stof is een tekstelement dat in een template wordt gecodeerd (de zib BewakingBesluit gebruikt de G-Standaard-codestelsels HPK, SNK en SSK). Gebruik één exemplaar per uitgezonderde stof.">
+			keywords = <"uitzondering", "stof", "medicatiebewaking", "veilig binnen groep">
+			misuse = <"Niet gebruiken voor de stof van een overgevoeligheidsreactie of contra-indicatie zelf.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["references"] = <"Nictiz. zib BewakingBesluit v1.1 (publication 2024), concept VeiligBinnenOnveiligeGroep. https://zibs.nl/wiki/BewakingBesluit-v1.1(2024NL). Decision Igor 20-11-2026 (option A).">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	CLUSTER[at0000] matches {	-- Substance exception
+		items cardinality matches {1..*; unordered} matches {
+			ELEMENT[at0001] matches {	-- Substance
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
+			ELEMENT[at0002] occurrences matches {0..1} matches {	-- Comment
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
+		}
+	}
+
+ontology
+	terminologies_available = <"SNOMED-CT", "LOINC", ...>
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Substance exception">
+					description = <"A substance or product within a group of substances that is excluded from a statement about the whole group, for example a product that is safe within a group of substances under medication surveillance.">
+				>
+				["at0001"] = <
+					text = <"Substance">
+					description = <"The substance or product that is excluded.">
+				>
+				["at0002"] = <
+					text = <"Comment">
+					description = <"Additional narrative about the exception not captured in other fields.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Uitzondering op stof">
+					description = <"Een stof of product binnen een groep stoffen die is uitgezonderd van een uitspraak over de hele groep, bijvoorbeeld een product dat veilig is binnen een groep stoffen waarop medicatiebewaking plaatsvindt.">
+				>
+				["at0001"] = <
+					text = <"Stof">
+					description = <"De stof of het product dat is uitgezonderd.">
+				>
+				["at0002"] = <
+					text = <"Toelichting">
+					description = <"Aanvullende toelichting op de uitzondering die niet in andere velden is vastgelegd.">
+				>
+			>
+		>
+	>

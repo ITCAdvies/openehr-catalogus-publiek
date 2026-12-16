@@ -1,0 +1,679 @@
+archetype (adl_version=1.4; uid=9936946f-55ad-5850-bcd1-742473bbfa97)
+	openEHR-EHR-OBSERVATION.gds_15.v0
+
+concept
+	[at0000]	-- *Geriatric Depression Scale, korte versie (GDS-15)(nl)
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Igor Schoonbrood EngD MSc">
+				["organisation"] = <"ITCAdvies">
+				["email"] = <"igor.schoonbrood@itcadvies.nl">
+				["date"] = <"2026-10-08">
+			>
+			accreditation = <"De Nederlandse versie van het instrument (vragen en antwoorden uit de vragenlijst van Nictiz of IKNL); het Engels is daarvan een vertaling. Bij een instrument met een Engels origineel nog te vervangen door de officiële Engelse tekst.">
+		>
+	>
+description
+	original_author = <
+		["name"] = <"Igor Schoonbrood EngD MSc">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-10-08">
+	>
+	details = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Vastleggen van de antwoorden op de Geriatric Depression Scale, korte versie (GDS-15).">
+			use = <"Gebruiken om de antwoorden op de GDS-15 - Geriatric Depression Scale, korte versie vast te leggen, zoals de patiënt of zorgverlener ze invult. Ontworpen naar het principe van de internationale CKM voor gevalideerde instrumenten (zoals PHQ-9 en GAD-7): elke vraag is een element met een korte naam en de volledige vraagtekst als omschrijving; de antwoorden zijn ordinaal (met de ordinale waarde uit het instrument) of gecodeerd, met de oorspronkelijke code als binding. Het instrument is publiek domein of door de rechthebbende vrijgegeven. Voorwaarden: Publiek domein volgens de makers (mede gefinancierd door de Amerikaanse overheid). De vertaling in de catalogus is een eigen vertaling; Stanford staat niet in voor vertalingen. De licentie van dit archetype (CC BY-SA 4.0) geldt alleen voor het informatiemodel, niet voor de inhoud van het instrument (vragen, antwoorden, scoring); die blijft van de rechthebbende.">
+			keywords = <"vragenlijst", "PROM", "GDS-15">
+			misuse = <"Niet gebruiken voor een andere vragenlijst of voor een afwijkende versie van deze vragenlijst. Niet gebruiken voor losse screeningsvragen: daarvoor zijn de screening-archetypes van de CKM.">
+			copyright = <"© ITCAdvies">
+		>
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record the answers to the Geriatric Depression Scale, korte versie (GDS-15)(nl).">
+			use = <"Use to record the answers to the *GDS-15 - Geriatric Depression Scale, korte versie(nl), as completed by the patient or clinician. Designed following the principle of the international CKM for validated instruments (such as PHQ-9 and GAD-7): each question is an element with a short name and the full question text as its description; the answers are ordinal (with the ordinal value from the instrument) or coded, with the original code as a binding. The instrument is in the public domain or has been released for free use by its rights holder. Conditions: Public domain according to the authors (partly federally funded). The translation in the catalogue is our own; Stanford does not vouch for translations. The licence of this archetype (CC BY-SA 4.0) covers the information model only, not the content of the instrument (questions, answers, scoring), which remains the property of its rights holder.">
+			keywords = <"questionnaire", "PROM", "GDS-15">
+			misuse = <"Not to be used for another questionnaire or for a different version of this questionnaire. Not to be used for individual screening questions: use the screening archetypes of the CKM for those.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["current_contact"] = <"Igor Schoonbrood EngD MSc, ITCAdvies<igor.schoonbrood@itcadvies.nl>">
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["references"] = <"Dutch questionnaire this archetype is based on: GDS-15 - Geriatric Depression Scale, korte versie (Icare4CVD), https://itcadvies.nl/fhir/Questionnaire/gds-15">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	OBSERVATION[at0000] matches {	-- *Geriatric Depression Scale, korte versie (GDS-15)(nl)
+		data matches {
+			HISTORY[at0001] matches {	-- Event Series
+				events cardinality matches {1..*; unordered} matches {
+					EVENT[at0002] occurrences matches {0..*} matches {	-- Any event
+						data matches {
+							ITEM_TREE[at0003] matches {	-- Tree
+								items cardinality matches {0..*; unordered} matches {
+									ELEMENT[at0006] occurrences matches {0..1} matches {	-- *Bent u in grote lijnen tevreden met uw leven?(nl)
+										value matches {
+											0|[local::at0021],
+											1|[local::at0022]
+										}
+									}
+									ELEMENT[at0007] occurrences matches {0..1} matches {	-- *Bent u met veel van uw activiteiten en interesses gestopt?(nl)
+										value matches {
+											1|[local::at0023],
+											0|[local::at0024]
+										}
+									}
+									ELEMENT[at0008] occurrences matches {0..1} matches {	-- *Hebt u het gevoel dat uw leven leeg is?(nl)
+										value matches {
+											1|[local::at0025],
+											0|[local::at0026]
+										}
+									}
+									ELEMENT[at0009] occurrences matches {0..1} matches {	-- *Verveelt u zich vaak?(nl)
+										value matches {
+											1|[local::at0027],
+											0|[local::at0028]
+										}
+									}
+									ELEMENT[at0010] occurrences matches {0..1} matches {	-- *Bent u meestal goedgehumeurd?(nl)
+										value matches {
+											0|[local::at0029],
+											1|[local::at0030]
+										}
+									}
+									ELEMENT[at0011] occurrences matches {0..1} matches {	-- *Bent u bang dat u iets ergs zal overkomen?(nl)
+										value matches {
+											1|[local::at0031],
+											0|[local::at0032]
+										}
+									}
+									ELEMENT[at0012] occurrences matches {0..1} matches {	-- *Voelt u zich meestal gelukkig?(nl)
+										value matches {
+											0|[local::at0033],
+											1|[local::at0034]
+										}
+									}
+									ELEMENT[at0013] occurrences matches {0..1} matches {	-- *Voelt u zich vaak hulpeloos?(nl)
+										value matches {
+											1|[local::at0035],
+											0|[local::at0036]
+										}
+									}
+									ELEMENT[at0014] occurrences matches {0..1} matches {	-- *Blijft u liever thuis dan dat u uitgaat en nieuwe dingen doet?(nl)
+										value matches {
+											1|[local::at0037],
+											0|[local::at0038]
+										}
+									}
+									ELEMENT[at0015] occurrences matches {0..1} matches {	-- *Hebt u het gevoel dat u meer problemen met uw geheugen hebt dan de meeste mense
+										value matches {
+											1|[local::at0039],
+											0|[local::at0040]
+										}
+									}
+									ELEMENT[at0016] occurrences matches {0..1} matches {	-- *Vindt u het heerlijk om nu te leven?(nl)
+										value matches {
+											0|[local::at0041],
+											1|[local::at0042]
+										}
+									}
+									ELEMENT[at0017] occurrences matches {0..1} matches {	-- *Voelt u zich zoals u nu bent tamelijk waardeloos?(nl)
+										value matches {
+											1|[local::at0043],
+											0|[local::at0044]
+										}
+									}
+									ELEMENT[at0018] occurrences matches {0..1} matches {	-- *Voelt u zich vol energie?(nl)
+										value matches {
+											0|[local::at0045],
+											1|[local::at0046]
+										}
+									}
+									ELEMENT[at0019] occurrences matches {0..1} matches {	-- *Hebt u het gevoel dat uw situatie hopeloos is?(nl)
+										value matches {
+											1|[local::at0047],
+											0|[local::at0048]
+										}
+									}
+									ELEMENT[at0020] occurrences matches {0..1} matches {	-- *Denkt u dat de meeste mensen het beter hebben dan u?(nl)
+										value matches {
+											1|[local::at0049],
+											0|[local::at0050]
+										}
+									}
+									ELEMENT[at0051] occurrences matches {0..1} matches {	-- Total score
+										value matches {
+											DV_COUNT matches {
+												magnitude matches {|0..15|}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		protocol matches {
+			ITEM_TREE[at0004] matches {	-- Tree
+				items cardinality matches {0..*; unordered} matches {
+					allow_archetype CLUSTER[at0005] occurrences matches {0..*} matches {	-- Extension
+						include
+							archetype_id/value matches {/.*/}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	term_definitions = <
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Geriatric Depression Scale, korte versie (GDS-15)">
+					description = <"Vastleggen van de antwoorden op de Geriatric Depression Scale, korte versie (GDS-15).">
+				>
+				["at0001"] = <
+					text = <"Event Series">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Willekeurig moment">
+					description = <"Het moment waarop de vragenlijst is ingevuld.">
+				>
+				["at0003"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0005"] = <
+					text = <"Extensie">
+					description = <"Aanvullende informatie, bijvoorbeeld om aan te sluiten op FHIR.">
+				>
+				["at0006"] = <
+					text = <"Bent u in grote lijnen tevreden met uw leven?">
+					description = <"1. Bent u in grote lijnen tevreden met uw leven?">
+				>
+				["at0007"] = <
+					text = <"Bent u met veel van uw activiteiten en interesses gestopt?">
+					description = <"2. Bent u met veel van uw activiteiten en interesses gestopt?">
+				>
+				["at0008"] = <
+					text = <"Hebt u het gevoel dat uw leven leeg is?">
+					description = <"3. Hebt u het gevoel dat uw leven leeg is?">
+				>
+				["at0009"] = <
+					text = <"Verveelt u zich vaak?">
+					description = <"4. Verveelt u zich vaak?">
+				>
+				["at0010"] = <
+					text = <"Bent u meestal goedgehumeurd?">
+					description = <"5. Bent u meestal goedgehumeurd?">
+				>
+				["at0011"] = <
+					text = <"Bent u bang dat u iets ergs zal overkomen?">
+					description = <"6. Bent u bang dat u iets ergs zal overkomen?">
+				>
+				["at0012"] = <
+					text = <"Voelt u zich meestal gelukkig?">
+					description = <"7. Voelt u zich meestal gelukkig?">
+				>
+				["at0013"] = <
+					text = <"Voelt u zich vaak hulpeloos?">
+					description = <"8. Voelt u zich vaak hulpeloos?">
+				>
+				["at0014"] = <
+					text = <"Blijft u liever thuis dan dat u uitgaat en nieuwe dingen doet?">
+					description = <"9. Blijft u liever thuis dan dat u uitgaat en nieuwe dingen doet?">
+				>
+				["at0015"] = <
+					text = <"Hebt u het gevoel dat u meer problemen met uw geheugen hebt dan de meeste mensen?">
+					description = <"10. Hebt u het gevoel dat u meer problemen met uw geheugen hebt dan de meeste mensen?">
+				>
+				["at0016"] = <
+					text = <"Vindt u het heerlijk om nu te leven?">
+					description = <"11. Vindt u het heerlijk om nu te leven?">
+				>
+				["at0017"] = <
+					text = <"Voelt u zich zoals u nu bent tamelijk waardeloos?">
+					description = <"12. Voelt u zich zoals u nu bent tamelijk waardeloos?">
+				>
+				["at0018"] = <
+					text = <"Voelt u zich vol energie?">
+					description = <"13. Voelt u zich vol energie?">
+				>
+				["at0019"] = <
+					text = <"Hebt u het gevoel dat uw situatie hopeloos is?">
+					description = <"14. Hebt u het gevoel dat uw situatie hopeloos is?">
+				>
+				["at0020"] = <
+					text = <"Denkt u dat de meeste mensen het beter hebben dan u?">
+					description = <"15. Denkt u dat de meeste mensen het beter hebben dan u?">
+				>
+				["at0021"] = <
+					text = <"ja">
+					description = <"ja">
+				>
+				["at0022"] = <
+					text = <"nee">
+					description = <"nee">
+				>
+				["at0023"] = <
+					text = <"ja">
+					description = <"ja">
+				>
+				["at0024"] = <
+					text = <"nee">
+					description = <"nee">
+				>
+				["at0025"] = <
+					text = <"ja">
+					description = <"ja">
+				>
+				["at0026"] = <
+					text = <"nee">
+					description = <"nee">
+				>
+				["at0027"] = <
+					text = <"ja">
+					description = <"ja">
+				>
+				["at0028"] = <
+					text = <"nee">
+					description = <"nee">
+				>
+				["at0029"] = <
+					text = <"ja">
+					description = <"ja">
+				>
+				["at0030"] = <
+					text = <"nee">
+					description = <"nee">
+				>
+				["at0031"] = <
+					text = <"ja">
+					description = <"ja">
+				>
+				["at0032"] = <
+					text = <"nee">
+					description = <"nee">
+				>
+				["at0033"] = <
+					text = <"ja">
+					description = <"ja">
+				>
+				["at0034"] = <
+					text = <"nee">
+					description = <"nee">
+				>
+				["at0035"] = <
+					text = <"ja">
+					description = <"ja">
+				>
+				["at0036"] = <
+					text = <"nee">
+					description = <"nee">
+				>
+				["at0037"] = <
+					text = <"ja">
+					description = <"ja">
+				>
+				["at0038"] = <
+					text = <"nee">
+					description = <"nee">
+				>
+				["at0039"] = <
+					text = <"ja">
+					description = <"ja">
+				>
+				["at0040"] = <
+					text = <"nee">
+					description = <"nee">
+				>
+				["at0041"] = <
+					text = <"ja">
+					description = <"ja">
+				>
+				["at0042"] = <
+					text = <"nee">
+					description = <"nee">
+				>
+				["at0043"] = <
+					text = <"ja">
+					description = <"ja">
+				>
+				["at0044"] = <
+					text = <"nee">
+					description = <"nee">
+				>
+				["at0045"] = <
+					text = <"ja">
+					description = <"ja">
+				>
+				["at0046"] = <
+					text = <"nee">
+					description = <"nee">
+				>
+				["at0047"] = <
+					text = <"ja">
+					description = <"ja">
+				>
+				["at0048"] = <
+					text = <"nee">
+					description = <"nee">
+				>
+				["at0049"] = <
+					text = <"ja">
+					description = <"ja">
+				>
+				["at0050"] = <
+					text = <"nee">
+					description = <"nee">
+				>
+				["at0051"] = <
+					text = <"Totaalscore">
+					description = <"Som van de punten van alle vragen. Punten per antwoord: 1 punt per antwoord dat op depressie wijst. Bereik 0–15. Boven 5: nader onderzoeken op depressie. Bron: Sheikh en Yesavage (1986), korte versie van de GDS.">
+				>
+			>
+		>
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"*Geriatric Depression Scale, korte versie (GDS-15)(nl)">
+					description = <"To record the answers to the Geriatric Depression Scale, korte versie (GDS-15)(nl).">
+				>
+				["at0001"] = <
+					text = <"Event Series">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Any event">
+					description = <"The moment the questionnaire was completed.">
+				>
+				["at0003"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0005"] = <
+					text = <"Extension">
+					description = <"Additional information, for example to align with FHIR.">
+				>
+				["at0006"] = <
+					text = <"*Bent u in grote lijnen tevreden met uw leven?(nl)">
+					description = <"*1. Bent u in grote lijnen tevreden met uw leven?(nl)">
+				>
+				["at0007"] = <
+					text = <"*Bent u met veel van uw activiteiten en interesses gestopt?(nl)">
+					description = <"*2. Bent u met veel van uw activiteiten en interesses gestopt?(nl)">
+				>
+				["at0008"] = <
+					text = <"*Hebt u het gevoel dat uw leven leeg is?(nl)">
+					description = <"*3. Hebt u het gevoel dat uw leven leeg is?(nl)">
+				>
+				["at0009"] = <
+					text = <"*Verveelt u zich vaak?(nl)">
+					description = <"*4. Verveelt u zich vaak?(nl)">
+				>
+				["at0010"] = <
+					text = <"*Bent u meestal goedgehumeurd?(nl)">
+					description = <"*5. Bent u meestal goedgehumeurd?(nl)">
+				>
+				["at0011"] = <
+					text = <"*Bent u bang dat u iets ergs zal overkomen?(nl)">
+					description = <"*6. Bent u bang dat u iets ergs zal overkomen?(nl)">
+				>
+				["at0012"] = <
+					text = <"*Voelt u zich meestal gelukkig?(nl)">
+					description = <"*7. Voelt u zich meestal gelukkig?(nl)">
+				>
+				["at0013"] = <
+					text = <"*Voelt u zich vaak hulpeloos?(nl)">
+					description = <"*8. Voelt u zich vaak hulpeloos?(nl)">
+				>
+				["at0014"] = <
+					text = <"*Blijft u liever thuis dan dat u uitgaat en nieuwe dingen doet?(nl)">
+					description = <"*9. Blijft u liever thuis dan dat u uitgaat en nieuwe dingen doet?(nl)">
+				>
+				["at0015"] = <
+					text = <"*Hebt u het gevoel dat u meer problemen met uw geheugen hebt dan de meeste mensen?(nl)">
+					description = <"*10. Hebt u het gevoel dat u meer problemen met uw geheugen hebt dan de meeste mensen?(nl)">
+				>
+				["at0016"] = <
+					text = <"*Vindt u het heerlijk om nu te leven?(nl)">
+					description = <"*11. Vindt u het heerlijk om nu te leven?(nl)">
+				>
+				["at0017"] = <
+					text = <"*Voelt u zich zoals u nu bent tamelijk waardeloos?(nl)">
+					description = <"*12. Voelt u zich zoals u nu bent tamelijk waardeloos?(nl)">
+				>
+				["at0018"] = <
+					text = <"*Voelt u zich vol energie?(nl)">
+					description = <"*13. Voelt u zich vol energie?(nl)">
+				>
+				["at0019"] = <
+					text = <"*Hebt u het gevoel dat uw situatie hopeloos is?(nl)">
+					description = <"*14. Hebt u het gevoel dat uw situatie hopeloos is?(nl)">
+				>
+				["at0020"] = <
+					text = <"*Denkt u dat de meeste mensen het beter hebben dan u?(nl)">
+					description = <"*15. Denkt u dat de meeste mensen het beter hebben dan u?(nl)">
+				>
+				["at0021"] = <
+					text = <"yes">
+					description = <"*Antwoord ja (code gds15-1-ja)(nl)">
+				>
+				["at0022"] = <
+					text = <"no">
+					description = <"*Antwoord nee (code gds15-1-nee)(nl)">
+				>
+				["at0023"] = <
+					text = <"yes">
+					description = <"*Antwoord ja (code gds15-2-ja)(nl)">
+				>
+				["at0024"] = <
+					text = <"no">
+					description = <"*Antwoord nee (code gds15-2-nee)(nl)">
+				>
+				["at0025"] = <
+					text = <"yes">
+					description = <"*Antwoord ja (code gds15-3-ja)(nl)">
+				>
+				["at0026"] = <
+					text = <"no">
+					description = <"*Antwoord nee (code gds15-3-nee)(nl)">
+				>
+				["at0027"] = <
+					text = <"yes">
+					description = <"*Antwoord ja (code gds15-4-ja)(nl)">
+				>
+				["at0028"] = <
+					text = <"no">
+					description = <"*Antwoord nee (code gds15-4-nee)(nl)">
+				>
+				["at0029"] = <
+					text = <"yes">
+					description = <"*Antwoord ja (code gds15-5-ja)(nl)">
+				>
+				["at0030"] = <
+					text = <"no">
+					description = <"*Antwoord nee (code gds15-5-nee)(nl)">
+				>
+				["at0031"] = <
+					text = <"yes">
+					description = <"*Antwoord ja (code gds15-6-ja)(nl)">
+				>
+				["at0032"] = <
+					text = <"no">
+					description = <"*Antwoord nee (code gds15-6-nee)(nl)">
+				>
+				["at0033"] = <
+					text = <"yes">
+					description = <"*Antwoord ja (code gds15-7-ja)(nl)">
+				>
+				["at0034"] = <
+					text = <"no">
+					description = <"*Antwoord nee (code gds15-7-nee)(nl)">
+				>
+				["at0035"] = <
+					text = <"yes">
+					description = <"*Antwoord ja (code gds15-8-ja)(nl)">
+				>
+				["at0036"] = <
+					text = <"no">
+					description = <"*Antwoord nee (code gds15-8-nee)(nl)">
+				>
+				["at0037"] = <
+					text = <"yes">
+					description = <"*Antwoord ja (code gds15-9-ja)(nl)">
+				>
+				["at0038"] = <
+					text = <"no">
+					description = <"*Antwoord nee (code gds15-9-nee)(nl)">
+				>
+				["at0039"] = <
+					text = <"yes">
+					description = <"*Antwoord ja (code gds15-10-ja)(nl)">
+				>
+				["at0040"] = <
+					text = <"no">
+					description = <"*Antwoord nee (code gds15-10-nee)(nl)">
+				>
+				["at0041"] = <
+					text = <"yes">
+					description = <"*Antwoord ja (code gds15-11-ja)(nl)">
+				>
+				["at0042"] = <
+					text = <"no">
+					description = <"*Antwoord nee (code gds15-11-nee)(nl)">
+				>
+				["at0043"] = <
+					text = <"yes">
+					description = <"*Antwoord ja (code gds15-12-ja)(nl)">
+				>
+				["at0044"] = <
+					text = <"no">
+					description = <"*Antwoord nee (code gds15-12-nee)(nl)">
+				>
+				["at0045"] = <
+					text = <"yes">
+					description = <"*Antwoord ja (code gds15-13-ja)(nl)">
+				>
+				["at0046"] = <
+					text = <"no">
+					description = <"*Antwoord nee (code gds15-13-nee)(nl)">
+				>
+				["at0047"] = <
+					text = <"yes">
+					description = <"*Antwoord ja (code gds15-14-ja)(nl)">
+				>
+				["at0048"] = <
+					text = <"no">
+					description = <"*Antwoord nee (code gds15-14-nee)(nl)">
+				>
+				["at0049"] = <
+					text = <"yes">
+					description = <"*Antwoord ja (code gds15-15-ja)(nl)">
+				>
+				["at0050"] = <
+					text = <"no">
+					description = <"*Antwoord nee (code gds15-15-nee)(nl)">
+				>
+				["at0051"] = <
+					text = <"Total score">
+					description = <"Sum of the item scores of all items. Item score: 1 point per answer indicating depression. Range 0–15. Above 5: further assessment for depression. Source: Sheikh and Yesavage (1986), short form of the GDS.">
+				>
+			>
+		>
+	>
+	term_bindings = <
+		["SNOMED-CT"] = <
+			items = <
+				["at0021"] = <[SNOMED-CT::373066001]>
+				["at0022"] = <[SNOMED-CT::373067005]>
+				["at0023"] = <[SNOMED-CT::373066001]>
+				["at0024"] = <[SNOMED-CT::373067005]>
+				["at0025"] = <[SNOMED-CT::373066001]>
+				["at0026"] = <[SNOMED-CT::373067005]>
+				["at0027"] = <[SNOMED-CT::373066001]>
+				["at0028"] = <[SNOMED-CT::373067005]>
+				["at0029"] = <[SNOMED-CT::373066001]>
+				["at0030"] = <[SNOMED-CT::373067005]>
+				["at0031"] = <[SNOMED-CT::373066001]>
+				["at0032"] = <[SNOMED-CT::373067005]>
+				["at0033"] = <[SNOMED-CT::373066001]>
+				["at0034"] = <[SNOMED-CT::373067005]>
+				["at0035"] = <[SNOMED-CT::373066001]>
+				["at0036"] = <[SNOMED-CT::373067005]>
+				["at0037"] = <[SNOMED-CT::373066001]>
+				["at0038"] = <[SNOMED-CT::373067005]>
+				["at0039"] = <[SNOMED-CT::373066001]>
+				["at0040"] = <[SNOMED-CT::373067005]>
+				["at0041"] = <[SNOMED-CT::373066001]>
+				["at0042"] = <[SNOMED-CT::373067005]>
+				["at0043"] = <[SNOMED-CT::373066001]>
+				["at0044"] = <[SNOMED-CT::373067005]>
+				["at0045"] = <[SNOMED-CT::373066001]>
+				["at0046"] = <[SNOMED-CT::373067005]>
+				["at0047"] = <[SNOMED-CT::373066001]>
+				["at0048"] = <[SNOMED-CT::373067005]>
+				["at0049"] = <[SNOMED-CT::373066001]>
+				["at0050"] = <[SNOMED-CT::373067005]>
+			>
+		>
+		["icare4cvd-proms"] = <
+			items = <
+				["at0021"] = <[icare4cvd-proms::gds15-1-ja]>
+				["at0022"] = <[icare4cvd-proms::gds15-1-nee]>
+				["at0023"] = <[icare4cvd-proms::gds15-2-ja]>
+				["at0024"] = <[icare4cvd-proms::gds15-2-nee]>
+				["at0025"] = <[icare4cvd-proms::gds15-3-ja]>
+				["at0026"] = <[icare4cvd-proms::gds15-3-nee]>
+				["at0027"] = <[icare4cvd-proms::gds15-4-ja]>
+				["at0028"] = <[icare4cvd-proms::gds15-4-nee]>
+				["at0029"] = <[icare4cvd-proms::gds15-5-ja]>
+				["at0030"] = <[icare4cvd-proms::gds15-5-nee]>
+				["at0031"] = <[icare4cvd-proms::gds15-6-ja]>
+				["at0032"] = <[icare4cvd-proms::gds15-6-nee]>
+				["at0033"] = <[icare4cvd-proms::gds15-7-ja]>
+				["at0034"] = <[icare4cvd-proms::gds15-7-nee]>
+				["at0035"] = <[icare4cvd-proms::gds15-8-ja]>
+				["at0036"] = <[icare4cvd-proms::gds15-8-nee]>
+				["at0037"] = <[icare4cvd-proms::gds15-9-ja]>
+				["at0038"] = <[icare4cvd-proms::gds15-9-nee]>
+				["at0039"] = <[icare4cvd-proms::gds15-10-ja]>
+				["at0040"] = <[icare4cvd-proms::gds15-10-nee]>
+				["at0041"] = <[icare4cvd-proms::gds15-11-ja]>
+				["at0042"] = <[icare4cvd-proms::gds15-11-nee]>
+				["at0043"] = <[icare4cvd-proms::gds15-12-ja]>
+				["at0044"] = <[icare4cvd-proms::gds15-12-nee]>
+				["at0045"] = <[icare4cvd-proms::gds15-13-ja]>
+				["at0046"] = <[icare4cvd-proms::gds15-13-nee]>
+				["at0047"] = <[icare4cvd-proms::gds15-14-ja]>
+				["at0048"] = <[icare4cvd-proms::gds15-14-nee]>
+				["at0049"] = <[icare4cvd-proms::gds15-15-ja]>
+				["at0050"] = <[icare4cvd-proms::gds15-15-nee]>
+			>
+		>
+	>

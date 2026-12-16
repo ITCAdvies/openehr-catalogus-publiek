@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="openEHR/v1/Template">
+	<id>50e49260-2294-522e-85c1-4ea86b88faa1</id>
+	<name>ITCAdvies Telemonitoring - Personal goals.v2</name>
+	<description>
+		<original_author>
+			<item><key>name</key><value>Operationele Data Catalogus</value></item>
+			<item><key>organisation</key><value>ITCAdvies</value></item>
+			<item><key>email</key><value>igor.schoonbrood@itcadvies.nl</value></item>
+		</original_author>
+		<lifecycle_state>Initial</lifecycle_state>
+		<details>
+			<purpose>The goals the patient sets in the app (for example walking every day or a target weight), next to the treatment objective of the care professional.</purpose>
+			<keywords>
+				<item>Personal goals</item>
+				<item>Telemonitoring</item>
+				<item>Process template</item>
+				<item>Usecase template</item>
+				<item>ITCAdvies</item>
+				<item>Operational Data Catalogue</item>
+			</keywords>
+			<use>Process template of the use case Telemonitoring (The patient sets personal goals), composed by the Data Catalogue (ITCAdvies) from the templates of the data elements Treatment objective. Each data element is an optional section; within it the paths equal those of the template of the data element. Building blocks (data element templates, taken over unchanged): Treatment objective (nl.itcadvies::openEHR-EHR-COMPOSITION.treatment_objective.v4.0.0). This use case does not narrow them.</use>
+			<misuse>Not for data outside this process step; for a single data element use the template of that data element.</misuse>
+			<copyright>© ITCAdvies</copyright>
+		</details>
+		<other_details>
+			<item><key>custodian_organisation</key><value>ITCAdvies</value></item>
+			<item><key>original_namespace</key><value>nl.itcadvies</value></item>
+			<item><key>original_publisher</key><value>ITCAdvies</value></item>
+			<item><key>custodian_namespace</key><value>nl.itcadvies</value></item>
+			<item><key>licence</key><value>This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</value></item>
+			<item><key>references</key><value>Use case Telemonitoring in the Data Catalogue, proof of concept by ITCAdvies; process step: The patient sets personal goals; building blocks: the templates of the data elements Treatment objective; Regional CDR Standards Framework (ITCAdvies), agreements AF-35 and AF-48.</value></item>
+			<item><key>purpose_nl</key><value>De doelen die de patiënt zelf instelt in de app (bijvoorbeeld dagelijks wandelen of een streefgewicht), naast het behandeldoel van de zorgverlener.</value></item>
+			<item><key>use_nl</key><value>Procestemplate van de usecase Telemonitoring (De patiënt stelt eigen doelen in), door de Operationele Data Catalogus (ITCAdvies) samengesteld uit de templates van de data-elementen Behandeldoel. Elk data-element is een optionele sectie; daarbinnen zijn de paden gelijk aan die in de template van het data-element. Bouwstenen (templates van de data-elementen, ongewijzigd overgenomen): Behandeldoel (nl.itcadvies::openEHR-EHR-COMPOSITION.treatment_objective.v4.0.0). Deze usecase perkt ze niet in.</value></item>
+			<item><key>misuse_nl</key><value>Niet voor gegevens buiten deze processtap; gebruik voor één data-element de template van dat data-element.</value></item>
+		</other_details>
+	</description>
+	<definition xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Treatment objective" max="1">
+			<Item xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.goal.v1" path="/items">
+				<Rule path="/data[at0001]/items[at0003]" max="0" />
+				<Rule path="/data[at0001]/items[at0004]" max="0" />
+				<Rule path="/data[at0001]/items[at0005]/items[at0006]" max="0" />
+				<Rule path="/data[at0001]/items[at0005]/items[at0008]" max="0" />
+				<Rule path="/data[at0001]/items[at0005]/items[at0018]" max="0" />
+				<Rule path="/data[at0001]/items[at0005]/items[at0023]" max="0" />
+				<Rule path="/data[at0001]/items[at0005]/items[at0024]" max="0" />
+				<Rule path="/data[at0001]/items[at0012]" max="0" />
+				<Rule path="/data[at0001]/items[at0013]" max="0" />
+				<Rule path="/data[at0001]/items[at0022]" max="0" />
+				<Rule path="/protocol[at0026]/items[at0029]" max="0" />
+				<Rule path="/data[at0001]/items[at0005]/items[at0007]">
+					<constraint xsi:type="multipleConstraint">
+						<includedTypes>Quantity</includedTypes>
+					</constraint>
+				</Rule>
+			</Item>
+		</Content>
+		<Context>
+			<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.regional_context.v0" path="/context/other_context[at0001]/items" />
+		</Context>
+	</definition>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+		<digest id="MD5-CAM-1.0.1">3B0765A6B395C9D01595FDF2D440E6CB</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-EVALUATION.goal.v1">
+		<digest id="MD5-CAM-1.0.1">394D4B763C4590B752C3A9E5E21EB29B</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-SECTION.adhoc.v1">
+		<digest id="MD5-CAM-1.0.1">9FC6BA2D63BE451F034CE25153F4E298</digest>
+	</integrity_checks>
+</template>

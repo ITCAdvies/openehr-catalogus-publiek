@@ -1,0 +1,50 @@
+# Haalt elke ochtend de openbare templates en archetypes op uit de Data Catalogus van ITCAdvies
+# (export.itcadvies.nl, gemaakt om 04:30 UTC) en commit alleen als er iets veranderd is.
+name: Bijwerken uit de catalogus
+
+on:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bijwerken
+  cancel-in-progress: false
+
+jobs:
+  bijwerken:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Export ophalen en controleren
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/catalogus.zip" \
+            https://export.itcadvies.nl/catalogus/downloads/catalogus-archetype-designer.zip
+          nieuw="$RUNNER_TEMP/nieuw"
+          mkdir -p "$nieuw"
+          unzip -q "$RUNNER_TEMP/catalogus.zip" -d "$nieuw"
+          # Alleen de bekende vormen: README.md, OET's per soort en ADL's. Iets anders = stoppen.
+          vreemd=$(cd "$nieuw" && find . -type f | sed 's|^\./||' \
+            | grep -vE '^(README\.md|local/templates/(data-elementen|usecase-templates|vragenlijsten)/[a-z0-9][a-z0-9-]*\.oet|local/archetypes/openEHR-EHR-[A-Z_]+\.[A-Za-z0-9_-]+\.v[0-9]+\.adl)$' || true)
+          if [ -n "$vreemd" ]; then echo "Onverwachte bestanden:"; echo "$vreemd"; exit 1; fi
+          # Nooit leeg maken door een halve export.
+          aantal=$(find "$nieuw/local/templates" -name '*.oet' | wc -l)
+          echo "templates: $aantal"
+          [ "$aantal" -ge 50 ] || { echo "Te weinig templates ($aantal), niets gewijzigd."; exit 1; }
+          rm -rf local README.md
+          cp -R "$nieuw/." .
+
+      - name: Committen als er iets veranderd is
+        run: |
+          set -euo pipefail
+          git add -A local README.md
+          if git diff --cached --quiet; then echo "Geen wijzigingen."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Bijgewerkt uit de Data Catalogus ($(date -u +%Y-%m-%d))"
+          git push

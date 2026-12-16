@@ -1,0 +1,217 @@
+archetype (adl_version=1.4; uid=7d3ebf14-99d1-4689-a419-77fd8df47ced)
+	openEHR-EHR-CLUSTER.maternity_care_details.v0
+
+concept
+	[at0000]	-- Maternity care details
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Operationele Data Catalogus (Claude)">
+				["organisation"] = <"ITCAdvies">
+			>
+			accreditation = <"Vastgesteld door Igor Schoonbrood op 2026-11-19">
+		>
+	>
+description
+	original_author = <
+		["name"] = <"Operationele Data Catalogus">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-11-19">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record details of postnatal home care (maternity care, Dutch: kraamzorg) and of assistance at birth by a maternity care assistant (Dutch: partusassistentie) that the generic service archetype does not provide: the number of hours of maternity care indicated and delivered, the reason fewer hours were delivered, and for assistance at birth the time of the call-out, the time the assistance ended and the stage of labour on arrival.">
+			use = <"Use in ACTION.service, in the slot Service detail. For maternity care: Service name is postpartum care; record the indicated hours with the date of the indication as the Time of the ACTION (there are up to three indication moments, one ACTION each) and the delivered hours once, after the maternity care record has been closed. For assistance at birth: Service name is assistance at birth; the Time of the ACTION is the arrival of the maternity care assistant at the location. Record in the record of the mother.">
+			keywords = <"maternity care", "postnatal care", "kraamzorg", "partusassistentie", "assistance at birth", "maternity care assistant", "hours">
+			misuse = <"Not to be used for the birth itself: use ACTION.procedure for the delivery. Not to be used for the request for maternity care: use INSTRUCTION.service_request.">
+			copyright = <"© ITCAdvies">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Vastleggen van gegevens over kraamzorg en partusassistentie die het algemene archetype voor een dienst niet biedt: het aantal uur kraamzorg dat is geïndiceerd en dat is geleverd, de reden dat er minder uren zijn geleverd, en bij partusassistentie het tijdstip van de oproep, het tijdstip waarop de assistentie eindigde en het stadium van de partus bij aankomst.">
+			use = <"Gebruiken in ACTION.service, in het slot Service detail. Voor kraamzorg: Service name is kraamzorg; leg de geïndiceerde uren vast met de datum van de indicatie als Time van de ACTION (er zijn tot drie indicatiemomenten, elk een eigen ACTION) en de geleverde uren eenmalig, nadat het kraamdossier is afgesloten. Voor partusassistentie: Service name is partusassistentie; de Time van de ACTION is de aankomst van de partusassistent op de locatie. Vastleggen in het dossier van de moeder.">
+			keywords = <"kraamzorg", "kraamweek", "partusassistentie", "kraamverzorgende", "uren", "indicatie">
+			misuse = <"Niet gebruiken voor de bevalling zelf: gebruik ACTION.procedure voor de bevalling. Niet gebruiken voor de aanvraag van kraamzorg: gebruik INSTRUCTION.service_request.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["references"] = <"Nictiz Geboortezorg 4.0.0-beta.2, Perinatale Dataset (PWD) 3.2: Kraamzorg (GeïndiceerdAantalUurKraamzorg, GeleverdAantalUurKraamzorg, RedenMinderKraamzorgGeleverd) and Partusassistentie (OproepDatumTijd, AankomstDatumTijd, EindDatumTijd, PartusStadiumWaarde), transactions Kernset Kraamzorg and Kraam. Usecase Geboortezorg of the Operationele Data Catalogus (plan geboortezorg phase 1c, 19-11-2026).">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	CLUSTER[at0000] matches {	-- Maternity care details
+		items cardinality matches {1..*; unordered} matches {
+			ELEMENT[at0001] occurrences matches {0..1} matches {	-- Indicated hours of maternity care
+				value matches {
+					C_DV_QUANTITY <
+						property = <[openehr::128]>
+						list = <
+							["1"] = <
+								units = <"h">
+								magnitude = <|0.0..200.0|>
+							>
+						>
+					>
+				}
+			}
+			ELEMENT[at0002] occurrences matches {0..1} matches {	-- Delivered hours of maternity care
+				value matches {
+					C_DV_QUANTITY <
+						property = <[openehr::128]>
+						list = <
+							["1"] = <
+								units = <"h">
+								magnitude = <|0.0..200.0|>
+							>
+						>
+					>
+				}
+			}
+			ELEMENT[at0003] occurrences matches {0..*} matches {	-- Reason fewer hours delivered
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
+			ELEMENT[at0004] occurrences matches {0..1} matches {	-- Call-out date/time
+				value matches {
+					DV_DATE_TIME matches {*}
+				}
+			}
+			ELEMENT[at0005] occurrences matches {0..1} matches {	-- End date/time
+				value matches {
+					DV_DATE_TIME matches {*}
+				}
+			}
+			ELEMENT[at0006] occurrences matches {0..1} matches {	-- Stage of labour on arrival
+				value matches {
+					DV_CODED_TEXT matches {
+						defining_code matches {
+							[local::
+							at0010, 	-- First stage of labour
+							at0011, 	-- Second stage of labour
+							at0012] 	-- Arrived after the birth
+						}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	terminologies_available = <"SNOMED-CT", ...>
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Maternity care details">
+					description = <"Details of postnatal home care (maternity care) and of assistance at birth by a maternity care assistant.">
+				>
+				["at0001"] = <
+					text = <"Indicated hours of maternity care">
+					description = <"The number of hours of maternity care indicated at this moment. There are up to three indication moments in the care process.">
+				>
+				["at0002"] = <
+					text = <"Delivered hours of maternity care">
+					description = <"The number of hours of maternity care delivered, recorded once after the maternity care record has been closed.">
+				>
+				["at0003"] = <
+					text = <"Reason fewer hours delivered">
+					description = <"The reason fewer hours of maternity care were delivered than indicated, for example because the mother was admitted to hospital.">
+				>
+				["at0004"] = <
+					text = <"Call-out date/time">
+					description = <"The date and time the maternity care assistant was called out to assist at the birth.">
+				>
+				["at0005"] = <
+					text = <"End date/time">
+					description = <"The date and time the assistance at birth ended.">
+				>
+				["at0006"] = <
+					text = <"Stage of labour on arrival">
+					description = <"The stage of labour in which the maternity care assistant arrived.">
+				>
+				["at0010"] = <
+					text = <"First stage of labour">
+					description = <"The maternity care assistant arrived during the first stage of labour (dilatation).">
+				>
+				["at0011"] = <
+					text = <"Second stage of labour">
+					description = <"The maternity care assistant arrived during the second stage of labour (expulsion).">
+				>
+				["at0012"] = <
+					text = <"Arrived after the birth">
+					description = <"The maternity care assistant arrived after the child was born.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Kraamzorgdetails">
+					description = <"Gegevens over kraamzorg en over partusassistentie door een kraamverzorgende.">
+				>
+				["at0001"] = <
+					text = <"Geïndiceerd aantal uur kraamzorg">
+					description = <"Het aantal uur kraamzorg dat op dit moment is geïndiceerd. In het zorgproces zijn er tot drie indicatiemomenten.">
+				>
+				["at0002"] = <
+					text = <"Geleverd aantal uur kraamzorg">
+					description = <"Het aantal uur kraamzorg dat is geleverd, eenmalig vastgelegd nadat het kraamdossier is afgesloten.">
+				>
+				["at0003"] = <
+					text = <"Reden minder kraamzorg geleverd">
+					description = <"De reden dat er minder uur kraamzorg is geleverd dan geïndiceerd, bijvoorbeeld omdat de moeder in het ziekenhuis werd opgenomen.">
+				>
+				["at0004"] = <
+					text = <"Oproepdatum/-tijd">
+					description = <"Datum en tijd waarop de partusassistentie is opgeroepen om te komen.">
+				>
+				["at0005"] = <
+					text = <"Einddatum/-tijd">
+					description = <"Datum en tijd waarop de partusassistentie is geëindigd.">
+				>
+				["at0006"] = <
+					text = <"Partusstadium bij aankomst">
+					description = <"Het stadium van de partus waarin de partusassistent is gearriveerd.">
+				>
+				["at0010"] = <
+					text = <"Eerste fase van de bevalling">
+					description = <"De partusassistent arriveerde tijdens de ontsluitingsfase.">
+				>
+				["at0011"] = <
+					text = <"Tweede fase van de bevalling">
+					description = <"De partusassistent arriveerde tijdens de uitdrijvingsfase.">
+				>
+				["at0012"] = <
+					text = <"Na de geboorte gearriveerd">
+					description = <"De partusassistent arriveerde nadat het kind was geboren.">
+				>
+			>
+		>
+	>
+	term_bindings = <
+		["SNOMED-CT"] = <
+			items = <
+				["at0001"] = <[SNOMED-CT::160631000146109]>
+				["at0002"] = <[SNOMED-CT::611401000146106]>
+				["at0003"] = <[SNOMED-CT::611411000146108]>
+				["at0004"] = <[SNOMED-CT::183730002]>
+				["at0010"] = <[SNOMED-CT::6893006]>
+				["at0011"] = <[SNOMED-CT::42857002]>
+			>
+		>
+	>

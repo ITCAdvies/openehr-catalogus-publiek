@@ -1,0 +1,117 @@
+archetype (adl_version=1.4; uid=d8d56ee9-7a63-46ef-b930-89dfb94c8d5d)
+	openEHR-EHR-ADMIN_ENTRY.fetus.v0
+
+concept
+	[at0000]	-- Fetus
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Operationele Data Catalogus (Claude)">
+				["organisation"] = <"ITCAdvies">
+			>
+			accreditation = <"Vastgesteld door Igor Schoonbrood op 2026-11-19">
+		>
+	>
+description
+	original_author = <
+		["name"] = <"Operationele Data Catalogus">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-11-19">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record one fetus of a pregnancy in the record of the mother as an entry of its own, with its identification.">
+			use = <"Use in the record of the mother to record that a fetus is known in a pregnancy (decision K5: fetus in the EHR of the mother), with the identification of the fetus (label such as baby A, identifier, birth order) in the CLUSTER.fetus_identifier slot. Observations about the fetus (for example ultrasound findings) refer to the same identification. After the birth the child gets an own EHR.">
+			keywords = <"fetus", "multiple pregnancy", "twin", "pregnancy">
+			misuse = <"Not to be used for findings about the fetus (use the observation archetypes with the fetus identifier) or for the child after birth (use the demographic data of the child).">
+			copyright = <"© ITCAdvies">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Eén foetus van een zwangerschap vastleggen in het dossier van de moeder als eigen entry, met de identificatie ervan.">
+			use = <"Gebruiken in het dossier van de moeder om vast te leggen dat er in een zwangerschap een foetus bekend is (besluit K5: foetus in het EHR van de moeder), met de identificatie van de foetus (label zoals baby A, nummer, rangnummer) in het slot CLUSTER.fetus_identifier. Waarnemingen over de foetus (bijvoorbeeld echobevindingen) verwijzen naar dezelfde identificatie. Na de geboorte krijgt het kind een eigen EHR.">
+			keywords = <"foetus", "meerling", "tweeling", "zwangerschap">
+			misuse = <"Niet gebruiken voor bevindingen over de foetus (gebruik de observatie-archetypes met de foetus-identificatie) of voor het kind na de geboorte (gebruik de persoonsgegevens van het kind).">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["references"] = <"Nictiz Geboortezorg 4.0.0-beta.2, Perinatale Dataset (PWD) 3.2, concept Foetus (bc-Fetus, in FHIR STU3 a BodySite; in R4 BodyStructure). Usecase Geboortezorg of the Operationele Data Catalogus (19-11-2026): an entry so that the fetus can be exchanged via openFHIR (a composition without content cannot be translated).">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	ADMIN_ENTRY[at0000] matches {	-- Fetus
+		data matches {
+			ITEM_TREE[at0001] matches {	-- Tree
+				items cardinality matches {1..*; unordered} matches {
+					allow_archetype CLUSTER[at0002] occurrences matches {1..1} matches {	-- Fetus identification
+						include
+							archetype_id/value matches {/openEHR-EHR-CLUSTER\.fetus_identifier(-[a-zA-Z0-9_]+)*\.v0/}
+					}
+					ELEMENT[at0003] occurrences matches {0..1} matches {	-- Comment
+						value matches {
+							DV_TEXT matches {*}
+						}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	terminologies_available = <"SNOMED-CT", ...>
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Fetus">
+					description = <"One fetus of a pregnancy, in the record of the mother.">
+				>
+				["at0001"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Fetus identification">
+					description = <"The identification of the fetus (label, identifier, birth order).">
+				>
+				["at0003"] = <
+					text = <"Comment">
+					description = <"Additional narrative about the fetus not captured in other fields.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Foetus">
+					description = <"Eén foetus van een zwangerschap, in het dossier van de moeder.">
+				>
+				["at0001"] = <
+					text = <"Boom">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Identificatie foetus">
+					description = <"De identificatie van de foetus (label, nummer, rangnummer).">
+				>
+				["at0003"] = <
+					text = <"Toelichting">
+					description = <"Aanvullende tekst over de foetus die niet in andere velden past.">
+				>
+			>
+		>
+	>

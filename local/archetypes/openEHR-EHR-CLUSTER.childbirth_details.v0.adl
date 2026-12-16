@@ -1,0 +1,508 @@
+archetype (adl_version=1.4; uid=c249f05c-0d0b-4c10-b9ca-041c409f0969)
+	openEHR-EHR-CLUSTER.childbirth_details.v0
+
+concept
+	[at0000]	-- Childbirth details
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Operationele Data Catalogus (Claude)">
+				["organisation"] = <"ITCAdvies">
+			>
+			accreditation = <"Vastgesteld door Igor Schoonbrood op 2026-11-19">
+		>
+	>
+description
+	original_author = <
+		["name"] = <"Operationele Data Catalogus">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-11-17">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record details about the outcome of a childbirth that are not part of the procedure itself: the length of the hospital stay of the mother around the birth, the gestational age and the actual place of birth, the rupture of the membranes, the aspect of the amniotic fluid and the start of active pushing, the onset and duration of labour, the delivery of the placenta, and per child the birth weight, the sex and the presentation at birth.">
+			use = <"Use in ACTION.procedure for the birth (Procedure name: the mode of delivery, for example vaginal delivery or caesarean section; Time: the date of birth), in the slot Extension, because the slot Procedure detail only allows device and anatomical location clusters. Record one Newborn per child; for a multiple birth one Newborn per child. This is a summary in the record of the mother; detailed newborn data belong in the record of the child.">
+			keywords = <"childbirth", "delivery", "birth", "newborn", "birth weight", "length of stay">
+			misuse = <"Not to be used for the counts of previous pregnancies and births: use EVALUATION.obstetric_summary. Not to be used for the measurement of the weight of the child after birth: use OBSERVATION.body_weight in the record of the child.">
+			copyright = <"© ITCAdvies">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Vastleggen van gegevens over de afloop van een bevalling die niet bij de verrichting zelf horen: de duur van de ziekenhuisopname van de moeder rond de bevalling, de zwangerschapsduur en de werkelijke plaats van de baring, het breken van de vliezen, de aard van het vruchtwater en het begin van het actief meepersen, het begin en de duur van de baring, de geboorte van de placenta, en per kind het geboortegewicht, het geslacht en de ligging bij de geboorte.">
+			use = <"Gebruiken in ACTION.procedure voor de bevalling (Procedure name: de manier van bevallen, bijvoorbeeld een vaginale bevalling of een keizersnede; Time: de datum van de geboorte), in het slot Extension, omdat het slot Procedure detail alleen clusters voor een hulpmiddel en een anatomische locatie toestaat. Leg per kind één Pasgeborene vast; bij een meerling één Pasgeborene per kind. Dit is een samenvatting in het dossier van de moeder; uitgebreide gegevens van de pasgeborene horen in het dossier van het kind.">
+			keywords = <"bevalling", "partus", "geboorte", "pasgeborene", "geboortegewicht", "opnameduur", "plaats baring", "vruchtwater", "vliezen", "meepersen", "ontsluiting", "placenta", "ligging">
+			misuse = <"Niet gebruiken voor de aantallen eerdere zwangerschappen en bevallingen: gebruik EVALUATION.obstetric_summary. Niet gebruiken voor het meten van het gewicht van het kind na de geboorte: gebruik OBSERVATION.body_weight in het dossier van het kind.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["references"] = <"The pregnancy items of the IBD data set (delivery, length of stay, birth weight and sex per child). Usecase IBD of the Operationele Data Catalogus (plan IBD elements phase 4b, 17-11-2026). Extended for the usecase Geboortezorg with Nictiz Geboortezorg 4.0.0-beta.2, PWD 3.2 (WerkelijkePlaatsBaring, Zwangerschapsduur, GebrokenVliezen, AardAflopendVruchtwater, ActiefMeepersen; plan geboortezorg phase 1e, 19-11-2026); phase 3a (19-11-2026): WijzeBeginBaring, Actieve ontsluiting, DuurUitdrijving, LiggingKind and Placenta (wijze en tijdstip geboorte, compleet, compleetheid vliezen, PA).">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	CLUSTER[at0000] matches {	-- Childbirth details
+		items cardinality matches {1..*; unordered} matches {
+			ELEMENT[at0001] occurrences matches {0..1} matches {	-- Length of hospital stay
+				value matches {
+					DV_DURATION matches {*}
+				}
+			}
+			ELEMENT[at0009] occurrences matches {0..1} matches {	-- Gestational age at birth
+				value matches {
+					DV_DURATION matches {*}
+				}
+			}
+			ELEMENT[at0005] occurrences matches {0..1} matches {	-- Place of birth
+				value matches {
+					DV_CODED_TEXT matches {
+						defining_code matches {
+							[local::
+							at0020, 	-- Home
+							at0021, 	-- Birth centre
+							at0022, 	-- Hospital
+							at0023, 	-- During transport
+							at0024] 	-- Abroad
+						}
+					}
+				}
+			}
+			ELEMENT[at0006] occurrences matches {0..1} matches {	-- Rupture of membranes
+				value matches {
+					DV_DATE_TIME matches {*}
+				}
+			}
+			ELEMENT[at0007] occurrences matches {0..1} matches {	-- Aspect of amniotic fluid
+				value matches {
+					DV_CODED_TEXT matches {
+						defining_code matches {
+							[local::
+							at0030, 	-- Clear
+							at0031, 	-- Meconium-stained
+							at0032] 	-- Blood-stained
+						}
+					}
+				}
+			}
+			ELEMENT[at0008] occurrences matches {0..1} matches {	-- Start of active pushing
+				value matches {
+					DV_DATE_TIME matches {*}
+				}
+			}
+			ELEMENT[at0040] occurrences matches {0..1} matches {	-- Onset of labour
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
+			ELEMENT[at0041] occurrences matches {0..1} matches {	-- Start of active first stage
+				value matches {
+					DV_DATE_TIME matches {*}
+				}
+			}
+			ELEMENT[at0042] occurrences matches {0..1} matches {	-- Duration of active first stage
+				value matches {
+					DV_DURATION matches {*}
+				}
+			}
+			ELEMENT[at0043] occurrences matches {0..1} matches {	-- Duration of second stage
+				value matches {
+					DV_DURATION matches {*}
+				}
+			}
+			CLUSTER[at0002] occurrences matches {0..*} matches {	-- Newborn
+				items cardinality matches {1..*; unordered} matches {
+					ELEMENT[at0003] occurrences matches {0..1} matches {	-- Birth weight
+						value matches {
+							C_DV_QUANTITY <
+								property = <[openehr::124]>
+								list = <
+									["1"] = <
+										units = <"g">
+										magnitude = <|0.0..10000.0|>
+									>
+									["2"] = <
+										units = <"kg">
+										magnitude = <|0.0..10.0|>
+									>
+								>
+							>
+						}
+					}
+					ELEMENT[at0004] occurrences matches {0..1} matches {	-- Sex
+						value matches {
+							DV_CODED_TEXT matches {
+								defining_code matches {
+									[local::
+									at0010, 	-- Male
+									at0011, 	-- Female
+									at0012] 	-- Undifferentiated
+								}
+							}
+						}
+					}
+					ELEMENT[at0044] occurrences matches {0..1} matches {	-- Presentation at birth
+						value matches {
+							DV_TEXT matches {*}
+						}
+					}
+				}
+			}
+			CLUSTER[at0050] occurrences matches {0..1} matches {	-- Placenta
+				items cardinality matches {1..*; unordered} matches {
+					ELEMENT[at0051] occurrences matches {0..1} matches {	-- Date/time of delivery of placenta
+						value matches {
+							DV_DATE_TIME matches {*}
+						}
+					}
+					ELEMENT[at0052] occurrences matches {0..1} matches {	-- Method of delivery of placenta
+						value matches {
+							DV_TEXT matches {*}
+						}
+					}
+					ELEMENT[at0053] occurrences matches {0..1} matches {	-- Completeness of placenta
+						value matches {
+							DV_TEXT matches {*}
+						}
+					}
+					ELEMENT[at0054] occurrences matches {0..1} matches {	-- Completeness of membranes
+						value matches {
+							DV_TEXT matches {*}
+						}
+					}
+					ELEMENT[at0055] occurrences matches {0..1} matches {	-- Sent for pathology
+						value matches {
+							DV_BOOLEAN matches {*}
+						}
+					}
+					ELEMENT[at0056] occurrences matches {0..1} matches {	-- Pathology result
+						value matches {
+							DV_TEXT matches {*}
+						}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	terminologies_available = <"SNOMED-CT", "LOINC", ...>
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Childbirth details">
+					description = <"Details about the outcome of a childbirth: the length of the hospital stay of the mother and per child the birth weight and the sex.">
+				>
+				["at0001"] = <
+					text = <"Length of hospital stay">
+					description = <"The length of the hospital stay of the mother around the birth, from admission to discharge.">
+				>
+				["at0002"] = <
+					text = <"Newborn">
+					description = <"A child born at this birth.">
+				>
+				["at0003"] = <
+					text = <"Birth weight">
+					description = <"The weight of the child at birth.">
+				>
+				["at0004"] = <
+					text = <"Sex">
+					description = <"The sex of the child at birth.">
+				>
+				["at0005"] = <
+					text = <"Place of birth">
+					description = <"The type of location where the child was actually born.">
+				>
+				["at0006"] = <
+					text = <"Rupture of membranes">
+					description = <"The date and time the rupture of the membranes was detected.">
+				>
+				["at0007"] = <
+					text = <"Aspect of amniotic fluid">
+					description = <"The aspect (colour) of the amniotic fluid.">
+				>
+				["at0008"] = <
+					text = <"Start of active pushing">
+					description = <"The date and time active pushing started in the second stage of labour.">
+				>
+				["at0009"] = <
+					text = <"Gestational age at birth">
+					description = <"The gestational age at the time of the birth.">
+				>
+				["at0020"] = <
+					text = <"Home">
+					description = <"The child was born at home.">
+				>
+				["at0021"] = <
+					text = <"Birth centre">
+					description = <"The child was born in a birth centre.">
+				>
+				["at0022"] = <
+					text = <"Hospital">
+					description = <"The child was born in a hospital.">
+				>
+				["at0023"] = <
+					text = <"During transport">
+					description = <"The child was born during transport.">
+				>
+				["at0024"] = <
+					text = <"Abroad">
+					description = <"The child was born abroad.">
+				>
+				["at0030"] = <
+					text = <"Clear">
+					description = <"The amniotic fluid is clear.">
+				>
+				["at0031"] = <
+					text = <"Meconium-stained">
+					description = <"The amniotic fluid contains meconium.">
+				>
+				["at0032"] = <
+					text = <"Blood-stained">
+					description = <"The amniotic fluid contains blood.">
+				>
+				["at0040"] = <
+					text = <"Onset of labour">
+					description = <"How labour started: spontaneous onset, spontaneous rupture of membranes or induction of labour.">
+				>
+				["at0041"] = <
+					text = <"Start of active first stage">
+					description = <"The date and time the active first stage of labour started.">
+				>
+				["at0042"] = <
+					text = <"Duration of active first stage">
+					description = <"The duration of the active first stage of labour.">
+				>
+				["at0043"] = <
+					text = <"Duration of second stage">
+					description = <"The duration of the second stage of labour, from the start of active pushing to the birth.">
+				>
+				["at0044"] = <
+					text = <"Presentation at birth">
+					description = <"The presenting part and position of the child at birth.">
+				>
+				["at0050"] = <
+					text = <"Placenta">
+					description = <"Details about the delivery and examination of the placenta.">
+				>
+				["at0051"] = <
+					text = <"Date/time of delivery of placenta">
+					description = <"The date and time the placenta was delivered.">
+				>
+				["at0052"] = <
+					text = <"Method of delivery of placenta">
+					description = <"How the placenta was delivered, for example by maternal effort, controlled cord traction or manual removal.">
+				>
+				["at0053"] = <
+					text = <"Completeness of placenta">
+					description = <"Whether the placenta was complete at delivery.">
+				>
+				["at0054"] = <
+					text = <"Completeness of membranes">
+					description = <"Whether the fetal membranes were complete at delivery.">
+				>
+				["at0055"] = <
+					text = <"Sent for pathology">
+					description = <"Whether the placenta was sent for pathological examination.">
+				>
+				["at0056"] = <
+					text = <"Pathology result">
+					description = <"The result of the pathological examination of the placenta.">
+				>
+				["at0010"] = <
+					text = <"Male">
+					description = <"The child is male.">
+				>
+				["at0011"] = <
+					text = <"Female">
+					description = <"The child is female.">
+				>
+				["at0012"] = <
+					text = <"Undifferentiated">
+					description = <"The sex of the child could not be determined at birth.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Gegevens bevalling">
+					description = <"Gegevens over de afloop van een bevalling: de duur van de ziekenhuisopname van de moeder en per kind het geboortegewicht en het geslacht.">
+				>
+				["at0001"] = <
+					text = <"Opnameduur">
+					description = <"De duur van de ziekenhuisopname van de moeder rond de bevalling, van opname tot ontslag.">
+				>
+				["at0002"] = <
+					text = <"Pasgeborene">
+					description = <"Een kind dat bij deze bevalling is geboren.">
+				>
+				["at0003"] = <
+					text = <"Geboortegewicht">
+					description = <"Het gewicht van het kind bij de geboorte.">
+				>
+				["at0004"] = <
+					text = <"Geslacht">
+					description = <"Het geslacht van het kind bij de geboorte.">
+				>
+				["at0005"] = <
+					text = <"Werkelijke plaats baring">
+					description = <"Het type locatie waar het kind werkelijk is geboren.">
+				>
+				["at0006"] = <
+					text = <"Gebroken vliezen">
+					description = <"Datum en tijd waarop is geconstateerd dat de vliezen zijn gebroken.">
+				>
+				["at0007"] = <
+					text = <"Aard vruchtwater">
+					description = <"De aard (kleur) van het vruchtwater.">
+				>
+				["at0008"] = <
+					text = <"Begin actief meepersen">
+					description = <"Datum en tijd waarop het actief meepersen in de uitdrijvingsfase begon.">
+				>
+				["at0009"] = <
+					text = <"Zwangerschapsduur bij geboorte">
+					description = <"De zwangerschapsduur op het moment van de geboorte.">
+				>
+				["at0020"] = <
+					text = <"Thuis">
+					description = <"Het kind is thuis geboren.">
+				>
+				["at0021"] = <
+					text = <"Geboortecentrum">
+					description = <"Het kind is in een geboortecentrum geboren.">
+				>
+				["at0022"] = <
+					text = <"Ziekenhuis">
+					description = <"Het kind is in een ziekenhuis geboren.">
+				>
+				["at0023"] = <
+					text = <"Tijdens transport">
+					description = <"Het kind is tijdens transport geboren.">
+				>
+				["at0024"] = <
+					text = <"Buitenland">
+					description = <"Het kind is in het buitenland geboren.">
+				>
+				["at0030"] = <
+					text = <"Helder">
+					description = <"Het vruchtwater is helder.">
+				>
+				["at0031"] = <
+					text = <"Meconiumhoudend">
+					description = <"Het vruchtwater bevat meconium.">
+				>
+				["at0032"] = <
+					text = <"Bloederig">
+					description = <"Het vruchtwater bevat bloed.">
+				>
+				["at0040"] = <
+					text = <"Wijze begin baring">
+					description = <"Hoe de baring begon: spontaan, met spontaan breken van de vliezen of door inleiding.">
+				>
+				["at0041"] = <
+					text = <"Begin actieve ontsluiting">
+					description = <"Datum en tijd waarop de actieve ontsluitingsfase begon.">
+				>
+				["at0042"] = <
+					text = <"Duur actieve ontsluiting">
+					description = <"De duur van de actieve ontsluitingsfase.">
+				>
+				["at0043"] = <
+					text = <"Duur uitdrijving">
+					description = <"De duur van de uitdrijvingsfase, van het begin van het actief meepersen tot de geboorte.">
+				>
+				["at0044"] = <
+					text = <"Ligging bij geboorte">
+					description = <"Het voorliggend deel en de stand van het kind bij de geboorte.">
+				>
+				["at0050"] = <
+					text = <"Placenta">
+					description = <"Gegevens over de geboorte en het onderzoek van de placenta.">
+				>
+				["at0051"] = <
+					text = <"Tijdstip geboorte placenta">
+					description = <"Datum en tijd waarop de placenta is geboren.">
+				>
+				["at0052"] = <
+					text = <"Wijze geboorte placenta">
+					description = <"Hoe de placenta is geboren, bijvoorbeeld op kracht van de moeder, met controlled cord traction of manueel verwijderd.">
+				>
+				["at0053"] = <
+					text = <"Placenta compleet">
+					description = <"Of de placenta bij de geboorte compleet was.">
+				>
+				["at0054"] = <
+					text = <"Compleetheid vliezen">
+					description = <"Of de vruchtvliezen bij de geboorte compleet waren.">
+				>
+				["at0055"] = <
+					text = <"Placenta naar PA">
+					description = <"Of de placenta is ingestuurd voor pathologisch onderzoek.">
+				>
+				["at0056"] = <
+					text = <"Uitslag PA">
+					description = <"De uitslag van het pathologisch onderzoek van de placenta.">
+				>
+				["at0010"] = <
+					text = <"Man">
+					description = <"Het kind is van het mannelijk geslacht.">
+				>
+				["at0011"] = <
+					text = <"Vrouw">
+					description = <"Het kind is van het vrouwelijk geslacht.">
+				>
+				["at0012"] = <
+					text = <"Ongedifferentieerd">
+					description = <"Het geslacht van het kind kon bij de geboorte niet worden vastgesteld.">
+				>
+			>
+		>
+	>
+	term_bindings = <
+		["SNOMED-CT"] = <
+			items = <
+				["at0003"] = <[SNOMED-CT::364589006]>
+				["at0006"] = <[SNOMED-CT::289251005]>
+				["at0007"] = <[SNOMED-CT::168089007]>
+				["at0008"] = <[SNOMED-CT::249163006]>
+				["at0009"] = <[SNOMED-CT::57036006]>
+				["at0020"] = <[SNOMED-CT::169813005]>
+				["at0021"] = <[SNOMED-CT::56311000146108]>
+				["at0022"] = <[SNOMED-CT::56321000146103]>
+				["at0023"] = <[SNOMED-CT::56301000146106]>
+				["at0024"] = <[SNOMED-CT::107191000146100]>
+				["at0030"] = <[SNOMED-CT::168090003]>
+				["at0031"] = <[SNOMED-CT::168092006]>
+				["at0032"] = <[SNOMED-CT::249134008]>
+				["at0010"] = <[SNOMED-CT::248153007]>
+				["at0040"] = <[SNOMED-CT::160611000146102]>
+				["at0041"] = <[SNOMED-CT::160621000146107]>
+				["at0042"] = <[SNOMED-CT::169821004]>
+				["at0043"] = <[SNOMED-CT::169822006]>
+				["at0044"] = <[SNOMED-CT::271692001]>
+				["at0051"] = <[SNOMED-CT::136311000146100]>
+				["at0053"] = <[SNOMED-CT::364343000]>
+				["at0054"] = <[SNOMED-CT::364351002]>
+				["at0011"] = <[SNOMED-CT::248152002]>
+			>
+		>
+		["LOINC"] = <
+			items = <
+				["at0001"] = <[LOINC::78033-8]>
+			>
+		>
+	>

@@ -1,0 +1,289 @@
+archetype (adl_version=1.4; uid=e7e11d25-89dd-5d42-bee2-bd99d7690aa6)
+	openEHR-EHR-OBSERVATION.charnley_classification.v0
+
+concept
+	[at0000]	-- Charnley classification
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Operationele Data Catalogus (Claude)">
+				["organisation"] = <"ITCAdvies">
+			>
+			accreditation = <"Vastgesteld door Igor Schoonbrood op 2026-11-12">
+		>
+	>
+description
+	original_author = <
+		["name"] = <"Operationele Data Catalogus">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-10-12">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record the Charnley classification in osteoarthritis of the hip, knee or ankle.">
+			use = <"With a joint arthroplasty, to compare outcomes (Dutch Arthroplasty Register, LROI). The answer names the joint.">
+			keywords = <"LROI", "arthroplasty", "quality registry">
+			misuse = <"Not to be used for other joints than hip, knee, ankle, shoulder, elbow, wrist and thumb/finger without extending the value sets.">
+			copyright = <"© ITCAdvies">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Vastleggen van de Charnley-classificatie bij artrose van heup, knie of enkel.">
+			use = <"Bij een gewrichtsprothese, voor de vergelijking van uitkomsten (LROI). Het antwoord noemt het gewricht.">
+			keywords = <"LROI", "gewrichtsprothese", "kwaliteitsregistratie">
+			misuse = <"Niet gebruiken voor andere gewrichten dan heup, knie, enkel, schouder, elleboog, pols en duim/vinger zonder de waardelijsten uit te breiden.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["references"] = <"LROI, woordenlijst v7.1-20260930 (meerkeuze.xlsx); de codes van de LROI staan als binding (terminologie LROI, code <labelset>-<waarde>).">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	OBSERVATION[at0000] matches {	-- Charnley classification
+		data matches {
+			HISTORY[at0001] matches {	-- Event Series
+				events cardinality matches {1..*; unordered} matches {
+					EVENT[at0002] occurrences matches {0..*} matches {	-- Any point in time event
+						data matches {
+							ITEM_TREE[at0003] matches {	-- Tree
+								items cardinality matches {0..*; unordered} matches {
+								ELEMENT[at0004] occurrences matches {0..1} matches {	-- Classification
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0005,
+											at0006,
+											at0007,
+											at0008,
+											at0009,
+											at0010,
+											at0011,
+											at0012,
+											at0013,
+											at0014,
+											at0015,
+											at0016,
+											at0017,
+											at0018,
+											at0019]
+											}
+										}
+									}
+								}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	terminologies_available = <"LROI", ...>
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Charnley classification">
+					description = <"To record the Charnley classification in osteoarthritis of the hip, knee or ankle.">
+				>
+				["at0001"] = <
+					text = <"Event Series">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Any point in time event">
+					description = <"The time of recording.">
+				>
+				["at0003"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Classification">
+					description = <"The Charnley classification: which joints are affected.">
+				>
+				["at0005"] = <
+					text = <"A Single Hip with OA">
+					description = <"A Single Hip with OA">
+				>
+				["at0006"] = <
+					text = <"B1 Bilateral Hips with OA">
+					description = <"B1 Bilateral Hips with OA">
+				>
+				["at0007"] = <
+					text = <"B2 Previous THR on the contral hip">
+					description = <"B2 Previous THR on the contral hip">
+				>
+				["at0008"] = <
+					text = <"C Multiple joints affected with OA or a chronic disease (hip)">
+					description = <"C Multiple joints affected with OA or a chronic disease (hip)">
+				>
+				["at0009"] = <
+					text = <"Not applicable (hip)">
+					description = <"Not applicable (hip)">
+				>
+				["at0010"] = <
+					text = <"A Single Knee with OA">
+					description = <"A Single Knee with OA">
+				>
+				["at0011"] = <
+					text = <"B1 Bilateral Knee with OA">
+					description = <"B1 Bilateral Knee with OA">
+				>
+				["at0012"] = <
+					text = <"B2 Previous TKR contralateral knee">
+					description = <"B2 Previous TKR contralateral knee">
+				>
+				["at0013"] = <
+					text = <"C Multiple joints affected with OA or a chronic disease (knee)">
+					description = <"C Multiple joints affected with OA or a chronic disease (knee)">
+				>
+				["at0014"] = <
+					text = <"Not applicable (knee)">
+					description = <"Not applicable (knee)">
+				>
+				["at0015"] = <
+					text = <"A Single ankle with OA">
+					description = <"A Single ankle with OA">
+				>
+				["at0016"] = <
+					text = <"B1 Bilateral ankles with OA">
+					description = <"B1 Bilateral ankles with OA">
+				>
+				["at0017"] = <
+					text = <"B2 Prev total ankle contralateral">
+					description = <"B2 Prev total ankle contralateral">
+				>
+				["at0018"] = <
+					text = <"C Mult joints affected OA">
+					description = <"C Mult joints affected OA">
+				>
+				["at0019"] = <
+					text = <"Not applicable (ankle)">
+					description = <"Not applicable (ankle)">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Charnley-classificatie">
+					description = <"Vastleggen van de Charnley-classificatie bij artrose van heup, knie of enkel.">
+				>
+				["at0001"] = <
+					text = <"Event Series">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Meting">
+					description = <"Het moment van de vastlegging.">
+				>
+				["at0003"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Classificatie">
+					description = <"De Charnley-classificatie: welke gewrichten zijn aangedaan.">
+				>
+				["at0005"] = <
+					text = <"A Eén heupgewricht aangedaan met artrose">
+					description = <"A Eén heupgewricht aangedaan met artrose">
+				>
+				["at0006"] = <
+					text = <"B1 Beide heupgewrichten aangedaan met artrose">
+					description = <"B1 Beide heupgewrichten aangedaan met artrose">
+				>
+				["at0007"] = <
+					text = <"B2 Contralaterale heupgewricht met een heupprothese">
+					description = <"B2 Contralaterale heupgewricht met een heupprothese">
+				>
+				["at0008"] = <
+					text = <"C Meerdere gewrichten aangedaan door artrose of een chronische ziekte die de kwaliteit van leven beïnvloedt (voornamelijk lopen) (heup)">
+					description = <"C Meerdere gewrichten aangedaan door artrose of een chronische ziekte die de kwaliteit van leven beïnvloedt (voornamelijk lopen) (heup)">
+				>
+				["at0009"] = <
+					text = <"Niet van toepassing, geen sprake van artrose (heup)">
+					description = <"Niet van toepassing, geen sprake van artrose (heup)">
+				>
+				["at0010"] = <
+					text = <"A Eén kniegewricht aangedaan met artrose">
+					description = <"A Eén kniegewricht aangedaan met artrose">
+				>
+				["at0011"] = <
+					text = <"B1 Beide kniegewrichten aangedaan met artrose">
+					description = <"B1 Beide kniegewrichten aangedaan met artrose">
+				>
+				["at0012"] = <
+					text = <"B2 Contralaterale kniegewricht met knieprothese">
+					description = <"B2 Contralaterale kniegewricht met knieprothese">
+				>
+				["at0013"] = <
+					text = <"C Meerdere gewrichten aangedaan door artrose of een chronische ziekte die de kwaliteit van leven beïnvloedt (voornamelijk lopen) (knie)">
+					description = <"C Meerdere gewrichten aangedaan door artrose of een chronische ziekte die de kwaliteit van leven beïnvloedt (voornamelijk lopen) (knie)">
+				>
+				["at0014"] = <
+					text = <"Niet van toepassing, geen sprake van artrose (knie)">
+					description = <"Niet van toepassing, geen sprake van artrose (knie)">
+				>
+				["at0015"] = <
+					text = <"A Eén enkelgewricht aangedaan met artrose">
+					description = <"A Eén enkelgewricht aangedaan met artrose">
+				>
+				["at0016"] = <
+					text = <"B1 Beide enkelgewrichten aangedaan met artrose">
+					description = <"B1 Beide enkelgewrichten aangedaan met artrose">
+				>
+				["at0017"] = <
+					text = <"B2 Contralaterale enkelgewricht met een enkelprothese">
+					description = <"B2 Contralaterale enkelgewricht met een enkelprothese">
+				>
+				["at0018"] = <
+					text = <"C Meerdere gewrichten aangedaan door artrose of een chronische ziekte die de kwaliteit van leven beinvloedt (voornamelijk lopen)">
+					description = <"C Meerdere gewrichten aangedaan door artrose of een chronische ziekte die de kwaliteit van leven beinvloedt (voornamelijk lopen)">
+				>
+				["at0019"] = <
+					text = <"Niet van toepassing, geen sprake van artrose (enkel)">
+					description = <"Niet van toepassing, geen sprake van artrose (enkel)">
+				>
+			>
+		>
+	>
+	term_bindings = <
+		["LROI"] = <
+			items = <
+				["at0005"] = <[LROI::151-0]>
+				["at0006"] = <[LROI::151-1]>
+				["at0007"] = <[LROI::151-2]>
+				["at0008"] = <[LROI::151-3]>
+				["at0009"] = <[LROI::151-8]>
+				["at0010"] = <[LROI::152-0]>
+				["at0011"] = <[LROI::152-1]>
+				["at0012"] = <[LROI::152-2]>
+				["at0013"] = <[LROI::152-3]>
+				["at0014"] = <[LROI::152-8]>
+				["at0015"] = <[LROI::158-0]>
+				["at0016"] = <[LROI::158-1]>
+				["at0017"] = <[LROI::158-2]>
+				["at0018"] = <[LROI::158-3]>
+				["at0019"] = <[LROI::158-8]>
+			>
+		>
+	>

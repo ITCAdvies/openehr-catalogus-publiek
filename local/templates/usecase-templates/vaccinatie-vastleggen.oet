@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="openEHR/v1/Template">
+	<id>f005cbc3-428e-5bdd-985f-9bad98e20f46</id>
+	<name>ITCAdvies Vaccinatie - Record vaccination.v1</name>
+	<description>
+		<original_author>
+			<item><key>name</key><value>Operationele Data Catalogus</value></item>
+			<item><key>organisation</key><value>ITCAdvies</value></item>
+			<item><key>email</key><value>igor.schoonbrood@itcadvies.nl</value></item>
+		</original_author>
+		<lifecycle_state>Initial</lifecycle_state>
+		<details>
+			<purpose>The administered vaccination the (healthcare) provider records and makes available to the person: vaccine, date, dose, administration status, indication and administrator (FO 2.2.4.4).</purpose>
+			<keywords>
+				<item>Record vaccination</item>
+				<item>Vaccinatie</item>
+				<item>Process template</item>
+				<item>Usecase template</item>
+				<item>ITCAdvies</item>
+				<item>Operational Data Catalogue</item>
+			</keywords>
+			<use>Process template of the use case Vaccinatie (Record and make available the vaccination (healthcare provider or provider)), composed by the Data Catalogue (ITCAdvies) from the templates of the data elements Vaccination. Each data element is an optional section; within it the paths equal those of the template of the data element. Building blocks (data element templates, taken over unchanged): Vaccination (nl.itcadvies::openEHR-EHR-COMPOSITION.vaccination.v1.1.0). This use case does not narrow them.</use>
+			<misuse>Not for data outside this process step; for a single data element use the template of that data element.</misuse>
+			<copyright>© ITCAdvies</copyright>
+		</details>
+		<other_details>
+			<item><key>custodian_organisation</key><value>ITCAdvies</value></item>
+			<item><key>original_namespace</key><value>nl.itcadvies</value></item>
+			<item><key>original_publisher</key><value>ITCAdvies</value></item>
+			<item><key>custodian_namespace</key><value>nl.itcadvies</value></item>
+			<item><key>licence</key><value>This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</value></item>
+			<item><key>references</key><value>Use case Vaccinatie in the Data Catalogue, proof of concept by ITCAdvies; process step: Record and make available the vaccination (healthcare provider or provider); building blocks: the templates of the data elements Vaccination; Regional CDR Standards Framework (ITCAdvies), agreements AF-35 and AF-48.</value></item>
+			<item><key>purpose_nl</key><value>De toegediende vaccinatie die de (zorg)aanbieder vastlegt en aan de persoon beschikbaar stelt: vaccin, datum, dosis, status van de toediening, indicatie en toediener (FO 2.2.4.4).</value></item>
+			<item><key>use_nl</key><value>Procestemplate van de usecase Vaccinatie (Vaccinatie vastleggen en beschikbaar stellen (zorgaanbieder of aanbieder)), door de Operationele Data Catalogus (ITCAdvies) samengesteld uit de templates van de data-elementen Vaccinatie. Elk data-element is een optionele sectie; daarbinnen zijn de paden gelijk aan die in de template van het data-element. Bouwstenen (templates van de data-elementen, ongewijzigd overgenomen): Vaccinatie (nl.itcadvies::openEHR-EHR-COMPOSITION.vaccination.v1.1.0). Deze usecase perkt ze niet in.</value></item>
+			<item><key>misuse_nl</key><value>Niet voor gegevens buiten deze processtap; gebruik voor één data-element de template van dat data-element.</value></item>
+		</other_details>
+	</description>
+	<definition xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Vaccination" max="1">
+			<Item xsi:type="ACTION" archetype_id="openEHR-EHR-ACTION.medication.v1" path="/items" min="1" max="1">
+				<Rule path="/description[at0017]/items[at0033]" max="0" />
+				<Rule path="/description[at0017]/items[at0043]" max="0" />
+				<Rule path="/description[at0017]/items[at0132]" max="0" />
+				<Rule path="/description[at0017]/items[at0133]" max="0" />
+				<Rule path="/description[at0017]/items[at0140]/items[at0143]" max="0" />
+				<Rule path="/description[at0017]/items[at0149]" max="0" />
+				<Rule path="/description[at0017]/items[at0154]" max="0" />
+				<Rule path="/description[at0017]/items[at0155]" max="0" />
+				<Rule path="/protocol[at0030]/items[at0103]" max="0" />
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.medication.v2" path="/description[at0017]/items" max="1">
+					<Rule path="/items[at0071]" max="0" />
+					<Rule path="/items[at0115]" max="0" />
+					<Rule path="/items[at0127]" max="0" />
+					<Rule path="/items[at0133]" max="0" />
+					<Rule path="/items[at0139]" max="0" />
+					<Rule path="/items[at0142]" max="0" />
+					<Rule path="/items[at0148]" max="0" />
+					<Rule path="/items[at0152]" max="0" />
+					<Rule path="/items[at0150]">
+						<constraint xsi:type="multipleConstraint">
+							<includedTypes>Text</includedTypes>
+						</constraint>
+					</Rule>
+					<Rule path="/items[at0132]">
+						<constraint xsi:type="textConstraint" limitToList="false">
+							<includedValues>ATC::J07BB02::Influenza, geïnactiveerd</includedValues>
+							<includedValues>ATC::J07AM01::Tetanustoxoïd</includedValues>
+							<includedValues>ATC::J07BD52::Mazelen, bof en rodehond</includedValues>
+							<includedValues>ATC::J07AE01::Cholera, geïnactiveerd</includedValues>
+							<includedValues>ATC::J07AG01::Haemophilus influenzae type b (Hib)</includedValues>
+							<includedValues>ATC::J07AH07::Meningokokken C, geconjugeerd</includedValues>
+							<includedValues>ATC::J07AH08::Meningokokken ACWY, geconjugeerd</includedValues>
+							<includedValues>ATC::J07AH09::Meningokokken B</includedValues>
+							<includedValues>ATC::J07AJ52::Kinkhoest, combinaties met toxoïden (DKT)</includedValues>
+							<includedValues>ATC::J07AL01::Pneumokokken, polysacharide</includedValues>
+							<includedValues>ATC::J07AL02::Pneumokokken, geconjugeerd</includedValues>
+							<includedValues>ATC::J07AL52::Pneumokokken en Haemophilus influenzae, geconjugeerd</includedValues>
+							<includedValues>ATC::J07AM52::Tetanustoxoïd met tetanusimmunoglobuline</includedValues>
+							<includedValues>ATC::J07AN01::Tuberculose (BCG), levend verzwakt</includedValues>
+							<includedValues>ATC::J07AP03::Buiktyfus, polysacharide</includedValues>
+							<includedValues>ATC::J07BA01::Tekenencefalitis, geïnactiveerd</includedValues>
+							<includedValues>ATC::J07BA02::Japanse encefalitis, geïnactiveerd</includedValues>
+							<includedValues>ATC::J07BC01::Hepatitis B</includedValues>
+							<includedValues>ATC::J07BC02::Hepatitis A, geïnactiveerd</includedValues>
+							<includedValues>ATC::J07BC20::Hepatitis A en B, combinatie</includedValues>
+							<includedValues>ATC::J07BF03::Polio, geïnactiveerd (trivalent)</includedValues>
+							<includedValues>ATC::J07BG01::Rabiës (hondsdolheid), geïnactiveerd</includedValues>
+							<includedValues>ATC::J07BH01::Rotavirus, levend verzwakt</includedValues>
+							<includedValues>ATC::J07BK01::Waterpokken (varicella), levend verzwakt</includedValues>
+							<includedValues>ATC::J07BK02::Gordelroos (zoster), levend verzwakt</includedValues>
+							<includedValues>ATC::J07BK03::Gordelroos (zoster), recombinant (Shingrix)</includedValues>
+							<includedValues>ATC::J07BL01::Gele koorts, levend verzwakt</includedValues>
+							<includedValues>ATC::J07BM01::HPV (typen 6, 11, 16, 18)</includedValues>
+							<includedValues>ATC::J07BM02::HPV (typen 16, 18)</includedValues>
+							<includedValues>ATC::J07BN01::COVID-19, mRNA</includedValues>
+							<includedValues>ATC::J07BN02::COVID-19, virale vector</includedValues>
+							<includedValues>ATC::J07CA01::Difterie-polio-tetanus (DTP)</includedValues>
+							<includedValues>ATC::J07CA02::Difterie-kinkhoest-polio-tetanus (DKTP)</includedValues>
+							<includedValues>ATC::J07CA06::DKTP-Hib</includedValues>
+							<includedValues>ATC::J07CA09::DKTP-Hib-hepatitis B</includedValues>
+						</constraint>
+					</Rule>
+				</Items>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.dosage.v2" path="/description[at0017]/items" max="1">
+					<Rule path="/items[at0102]" max="0" />
+					<Rule path="/items[at0134]" max="0" />
+					<Rule path="/items[at0135]" max="0" />
+					<Rule path="/items[at0164]" max="0" />
+					<Rule path="/items[at0176]" max="0" />
+					<Rule path="/items[at0178]" max="0" />
+					<Rule path="/items[at0144]">
+						<constraint xsi:type="multipleConstraint">
+							<includedTypes>Quantity</includedTypes>
+						</constraint>
+					</Rule>
+				</Items>
+			</Item>
+		</Content>
+		<Context>
+			<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.regional_context.v0" path="/context/other_context[at0001]/items" />
+		</Context>
+	</definition>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-ACTION.medication.v1">
+		<digest id="MD5-CAM-1.0.1">F37648882B3DD5A6D87B8A14F7E02892</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.dosage.v2">
+		<digest id="MD5-CAM-1.0.1">7642B7C6FD3E445EA35DA32279728164</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.medication.v2">
+		<digest id="MD5-CAM-1.0.1">2A670559F0806B97922C78743A81BC46</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+		<digest id="MD5-CAM-1.0.1">3B0765A6B395C9D01595FDF2D440E6CB</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-SECTION.adhoc.v1">
+		<digest id="MD5-CAM-1.0.1">9FC6BA2D63BE451F034CE25153F4E298</digest>
+	</integrity_checks>
+</template>

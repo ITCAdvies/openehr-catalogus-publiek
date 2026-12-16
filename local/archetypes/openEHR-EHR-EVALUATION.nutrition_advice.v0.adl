@@ -1,0 +1,191 @@
+archetype (adl_version=1.4; uid=ca8ff46c-8b0c-46bc-8919-72e7fe1229ce)
+	openEHR-EHR-EVALUATION.nutrition_advice.v0
+
+concept
+	[at0000]	-- Nutrition advice
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Operationele Data Catalogus (Claude)">
+				["organisation"] = <"ITCAdvies">
+			>
+			accreditation = <"Vastgesteld door Igor Schoonbrood op 2026-11-17">
+		>
+	>
+description
+	original_author = <
+		["name"] = <"Operationele Data Catalogus">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-11-17">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record the advice about the nutrition of an individual that has to meet specific requirements because of the health condition of the individual: the type of diet or nutritional support, the consistency of the food and the indication.">
+			use = <"Use to record a nutrition advice, for example an energy-enriched diet, a thickened-fluid diet for swallowing problems, or supplementary nutrition (oral nutritional supplements, enteral tube feeding or parenteral nutrition) in inflammatory bowel disease. Diet type, Consistency and Indication are free text elements that can be coded in a template (the Dutch zib Voedingsadvies has them as text; the indication refers to a diagnosis, hypersensitivity, reaction, symptom or nursing diagnosis). Record each advice as a separate instance.">
+			keywords = <"nutrition", "diet", "nutritional support", "oral nutritional supplement", "enteral feeding", "parenteral nutrition", "food consistency">
+			misuse = <"Not to be used for the actual intake of food or fluids: use OBSERVATION.fluid_input or the nutrition intake archetypes. Not to be used for an order for a specific nutrition product with a dose: use INSTRUCTION.medication_order.">
+			copyright = <"© ITCAdvies">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Vastleggen van het advies over de voeding van een persoon die aan specifieke eisen moet voldoen vanwege de gezondheidstoestand van de persoon: het type dieet of de bijvoeding, de consistentie van de voeding en de indicatie.">
+			use = <"Gebruiken om een voedingsadvies vast te leggen, bijvoorbeeld een energieverrijkt dieet, dikvloeibare voeding bij slikproblemen, of bijvoeding (drinkvoeding, sondevoeding of parenterale voeding) bij een inflammatoire darmziekte. Dieettype, Consistentie en Indicatie zijn tekstelementen die in een template kunnen worden gecodeerd (de zib Voedingsadvies heeft ze als tekst; de indicatie verwijst daar naar een diagnose, overgevoeligheid, reactie, symptoom of verpleegkundige diagnose). Leg elk advies als apart exemplaar vast.">
+			keywords = <"voeding", "dieet", "bijvoeding", "drinkvoeding", "sondevoeding", "parenterale voeding", "consistentie van voeding">
+			misuse = <"Niet gebruiken voor de werkelijke inname van voeding of vocht: gebruik OBSERVATION.fluid_input of de archetypes voor voedingsinname. Niet gebruiken voor een order voor een bepaald voedingsproduct met een dosering: gebruik INSTRUCTION.medication_order.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["references"] = <"Nictiz. zib Voedingsadvies v4.0 (publication 2024). https://zibs.nl/wiki/Voedingsadvies-v4.0(2024NL). Usecase IBD of the Operationele Data Catalogus (plan IBD elements phase 4b, 17-11-2026).">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	EVALUATION[at0000] matches {	-- Nutrition advice
+		data matches {
+			ITEM_TREE[at0001] matches {	-- Tree
+				items cardinality matches {1..*; unordered} matches {
+					ELEMENT[at0002] occurrences matches {0..1} matches {	-- Diet type
+						value matches {
+							DV_TEXT matches {*}
+						}
+					}
+					ELEMENT[at0003] occurrences matches {0..1} matches {	-- Consistency
+						value matches {
+							DV_TEXT matches {*}
+						}
+					}
+					ELEMENT[at0004] occurrences matches {0..*} matches {	-- Indication
+						value matches {
+							DV_TEXT matches {*}
+						}
+					}
+					ELEMENT[at0005] occurrences matches {0..1} matches {	-- Comment
+						value matches {
+							DV_TEXT matches {*}
+						}
+					}
+				}
+			}
+		}
+		protocol matches {
+			ITEM_TREE[at0006] matches {	-- Tree
+				items cardinality matches {0..*; unordered} matches {
+					ELEMENT[at0008] occurrences matches {0..1} matches {	-- Last updated
+						value matches {
+							DV_DATE_TIME matches {*}
+						}
+					}
+					allow_archetype CLUSTER[at0007] occurrences matches {0..*} matches {	-- Extension
+						include
+							archetype_id/value matches {/.*/}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	terminologies_available = <"SNOMED-CT", "LOINC", ...>
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Nutrition advice">
+					description = <"Advice about the nutrition of the individual that has to meet specific requirements because of the health condition of the individual.">
+				>
+				["at0001"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Diet type">
+					description = <"The type of diet or nutritional support, for example energy-enriched diet, oral nutritional supplements, enteral tube feeding or parenteral nutrition.">
+				>
+				["at0003"] = <
+					text = <"Consistency">
+					description = <"The consistency of the food or fluids, for example thickened fluids or pureed food.">
+				>
+				["at0004"] = <
+					text = <"Indication">
+					description = <"The reason for the nutrition advice, for example a diagnosis, a deficiency, growth retardation or the treatment goal.">
+				>
+				["at0005"] = <
+					text = <"Comment">
+					description = <"Additional narrative about the nutrition advice not captured in other fields.">
+				>
+				["at0006"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0007"] = <
+					text = <"Extension">
+					description = <"Additional information required to capture local content or to align with other reference models or formalisms.">
+				>
+				["at0008"] = <
+					text = <"Last updated">
+					description = <"The date this nutrition advice was last updated.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Voedingsadvies">
+					description = <"Advies over de voeding van de persoon die aan specifieke eisen moet voldoen vanwege de gezondheidstoestand van de persoon.">
+				>
+				["at0001"] = <
+					text = <"Boom">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Dieettype">
+					description = <"Het type dieet of de bijvoeding, bijvoorbeeld een energieverrijkt dieet, drinkvoeding, sondevoeding of parenterale voeding.">
+				>
+				["at0003"] = <
+					text = <"Consistentie">
+					description = <"De consistentie van de voeding of de dranken, bijvoorbeeld dikvloeibaar of gemalen.">
+				>
+				["at0004"] = <
+					text = <"Indicatie">
+					description = <"De reden voor het voedingsadvies, bijvoorbeeld een diagnose, een deficiëntie, groeivertraging of het doel van de behandeling.">
+				>
+				["at0005"] = <
+					text = <"Toelichting">
+					description = <"Aanvullende toelichting over het voedingsadvies die niet in andere velden is vastgelegd.">
+				>
+				["at0006"] = <
+					text = <"Boom">
+					description = <"@ internal @">
+				>
+				["at0007"] = <
+					text = <"Uitbreiding">
+					description = <"Aanvullende informatie om lokale inhoud vast te leggen of aan te sluiten bij andere referentiemodellen of formalismen.">
+				>
+				["at0008"] = <
+					text = <"Laatst bijgewerkt">
+					description = <"De datum waarop dit voedingsadvies voor het laatst is bijgewerkt.">
+				>
+			>
+		>
+	>
+	term_bindings = <
+		["SNOMED-CT"] = <
+			items = <
+				["at0002"] = <[SNOMED-CT::41829006]>
+				["at0003"] = <[SNOMED-CT::229961002]>
+			>
+		>
+	>

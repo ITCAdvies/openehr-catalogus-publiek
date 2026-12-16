@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="openEHR/v1/Template">
+	<id>8ad1a7b6-9ff2-5848-9e5a-7da593c32da6</id>
+	<name>ITCAdvies BgZ - Referral.v3</name>
+	<description>
+		<original_author>
+			<item><key>name</key><value>Operationele Data Catalogus</value></item>
+			<item><key>organisation</key><value>ITCAdvies</value></item>
+			<item><key>email</key><value>igor.schoonbrood@itcadvies.nl</value></item>
+		</original_author>
+		<lifecycle_state>Initial</lifecycle_state>
+		<details>
+			<purpose>What the referring medical specialist records at the decision to refer or transfer: the encounter and the reason for referral (FO 2.2.2, figure 2). The decision prepares the notification to the receiving organisation.</purpose>
+			<keywords>
+				<item>Referral</item>
+				<item>BgZ</item>
+				<item>Process template</item>
+				<item>Usecase template</item>
+				<item>ITCAdvies</item>
+				<item>Operational Data Catalogue</item>
+			</keywords>
+			<use>Process template of the use case BgZ (Refer the patient (referring professional)), composed by the Data Catalogue (ITCAdvies) from the templates of the data elements Encounter, ReasonForReferral. Each data element is an optional section; within it the paths equal those of the template of the data element. Building blocks (data element templates, taken over unchanged): Encounter (nl.itcadvies::openEHR-EHR-COMPOSITION.encounter.v1.1.1); ReasonForReferral (nl.itcadvies::openEHR-EHR-COMPOSITION.reason_for_referral.v1.0.0). This use case does not narrow them.</use>
+			<misuse>Not for data outside this process step; for a single data element use the template of that data element.</misuse>
+			<copyright>© ITCAdvies</copyright>
+		</details>
+		<other_details>
+			<item><key>custodian_organisation</key><value>ITCAdvies</value></item>
+			<item><key>original_namespace</key><value>nl.itcadvies</value></item>
+			<item><key>original_publisher</key><value>ITCAdvies</value></item>
+			<item><key>custodian_namespace</key><value>nl.itcadvies</value></item>
+			<item><key>licence</key><value>This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</value></item>
+			<item><key>references</key><value>Use case BgZ in the Data Catalogue, proof of concept by ITCAdvies; process step: Refer the patient (referring professional); building blocks: the templates of the data elements Encounter, ReasonForReferral; Regional CDR Standards Framework (ITCAdvies), agreements AF-35 and AF-48.</value></item>
+			<item><key>purpose_nl</key><value>Wat de verwijzende medisch specialist vastlegt bij het besluit tot verwijzing of overdracht: het contact en de reden van verwijzing (FO 2.2.2, figuur 2). Het besluit zet de notificatie aan de ontvangende instelling klaar.</value></item>
+			<item><key>use_nl</key><value>Procestemplate van de usecase BgZ (Patiënt verwijzen (verwijzende zorgverlener)), door de Operationele Data Catalogus (ITCAdvies) samengesteld uit de templates van de data-elementen Contact, RedenVanVerwijzing. Elk data-element is een optionele sectie; daarbinnen zijn de paden gelijk aan die in de template van het data-element. Bouwstenen (templates van de data-elementen, ongewijzigd overgenomen): Contact (nl.itcadvies::openEHR-EHR-COMPOSITION.encounter.v1.1.1); RedenVanVerwijzing (nl.itcadvies::openEHR-EHR-COMPOSITION.reason_for_referral.v1.0.0). Deze usecase perkt ze niet in.</value></item>
+			<item><key>misuse_nl</key><value>Niet voor gegevens buiten deze processtap; gebruik voor één data-element de template van dat data-element.</value></item>
+		</other_details>
+	</description>
+	<definition xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Encounter" max="1">
+			<Item xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.reason_for_encounter.v1" path="/items" min="1" max="1">
+				<Rule path="/data[at0001]/items[at0002]">
+					<constraint xsi:type="textConstraint">
+						<includedValues>SNOMED-CT::225390008::Triage</includedValues>
+						<includedValues>SNOMED-CT::105251000146109::1e poliklinisch consult</includedValues>
+						<includedValues>SNOMED-CT::93881000146109::Poliklinisch vervolgconsult</includedValues>
+						<includedValues>SNOMED-CT::180191000146100::Poliklinisch intercollegiaal consult</includedValues>
+						<includedValues>SNOMED-CT::86181006::Klinisch contact</includedValues>
+						<includedValues>SNOMED-CT::24882007::Klinisch intercollegiaal consult</includedValues>
+						<includedValues>SNOMED-CT::180211000146101::Meekijkconsult</includedValues>
+						<includedValues>SNOMED-CT::182770003::Preoperatieve screening</includedValues>
+						<includedValues>SNOMED-CT::439708006::Huisbezoek</includedValues>
+						<includedValues>SNOMED-CT::4525004::SEH-bezoek</includedValues>
+						<includedValues>SNOMED-CT::715537001::Ambulancecontact</includedValues>
+						<includedValues>SNOMED-CT::715540001::Traumahelicontact</includedValues>
+						<includedValues>SNOMED-CT::180221000146106::Praktijkbezoek</includedValues>
+						<includedValues>SNOMED-CT::180231000146108::Fysiek</includedValues>
+						<includedValues>SNOMED-CT::185316007::Op afstand</includedValues>
+						<includedValues>SNOMED-CT::185317003::Telefonisch</includedValues>
+						<includedValues>SNOMED-CT::719410009::Video</includedValues>
+						<includedValues>SNOMED-CT::448337001::Digitaal tekstueel</includedValues>
+						<includedValues>SNOMED-CT::50811001::Routine</includedValues>
+						<includedValues>SNOMED-CT::1348333007::Minder urgent (binnen een maand)</includedValues>
+						<includedValues>SNOMED-CT::103391001::Urgent (binnen een week)</includedValues>
+						<includedValues>SNOMED-CT::25876001::Spoed</includedValues>
+					</constraint>
+				</Rule>
+				<Rule path="/data[at0001]/items[at0004]">
+					<constraint xsi:type="textConstraint" limitToList="false">
+						<includedValues>SNOMED-CT::185349003::Controle</includedValues>
+						<includedValues>SNOMED-CT::185387006::Intake</includedValues>
+						<includedValues>SNOMED-CT::20135006::Screening</includedValues>
+						<includedValues>SNOMED-CT::409063005::Adviesgesprek</includedValues>
+						<includedValues>SNOMED-CT::77406008::Second opinion</includedValues>
+						<includedValues>SNOMED-CT::223487003::Bespreken beleid</includedValues>
+						<includedValues>SNOMED-CT::185346005::Verandering klachten</includedValues>
+						<includedValues>SNOMED-CT::281036007::Follow-up</includedValues>
+						<includedValues>SNOMED-CT::409073007::Voorlichting/Instructie</includedValues>
+						<includedValues>SNOMED-CT::110465008::Wetenschappelijk onderzoek</includedValues>
+						<includedValues>SNOMED-CT::410140003::Nagesprek</includedValues>
+						<includedValues>SNOMED-CT::180201000146103::Acuut probleem</includedValues>
+						<includedValues>SNOMED-CT::225351009::Verzorging/verpleging</includedValues>
+						<includedValues>SNOMED-CT::180311000146105::Waken</includedValues>
+						<includedValues>SNOMED-CT::370851004::Bespreken uitslagen/metingen</includedValues>
+					</constraint>
+				</Rule>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="ReasonForReferral" max="1">
+			<Item xsi:type="INSTRUCTION" archetype_id="openEHR-EHR-INSTRUCTION.service_request.v1" path="/items" min="1" max="1">
+				<Rule path="/activities[at0001]/description[at0009]/items[at0040]" max="0" />
+				<Rule path="/activities[at0001]/description[at0009]/items[at0064]" max="0" />
+				<Rule path="/activities[at0001]/description[at0009]/items[at0065]" max="0" />
+				<Rule path="/activities[at0001]/description[at0009]/items[at0068]" max="0" />
+				<Rule path="/activities[at0001]/description[at0009]/items[at0076]" max="0" />
+				<Rule path="/activities[at0001]/description[at0009]/items[at0078]" max="0" />
+				<Rule path="/activities[at0001]/description[at0009]/items[at0135]" max="0" />
+				<Rule path="/activities[at0001]/description[at0009]/items[at0152]" max="0" />
+				<Rule path="/activities[at0001]/description[at0009]/items[at0153]" max="0" />
+				<Rule path="/protocol[at0008]/items[at0010]" max="0" />
+				<Rule path="/protocol[at0008]/items[at0011]" max="0" />
+				<Rule path="/protocol[at0008]/items[at0127]" max="0" />
+				<Rule path="/protocol[at0008]/items[at0156]" max="0" />
+				<Rule path="/protocol[at0008]/items[at0158]" max="0" />
+			</Item>
+		</Content>
+		<Context>
+			<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.regional_context.v0" path="/context/other_context[at0001]/items" />
+		</Context>
+	</definition>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+		<digest id="MD5-CAM-1.0.1">3B0765A6B395C9D01595FDF2D440E6CB</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-EVALUATION.reason_for_encounter.v1">
+		<digest id="MD5-CAM-1.0.1">7313AC9D1C12B94659774834BEB899AE</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-INSTRUCTION.service_request.v1">
+		<digest id="MD5-CAM-1.0.1">33D0C70DC545C510CFFB83507AE27C1B</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-SECTION.adhoc.v1">
+		<digest id="MD5-CAM-1.0.1">9FC6BA2D63BE451F034CE25153F4E298</digest>
+	</integrity_checks>
+</template>

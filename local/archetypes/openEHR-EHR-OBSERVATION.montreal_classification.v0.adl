@@ -1,0 +1,468 @@
+archetype (adl_version=1.4; uid=ff9e5f7e-20cd-53b0-a85c-aeca589a239e)
+	openEHR-EHR-OBSERVATION.montreal_classification.v0
+
+concept
+	[at0000]	-- Montreal classification
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Operationele Data Catalogus (Claude)">
+				["organisation"] = <"ITCAdvies">
+			>
+			accreditation = <"Vastgesteld door Igor Schoonbrood op 2026-11-17">
+		>
+	>
+description
+	original_author = <
+		["name"] = <"Operationele Data Catalogus">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-11-17">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record the phenotype of inflammatory bowel disease according to the Montreal classification: for Crohn's disease the age at diagnosis, location, behaviour and perianal disease; for ulcerative colitis the extent and severity.">
+			use = <"Use to record the Montreal classification of an individual with Crohn's disease or ulcerative colitis, at diagnosis or when the phenotype changes during follow-up (for example a change in behaviour or extent). Quality registries and research use it to compare the outcomes of groups of patients. The diagnosis itself is recorded with EVALUATION.problem_diagnosis; this archetype records its classification. For inflammatory bowel disease unclassified (IBDU) the Montreal classification has no categories of its own: only the type is recorded.">
+			keywords = <"inflammatory bowel disease", "IBD", "Crohn's disease", "ulcerative colitis", "Montreal", "phenotype", "classification">
+			misuse = <"Not to be used for the disease activity at a point in time, such as the Mayo score (OBSERVATION.mayo_score) or the Simple Endoscopic Score for Crohn's disease (OBSERVATION.ses_cd). Not to be used for the paediatric modification of the classification (Paris classification) without extending the value sets.">
+			copyright = <"© ITCAdvies">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Vastleggen van het fenotype van een inflammatoire darmziekte volgens de Montreal-classificatie: bij de ziekte van Crohn de leeftijd bij diagnose, de locatie, het ziektegedrag en perianale ziekte; bij colitis ulcerosa de uitbreiding en de ernst.">
+			use = <"Gebruiken om de Montreal-classificatie vast te leggen van een persoon met de ziekte van Crohn of colitis ulcerosa, bij de diagnose of wanneer het fenotype in de loop van de follow-up verandert (bijvoorbeeld een ander ziektegedrag of een grotere uitbreiding). Kwaliteitsregistraties en onderzoek gebruiken haar om de uitkomsten van groepen patiënten te vergelijken. De diagnose zelf wordt vastgelegd met EVALUATION.problem_diagnosis; dit archetype legt de classificatie ervan vast. Voor niet-geclassificeerde inflammatoire darmziekte (IBD-U) heeft de Montreal-classificatie geen eigen categorieën: alleen het type wordt vastgelegd.">
+			keywords = <"inflammatoire darmziekte", "IBD", "ziekte van Crohn", "colitis ulcerosa", "Montreal", "fenotype", "classificatie">
+			misuse = <"Niet gebruiken voor de ziekteactiviteit op een moment, zoals de Mayo-score (OBSERVATION.mayo_score) of de Simple Endoscopic Score for Crohn's Disease (OBSERVATION.ses_cd). Niet gebruiken voor de pediatrische aanpassing van de classificatie (Parijs-classificatie) zonder de waardelijsten uit te breiden.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["references"] = <"Satsangi J, Silverberg MS, Vermeire S, Colombel JF. The Montreal classification of inflammatory bowel disease: controversies, consensus, and implications. Gut. 2006;55(6):749-753. Silverberg MS, Satsangi J, Ahmad T, et al. Toward an integrated clinical, molecular and serological classification of inflammatory bowel disease: report of a Working Party of the 2005 Montreal World Congress of Gastroenterology. Can J Gastroenterol. 2005;19 Suppl A:5A-36A. Usecase IBD of the Operationele Data Catalogus (plan IBD elements phase 4, 17-11-2026).">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	OBSERVATION[at0000] matches {	-- Montreal classification
+		data matches {
+			HISTORY[at0001] matches {	-- Event Series
+				events cardinality matches {1..*; unordered} matches {
+					EVENT[at0002] occurrences matches {0..*} matches {	-- Any event
+						data matches {
+							ITEM_TREE[at0003] matches {	-- Tree
+								items cardinality matches {0..*; unordered} matches {
+									ELEMENT[at0004] occurrences matches {0..1} matches {	-- Type of inflammatory bowel disease
+										value matches {
+											DV_CODED_TEXT matches {
+												defining_code matches {
+													[local::
+													at0030, 	-- Crohn's disease
+													at0031, 	-- Ulcerative colitis
+													at0032] 	-- IBD unclassified
+												}
+											}
+										}
+									}
+									ELEMENT[at0005] occurrences matches {0..1} matches {	-- Age at diagnosis
+										value matches {
+											DV_CODED_TEXT matches {
+												defining_code matches {
+													[local::
+													at0010, 	-- A1 16 years or younger
+													at0011, 	-- A2 17 to 40 years
+													at0012] 	-- A3 older than 40 years
+												}
+											}
+										}
+									}
+									ELEMENT[at0006] occurrences matches {0..1} matches {	-- Location
+										value matches {
+											DV_CODED_TEXT matches {
+												defining_code matches {
+													[local::
+													at0013, 	-- L1 Ileal
+													at0014, 	-- L2 Colonic
+													at0015] 	-- L3 Ileocolonic
+												}
+											}
+										}
+									}
+									ELEMENT[at0007] occurrences matches {0..1} matches {	-- Upper gastrointestinal disease
+										value matches {
+											DV_BOOLEAN matches {
+												value matches {True, False}
+											}
+										}
+									}
+									ELEMENT[at0008] occurrences matches {0..1} matches {	-- Behaviour
+										value matches {
+											DV_CODED_TEXT matches {
+												defining_code matches {
+													[local::
+													at0016, 	-- B1 Non-stricturing, non-penetrating
+													at0017, 	-- B2 Stricturing
+													at0018] 	-- B3 Penetrating
+												}
+											}
+										}
+									}
+									ELEMENT[at0009] occurrences matches {0..1} matches {	-- Perianal disease
+										value matches {
+											DV_BOOLEAN matches {
+												value matches {True, False}
+											}
+										}
+									}
+									ELEMENT[at0019] occurrences matches {0..1} matches {	-- Extent
+										value matches {
+											DV_CODED_TEXT matches {
+												defining_code matches {
+													[local::
+													at0020, 	-- E1 Ulcerative proctitis
+													at0021, 	-- E2 Left-sided ulcerative colitis
+													at0022] 	-- E3 Extensive ulcerative colitis
+												}
+											}
+										}
+									}
+									ELEMENT[at0023] occurrences matches {0..1} matches {	-- Severity
+										value matches {
+											0|[local::at0024],	-- S0 Clinical remission
+											1|[local::at0025],	-- S1 Mild
+											2|[local::at0026],	-- S2 Moderate
+											3|[local::at0027]	-- S3 Severe
+										}
+									}
+									ELEMENT[at0028] occurrences matches {0..1} matches {	-- Comment
+										value matches {
+											DV_TEXT matches {*}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		protocol matches {
+			ITEM_TREE[at0029] matches {	-- Tree
+				items cardinality matches {0..*; unordered} matches {
+					allow_archetype CLUSTER[at0033] occurrences matches {0..*} matches {	-- Extension
+						include
+							archetype_id/value matches {/.*/}
+					}
+				}
+			}
+		}
+	}
+ontology
+	terminologies_available = <"SNOMED-CT", ...>
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Montreal classification">
+					description = <"The phenotype of inflammatory bowel disease according to the Montreal classification (2005): for Crohn's disease age at diagnosis, location, behaviour and perianal disease; for ulcerative colitis extent and severity.">
+				>
+				["at0001"] = <
+					text = <"Event Series">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Any event">
+					description = <"Default, unspecified point in time or interval event which may be explicitly defined in a template or at run-time.">
+				>
+				["at0003"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Type of inflammatory bowel disease">
+					description = <"The type of inflammatory bowel disease that is classified.">
+				>
+				["at0005"] = <
+					text = <"Age at diagnosis">
+					description = <"Crohn's disease: the age at diagnosis (A).">
+				>
+				["at0006"] = <
+					text = <"Location">
+					description = <"Crohn's disease: the maximal extent of disease in the ileum and colon at any time (L).">
+				>
+				["at0007"] = <
+					text = <"Upper gastrointestinal disease">
+					description = <"Crohn's disease: disease in the upper gastrointestinal tract, proximal to the terminal ileum (L4). In the Montreal classification a modifier added to L1, L2 or L3 (for example L3+L4).">
+				>
+				["at0008"] = <
+					text = <"Behaviour">
+					description = <"Crohn's disease: the disease behaviour (B).">
+				>
+				["at0009"] = <
+					text = <"Perianal disease">
+					description = <"Crohn's disease: perianal disease (fistulas or abscesses) is present (modifier p, added to B1, B2 or B3).">
+				>
+				["at0010"] = <
+					text = <"A1 16 years or younger">
+					description = <"Age at diagnosis 16 years or younger.">
+				>
+				["at0011"] = <
+					text = <"A2 17 to 40 years">
+					description = <"Age at diagnosis between 17 and 40 years.">
+				>
+				["at0012"] = <
+					text = <"A3 older than 40 years">
+					description = <"Age at diagnosis older than 40 years.">
+				>
+				["at0013"] = <
+					text = <"L1 Ileal">
+					description = <"Disease of the terminal ileum, with or without limited involvement of the caecum.">
+				>
+				["at0014"] = <
+					text = <"L2 Colonic">
+					description = <"Disease of the colon only, between the caecum and the rectum, without involvement of the small bowel.">
+				>
+				["at0015"] = <
+					text = <"L3 Ileocolonic">
+					description = <"Disease of both the terminal ileum and the colon.">
+				>
+				["at0016"] = <
+					text = <"B1 Non-stricturing, non-penetrating">
+					description = <"Inflammatory disease without strictures or penetrating complications.">
+				>
+				["at0017"] = <
+					text = <"B2 Stricturing">
+					description = <"Constant luminal narrowing with prestenotic dilatation or obstructive signs or symptoms, without penetrating disease.">
+				>
+				["at0018"] = <
+					text = <"B3 Penetrating">
+					description = <"Intra-abdominal fistulas, inflammatory masses or abscesses, or bowel perforation; perianal fistulas or abscesses alone do not count (use the perianal disease modifier).">
+				>
+				["at0019"] = <
+					text = <"Extent">
+					description = <"Ulcerative colitis: the maximal extent of the disease at any time (E).">
+				>
+				["at0020"] = <
+					text = <"E1 Ulcerative proctitis">
+					description = <"Involvement limited to the rectum: the proximal extent of inflammation is distal to the rectosigmoid junction.">
+				>
+				["at0021"] = <
+					text = <"E2 Left-sided ulcerative colitis">
+					description = <"Involvement limited to the part of the colorectum distal to the splenic flexure (distal ulcerative colitis).">
+				>
+				["at0022"] = <
+					text = <"E3 Extensive ulcerative colitis">
+					description = <"Involvement extends proximal to the splenic flexure, including pancolitis.">
+				>
+				["at0023"] = <
+					text = <"Severity">
+					description = <"Ulcerative colitis: the severity of a relapse (S), based on the criteria of Truelove and Witts.">
+				>
+				["at0024"] = <
+					text = <"S0 Clinical remission">
+					description = <"Asymptomatic.">
+				>
+				["at0025"] = <
+					text = <"S1 Mild">
+					description = <"Four or fewer stools per day (with or without blood), no systemic illness and normal inflammatory markers.">
+				>
+				["at0026"] = <
+					text = <"S2 Moderate">
+					description = <"More than four stools per day, with minimal signs of systemic toxicity.">
+				>
+				["at0027"] = <
+					text = <"S3 Severe">
+					description = <"At least six bloody stools per day, pulse rate of at least 90 beats per minute, temperature of at least 37.5 °C, haemoglobin below 10.5 g/100 ml and erythrocyte sedimentation rate of at least 30 mm/h.">
+				>
+				["at0028"] = <
+					text = <"Comment">
+					description = <"Additional narrative about the classification not captured in other fields.">
+				>
+				["at0029"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0030"] = <
+					text = <"Crohn's disease">
+					description = <"Crohn's disease (CD).">
+				>
+				["at0031"] = <
+					text = <"Ulcerative colitis">
+					description = <"Ulcerative colitis (UC).">
+				>
+				["at0032"] = <
+					text = <"IBD unclassified">
+					description = <"Inflammatory bowel disease unclassified (IBDU): colitis that cannot be classified as Crohn's disease or ulcerative colitis; the Montreal classification has no own categories for it.">
+				>
+				["at0033"] = <
+					text = <"Extension">
+					description = <"Additional information required to capture local content or to align with other reference models or formalisms.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Montreal-classificatie">
+					description = <"Het fenotype van een inflammatoire darmziekte volgens de Montreal-classificatie (2005): bij de ziekte van Crohn leeftijd bij diagnose, locatie, ziektegedrag en perianale ziekte; bij colitis ulcerosa uitbreiding en ernst.">
+				>
+				["at0001"] = <
+					text = <"Reeks gebeurtenissen">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Meting">
+					description = <"Standaard, niet nader bepaald moment of interval dat in een template of bij het vastleggen expliciet kan worden gemaakt.">
+				>
+				["at0003"] = <
+					text = <"Boom">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Type inflammatoire darmziekte">
+					description = <"Het type inflammatoire darmziekte dat wordt geclassificeerd.">
+				>
+				["at0005"] = <
+					text = <"Leeftijd bij diagnose">
+					description = <"Ziekte van Crohn: de leeftijd bij diagnose (A).">
+				>
+				["at0006"] = <
+					text = <"Locatie">
+					description = <"Ziekte van Crohn: de maximale uitbreiding van de ziekte in ileum en colon, ooit (L).">
+				>
+				["at0007"] = <
+					text = <"Bovenste maag-darmkanaal">
+					description = <"Ziekte van Crohn: ziekte in het bovenste maag-darmkanaal, proximaal van het terminale ileum (L4). In de Montreal-classificatie een toevoeging bij L1, L2 of L3 (bijvoorbeeld L3+L4).">
+				>
+				["at0008"] = <
+					text = <"Ziektegedrag">
+					description = <"Ziekte van Crohn: het ziektegedrag (B).">
+				>
+				["at0009"] = <
+					text = <"Perianale ziekte">
+					description = <"Ziekte van Crohn: er is perianale ziekte (fistels of abcessen; toevoeging p bij B1, B2 of B3).">
+				>
+				["at0010"] = <
+					text = <"A1 16 jaar of jonger">
+					description = <"Leeftijd bij diagnose 16 jaar of jonger.">
+				>
+				["at0011"] = <
+					text = <"A2 17 tot en met 40 jaar">
+					description = <"Leeftijd bij diagnose tussen 17 en 40 jaar.">
+				>
+				["at0012"] = <
+					text = <"A3 ouder dan 40 jaar">
+					description = <"Leeftijd bij diagnose ouder dan 40 jaar.">
+				>
+				["at0013"] = <
+					text = <"L1 Ileaal">
+					description = <"Ziekte van het terminale ileum, met of zonder beperkte uitbreiding naar het caecum.">
+				>
+				["at0014"] = <
+					text = <"L2 Colon">
+					description = <"Ziekte alleen van het colon, tussen caecum en rectum, zonder dunne darm.">
+				>
+				["at0015"] = <
+					text = <"L3 Ileocolon">
+					description = <"Ziekte van zowel het terminale ileum als het colon.">
+				>
+				["at0016"] = <
+					text = <"B1 Niet-stenoserend, niet-penetrerend">
+					description = <"Inflammatoire ziekte zonder stenosen of penetrerende complicaties.">
+				>
+				["at0017"] = <
+					text = <"B2 Stenoserend">
+					description = <"Blijvende vernauwing van het lumen met prestenotische dilatatie of obstructieve verschijnselen, zonder penetrerende ziekte.">
+				>
+				["at0018"] = <
+					text = <"B3 Penetrerend">
+					description = <"Intra-abdominale fistels, ontstekingsmassa's of abcessen, of een darmperforatie; perianale fistels of abcessen alleen tellen niet mee (gebruik daarvoor de toevoeging perianale ziekte).">
+				>
+				["at0019"] = <
+					text = <"Uitbreiding">
+					description = <"Colitis ulcerosa: de maximale uitbreiding van de ziekte, ooit (E).">
+				>
+				["at0020"] = <
+					text = <"E1 Proctitis">
+					description = <"Beperkt tot het rectum: de proximale grens van de ontsteking ligt distaal van de rectosigmoïdale overgang.">
+				>
+				["at0021"] = <
+					text = <"E2 Linkszijdige colitis">
+					description = <"Beperkt tot het deel van het colorectum distaal van de flexura lienalis (distale colitis ulcerosa).">
+				>
+				["at0022"] = <
+					text = <"E3 Extensieve colitis">
+					description = <"Uitbreiding tot proximaal van de flexura lienalis, inclusief pancolitis.">
+				>
+				["at0023"] = <
+					text = <"Ernst">
+					description = <"Colitis ulcerosa: de ernst van een opvlamming (S), naar de criteria van Truelove en Witts.">
+				>
+				["at0024"] = <
+					text = <"S0 Klinische remissie">
+					description = <"Zonder klachten.">
+				>
+				["at0025"] = <
+					text = <"S1 Licht">
+					description = <"Vier of minder ontlastingen per dag (met of zonder bloed), geen systemische ziekte en normale ontstekingswaarden.">
+				>
+				["at0026"] = <
+					text = <"S2 Matig">
+					description = <"Meer dan vier ontlastingen per dag, met minimale tekenen van systemische toxiciteit.">
+				>
+				["at0027"] = <
+					text = <"S3 Ernstig">
+					description = <"Ten minste zes bloederige ontlastingen per dag, een polsfrequentie van ten minste 90 per minuut, een temperatuur van ten minste 37,5 °C, een hemoglobine lager dan 10,5 g/100 ml en een bezinking van ten minste 30 mm/uur.">
+				>
+				["at0028"] = <
+					text = <"Toelichting">
+					description = <"Aanvullende toelichting bij de classificatie die niet in andere velden past.">
+				>
+				["at0029"] = <
+					text = <"Boom">
+					description = <"@ internal @">
+				>
+				["at0030"] = <
+					text = <"Ziekte van Crohn">
+					description = <"Ziekte van Crohn.">
+				>
+				["at0031"] = <
+					text = <"Colitis ulcerosa">
+					description = <"Colitis ulcerosa.">
+				>
+				["at0032"] = <
+					text = <"IBD-U">
+					description = <"Niet-geclassificeerde inflammatoire darmziekte (IBD-U): colitis die niet als ziekte van Crohn of colitis ulcerosa te classificeren is; de Montreal-classificatie heeft er geen eigen categorieën voor.">
+				>
+				["at0033"] = <
+					text = <"Uitbreiding">
+					description = <"Aanvullende informatie om lokale inhoud vast te leggen of om aan te sluiten bij andere referentiemodellen of formalismen.">
+				>
+			>
+		>
+	>
+	term_bindings = <
+		["SNOMED-CT"] = <
+			items = <
+				["at0005"] = <[SNOMED-CT::423493009]>
+				["at0013"] = <[SNOMED-CT::38106008]>
+				["at0014"] = <[SNOMED-CT::50440006]>
+				["at0015"] = <[SNOMED-CT::71833008]>
+				["at0020"] = <[SNOMED-CT::10811000202109]>
+				["at0021"] = <[SNOMED-CT::445243001]>
+				["at0022"] = <[SNOMED-CT::444548001]>
+				["at0030"] = <[SNOMED-CT::34000006]>
+				["at0031"] = <[SNOMED-CT::64766004]>
+				["at0032"] = <[SNOMED-CT::235746007]>
+			>
+		>
+	>

@@ -1,0 +1,719 @@
+archetype (adl_version=1.4; uid=2b40b53f-280c-5ece-b3d5-ef070bf5348b)
+	openEHR-EHR-OBSERVATION.raid.v0
+
+concept
+	[at0000]	-- Rheumatoid Arthritis Impact of Disease (RAID)
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Igor Schoonbrood EngD MSc">
+				["organisation"] = <"ITCAdvies">
+				["email"] = <"igor.schoonbrood@itcadvies.nl">
+				["date"] = <"2026-10-08">
+			>
+			accreditation = <"De Nederlandse versie van het instrument (vragen en antwoorden uit de vragenlijst van Nictiz of IKNL); het Engels is de officiële formulering van het instrument (zie het gebruik).">
+		>
+	>
+description
+	original_author = <
+		["name"] = <"Igor Schoonbrood EngD MSc">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-10-08">
+	>
+	details = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Vastleggen van de antwoorden op de Rheumatic Arthritis Impact of Disease (RAID).">
+			use = <"Gebruiken om de antwoorden op de RAID - Rheumatic Arthritis Impact of Disease vast te leggen, zoals de patiënt of zorgverlener ze invult. Ontworpen naar het principe van de internationale CKM voor gevalideerde instrumenten (zoals PHQ-9 en GAD-7): elke vraag is een element met een korte naam en de volledige vraagtekst als omschrijving; de antwoorden zijn ordinaal (met de ordinale waarde uit het instrument) of gecodeerd, met de oorspronkelijke code als binding. Auteursrecht van het instrument: Eular , eular@eular.org. Het instrument is publiek domein of door de rechthebbende vrijgegeven. Voorwaarden: Volgens Mapi Research Trust (ePROVIDE) is de RAID (Gossec e.a., EULAR, 2009/2011) publiek domein; ook een validatiestudie noemt hem vrij beschikbaar. Bronvermelding (Gossec e.a., Ann Rheum Dis 2011) is gebruikelijk. De licentie van dit archetype (CC BY-SA 4.0) geldt alleen voor het informatiemodel, niet voor de inhoud van het instrument (vragen, antwoorden, scoring); die blijft van de rechthebbende.">
+			keywords = <"vragenlijst", "PROM", "RAID">
+			misuse = <"Niet gebruiken voor een andere vragenlijst of voor een afwijkende versie van deze vragenlijst. Niet gebruiken voor losse screeningsvragen: daarvoor zijn de screening-archetypes van de CKM.">
+			copyright = <"© ITCAdvies">
+		>
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record the answers to the Rheumatoid Arthritis Impact of Disease (RAID).">
+			use = <"Use to record the answers to the RAID - Rheumatoid Arthritis Impact of Disease, as completed by the patient or clinician. Designed following the principle of the international CKM for validated instruments (such as PHQ-9 and GAD-7): each question is an element with a short name and the full question text as its description; the answers are ordinal (with the ordinal value from the instrument) or coded, with the original code as a binding. English wording: the official English version of the instrument (https://cdn.clinicaltrials.gov/large-docs/12/NCT02573012/Prot_SAP_000.pdf); the same texts are the base language of the FHIR Questionnaire. Copyright of the instrument: Eular , eular@eular.org. The instrument is in the public domain or has been released for free use by its rights holder. Conditions: According to Mapi Research Trust (ePROVIDE) the RAID (Gossec et al., EULAR, 2009/2011) is in the public domain; a validation study also describes it as freely available. Citing Gossec et al. (Ann Rheum Dis 2011) is customary. The licence of this archetype (CC BY-SA 4.0) covers the information model only, not the content of the instrument (questions, answers, scoring), which remains the property of its rights holder.">
+			keywords = <"questionnaire", "PROM", "RAID">
+			misuse = <"Not to be used for another questionnaire or for a different version of this questionnaire. Not to be used for individual screening questions: use the screening archetypes of the CKM for those.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["current_contact"] = <"Igor Schoonbrood EngD MSc, ITCAdvies<igor.schoonbrood@itcadvies.nl>">
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["references"] = <"Original instrument: Gossec, L., Paternotte, S., Aanerud, G. J., Balanescu, A., Boumpas, D. T., Carmona, L., et al. (2011). Finalisation and validation of the rheumatoid arthritis impact of disease score, a patient-derived composite measure of impact of rheumatoid arthritis: A EULAR initiative. Annals of the Rheumatic Diseases, 70(6), 935-942. doi:10.1136/ard.2010.142901 Dutch questionnaire this archetype is based on: RAID - Rheumatic Arthritis Impact of Disease (Nictiz), http://decor.nictiz.nl/fhir/Questionnaire/Q_raid__rheumatic_arthritis_impact_of_disease">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	OBSERVATION[at0000] matches {	-- Rheumatoid Arthritis Impact of Disease (RAID)
+		data matches {
+			HISTORY[at0001] matches {	-- Event Series
+				events cardinality matches {1..*; unordered} matches {
+					EVENT[at0002] occurrences matches {0..*} matches {	-- Any event
+						data matches {
+							ITEM_TREE[at0003] matches {	-- Tree
+								items cardinality matches {0..*; unordered} matches {
+									ELEMENT[at0006] occurrences matches {0..1} matches {	-- Pain
+										value matches {
+											0|[local::at0013],
+											1|[local::at0014],
+											2|[local::at0015],
+											3|[local::at0016],
+											4|[local::at0017],
+											5|[local::at0018],
+											6|[local::at0019],
+											7|[local::at0020],
+											8|[local::at0021],
+											9|[local::at0022],
+											10|[local::at0023]
+										}
+									}
+									ELEMENT[at0007] occurrences matches {0..1} matches {	-- Difficulty with daily physical activities
+										value matches {
+											0|[local::at0024],
+											1|[local::at0025],
+											2|[local::at0026],
+											3|[local::at0027],
+											4|[local::at0028],
+											5|[local::at0029],
+											6|[local::at0030],
+											7|[local::at0031],
+											8|[local::at0032],
+											9|[local::at0033],
+											10|[local::at0034]
+										}
+									}
+									ELEMENT[at0008] occurrences matches {0..1} matches {	-- Fatigue
+										value matches {
+											0|[local::at0035],
+											1|[local::at0036],
+											2|[local::at0037],
+											3|[local::at0038],
+											4|[local::at0039],
+											5|[local::at0040],
+											6|[local::at0041],
+											7|[local::at0042],
+											8|[local::at0043],
+											9|[local::at0044],
+											10|[local::at0045]
+										}
+									}
+									ELEMENT[at0009] occurrences matches {0..1} matches {	-- Sleep difficulties
+										value matches {
+											0|[local::at0024],
+											1|[local::at0025],
+											2|[local::at0026],
+											3|[local::at0027],
+											4|[local::at0028],
+											5|[local::at0029],
+											6|[local::at0030],
+											7|[local::at0031],
+											8|[local::at0032],
+											9|[local::at0033],
+											10|[local::at0034]
+										}
+									}
+									ELEMENT[at0010] occurrences matches {0..1} matches {	-- Physical well-being
+										value matches {
+											0|[local::at0046],
+											1|[local::at0047],
+											2|[local::at0048],
+											3|[local::at0049],
+											4|[local::at0050],
+											5|[local::at0051],
+											6|[local::at0052],
+											7|[local::at0053],
+											8|[local::at0054],
+											9|[local::at0055],
+											10|[local::at0056]
+										}
+									}
+									ELEMENT[at0011] occurrences matches {0..1} matches {	-- Emotional well-being
+										value matches {
+											0|[local::at0046],
+											1|[local::at0047],
+											2|[local::at0048],
+											3|[local::at0049],
+											4|[local::at0050],
+											5|[local::at0051],
+											6|[local::at0052],
+											7|[local::at0053],
+											8|[local::at0054],
+											9|[local::at0055],
+											10|[local::at0056]
+										}
+									}
+									ELEMENT[at0012] occurrences matches {0..1} matches {	-- Coping with disease
+										value matches {
+											0|[local::at0046],
+											1|[local::at0047],
+											2|[local::at0048],
+											3|[local::at0049],
+											4|[local::at0050],
+											5|[local::at0051],
+											6|[local::at0052],
+											7|[local::at0053],
+											8|[local::at0054],
+											9|[local::at0055],
+											10|[local::at0056]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		protocol matches {
+			ITEM_TREE[at0004] matches {	-- Tree
+				items cardinality matches {0..*; unordered} matches {
+					allow_archetype CLUSTER[at0005] occurrences matches {0..*} matches {	-- Extension
+						include
+							archetype_id/value matches {/.*/}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	term_definitions = <
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Rheumatic Arthritis Impact of Disease (RAID)">
+					description = <"Vastleggen van de antwoorden op de Rheumatic Arthritis Impact of Disease (RAID).">
+				>
+				["at0001"] = <
+					text = <"Event Series">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Willekeurig moment">
+					description = <"Het moment waarop de vragenlijst is ingevuld.">
+				>
+				["at0003"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0005"] = <
+					text = <"Extensie">
+					description = <"Aanvullende informatie, bijvoorbeeld om aan te sluiten op FHIR.">
+				>
+				["at0006"] = <
+					text = <"Pijn">
+					description = <"1. Pijn: Kies het cijfer dat het best de pijn weergeeft die u gedurende de afgelopen 7 dagen wegens uw reumatoïde artritis hebt ervaren.">
+				>
+				["at0007"] = <
+					text = <"Moeite met dagelijkse lichamelijke bezigheden">
+					description = <"Sectie 2: Omcirkel het cijfer dat het best de moeilijkheden weergeeft die u gedurende de afgelopen 7 dagen wegens uw reumatoïde artritis bij het uitvoeren van uw dagelijkse lichamelijke bezigheden hebt ondervonden.">
+				>
+				["at0008"] = <
+					text = <"Vermoeidheid">
+					description = <"3. Vermoeidheid: Kies het cijfer dat het best weergeeft hoeveel vermoeidheid u gedurende de afgelopen 7 dagen wegens uw reumatoïde artritis hebt gevoeld.">
+				>
+				["at0009"] = <
+					text = <"Slaapmoeilijkheden">
+					description = <"4. Slaap: Omcirkel het cijfer dat het best de slaapmoeilijkheden (d.w.z. nachtrust) weergeeft die u gedurende de afgelopen 7 dagen wegens uw reumatoïde artritis hebt ondervonden.">
+				>
+				["at0010"] = <
+					text = <"Lichamelijk welbevinden">
+					description = <"5. Lichamelijk welbevinden: Rekening houdend met uw artritis in het algemeen, welk cijfer zou u toekennen aan het niveau van uw lichamelijk welbevinden gedurende de afgelopen 7 dagen? Omcirkel het cijfer dat het best het niveau van uw lichamelijk welbevinden weergeeft.">
+				>
+				["at0011"] = <
+					text = <"Emotioneel welbevinden">
+					description = <"6. Emotioneel welbevinden: Rekening houdend met uw artritis in het algemeen, welk cijfer zou u toekennen aan het niveau van uw emotioneel welbevinden gedurende de afgelopen 7 dagen? Omcirkel het cijfer dat het best het niveau van uw emotioneel welbevinden weergeeft.">
+				>
+				["at0012"] = <
+					text = <"Omgaan met de ziekte">
+					description = <"7. Omgaan met uw rheumatische artritis: Rekening houdend met uw artritis in het algemeen, hoe goed kon u met uw ziekte omgaan gedurende de afgelopen 7 dagen?">
+				>
+				["at0013"] = <
+					text = <"0 Geen">
+					description = <"0 Geen">
+				>
+				["at0014"] = <
+					text = <"1">
+					description = <"1">
+				>
+				["at0015"] = <
+					text = <"2">
+					description = <"2">
+				>
+				["at0016"] = <
+					text = <"3">
+					description = <"3">
+				>
+				["at0017"] = <
+					text = <"4">
+					description = <"4">
+				>
+				["at0018"] = <
+					text = <"5">
+					description = <"5">
+				>
+				["at0019"] = <
+					text = <"6">
+					description = <"6">
+				>
+				["at0020"] = <
+					text = <"7">
+					description = <"7">
+				>
+				["at0021"] = <
+					text = <"8">
+					description = <"8">
+				>
+				["at0022"] = <
+					text = <"9">
+					description = <"9">
+				>
+				["at0023"] = <
+					text = <"10 Extreem">
+					description = <"10 Extreem">
+				>
+				["at0024"] = <
+					text = <"0 Geen moeite">
+					description = <"0 Geen moeite">
+				>
+				["at0025"] = <
+					text = <"1">
+					description = <"1">
+				>
+				["at0026"] = <
+					text = <"2">
+					description = <"2">
+				>
+				["at0027"] = <
+					text = <"3">
+					description = <"3">
+				>
+				["at0028"] = <
+					text = <"4">
+					description = <"4">
+				>
+				["at0029"] = <
+					text = <"5">
+					description = <"5">
+				>
+				["at0030"] = <
+					text = <"6">
+					description = <"6">
+				>
+				["at0031"] = <
+					text = <"7">
+					description = <"7">
+				>
+				["at0032"] = <
+					text = <"8">
+					description = <"8">
+				>
+				["at0033"] = <
+					text = <"9">
+					description = <"9">
+				>
+				["at0034"] = <
+					text = <"10 Extreme moeite">
+					description = <"10 Extreme moeite">
+				>
+				["at0035"] = <
+					text = <"0 Geen vermoeidheid">
+					description = <"0 Geen vermoeidheid">
+				>
+				["at0036"] = <
+					text = <"1">
+					description = <"1">
+				>
+				["at0037"] = <
+					text = <"2">
+					description = <"2">
+				>
+				["at0038"] = <
+					text = <"3">
+					description = <"3">
+				>
+				["at0039"] = <
+					text = <"4">
+					description = <"4">
+				>
+				["at0040"] = <
+					text = <"5">
+					description = <"5">
+				>
+				["at0041"] = <
+					text = <"6">
+					description = <"6">
+				>
+				["at0042"] = <
+					text = <"7">
+					description = <"7">
+				>
+				["at0043"] = <
+					text = <"8">
+					description = <"8">
+				>
+				["at0044"] = <
+					text = <"9">
+					description = <"9">
+				>
+				["at0045"] = <
+					text = <"10 Totaal uitgeput">
+					description = <"10 Totaal uitgeput">
+				>
+				["at0046"] = <
+					text = <"0 Heel goed">
+					description = <"0 Heel goed">
+				>
+				["at0047"] = <
+					text = <"1">
+					description = <"1">
+				>
+				["at0048"] = <
+					text = <"2">
+					description = <"2">
+				>
+				["at0049"] = <
+					text = <"3">
+					description = <"3">
+				>
+				["at0050"] = <
+					text = <"4">
+					description = <"4">
+				>
+				["at0051"] = <
+					text = <"5">
+					description = <"5">
+				>
+				["at0052"] = <
+					text = <"6">
+					description = <"6">
+				>
+				["at0053"] = <
+					text = <"7">
+					description = <"7">
+				>
+				["at0054"] = <
+					text = <"8">
+					description = <"8">
+				>
+				["at0055"] = <
+					text = <"9">
+					description = <"9">
+				>
+				["at0056"] = <
+					text = <"10 Heel slecht">
+					description = <"10 Heel slecht">
+				>
+			>
+		>
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Rheumatoid Arthritis Impact of Disease (RAID)">
+					description = <"To record the answers to the Rheumatoid Arthritis Impact of Disease (RAID).">
+				>
+				["at0001"] = <
+					text = <"Event Series">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Any event">
+					description = <"The moment the questionnaire was completed.">
+				>
+				["at0003"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0005"] = <
+					text = <"Extension">
+					description = <"Additional information, for example to align with FHIR.">
+				>
+				["at0006"] = <
+					text = <"Pain">
+					description = <"Circle the number that best describes the pain you felt due to your rheumatoid arthritis during the last 7 days:">
+				>
+				["at0007"] = <
+					text = <"Difficulty with daily physical activities">
+					description = <"Circle the number that best describes the difficulty you had in doing daily physical activities due to your rheumatoid arthritis during the last 7 days.">
+				>
+				["at0008"] = <
+					text = <"Fatigue">
+					description = <"Circle the number that best describes how much fatigue you felt due to your rheumatoid arthritis during the last 7 days.">
+				>
+				["at0009"] = <
+					text = <"Sleep difficulties">
+					description = <"Circle the number that best describes the sleep difficulties (i.e., resting at night) you felt due to your rheumatoid arthritis during the last 7 days.">
+				>
+				["at0010"] = <
+					text = <"Physical well-being">
+					description = <"Considering your arthritis overall, how would you rate your level of physical well-being during the last 7 days? Circle the number that best describes your level of physical well-being.">
+				>
+				["at0011"] = <
+					text = <"Emotional well-being">
+					description = <"Considering your arthritis overall, how would you rate your level of emotional well-being during the last 7 days? Circle the number that best describes your level of emotional well-being.">
+				>
+				["at0012"] = <
+					text = <"Coping with disease">
+					description = <"Considering your arthritis overall, how well did you cope (manage, deal, make do) with your disease during the last 7 days?">
+				>
+				["at0013"] = <
+					text = <"None">
+					description = <"None">
+				>
+				["at0014"] = <
+					text = <"1">
+					description = <"1">
+				>
+				["at0015"] = <
+					text = <"2">
+					description = <"2">
+				>
+				["at0016"] = <
+					text = <"3">
+					description = <"3">
+				>
+				["at0017"] = <
+					text = <"4">
+					description = <"4">
+				>
+				["at0018"] = <
+					text = <"5">
+					description = <"5">
+				>
+				["at0019"] = <
+					text = <"6">
+					description = <"6">
+				>
+				["at0020"] = <
+					text = <"7">
+					description = <"7">
+				>
+				["at0021"] = <
+					text = <"8">
+					description = <"8">
+				>
+				["at0022"] = <
+					text = <"9">
+					description = <"9">
+				>
+				["at0023"] = <
+					text = <"Extreme">
+					description = <"Extreme">
+				>
+				["at0024"] = <
+					text = <"No difficulty">
+					description = <"No difficulty">
+				>
+				["at0025"] = <
+					text = <"1">
+					description = <"1">
+				>
+				["at0026"] = <
+					text = <"2">
+					description = <"2">
+				>
+				["at0027"] = <
+					text = <"3">
+					description = <"3">
+				>
+				["at0028"] = <
+					text = <"4">
+					description = <"4">
+				>
+				["at0029"] = <
+					text = <"5">
+					description = <"5">
+				>
+				["at0030"] = <
+					text = <"6">
+					description = <"6">
+				>
+				["at0031"] = <
+					text = <"7">
+					description = <"7">
+				>
+				["at0032"] = <
+					text = <"8">
+					description = <"8">
+				>
+				["at0033"] = <
+					text = <"9">
+					description = <"9">
+				>
+				["at0034"] = <
+					text = <"Extreme difficulty">
+					description = <"Extreme difficulty">
+				>
+				["at0035"] = <
+					text = <"No fatigue">
+					description = <"No fatigue">
+				>
+				["at0036"] = <
+					text = <"1">
+					description = <"1">
+				>
+				["at0037"] = <
+					text = <"2">
+					description = <"2">
+				>
+				["at0038"] = <
+					text = <"3">
+					description = <"3">
+				>
+				["at0039"] = <
+					text = <"4">
+					description = <"4">
+				>
+				["at0040"] = <
+					text = <"5">
+					description = <"5">
+				>
+				["at0041"] = <
+					text = <"6">
+					description = <"6">
+				>
+				["at0042"] = <
+					text = <"7">
+					description = <"7">
+				>
+				["at0043"] = <
+					text = <"8">
+					description = <"8">
+				>
+				["at0044"] = <
+					text = <"9">
+					description = <"9">
+				>
+				["at0045"] = <
+					text = <"Totally exhausted">
+					description = <"Totally exhausted">
+				>
+				["at0046"] = <
+					text = <"Very well">
+					description = <"Very well">
+				>
+				["at0047"] = <
+					text = <"1">
+					description = <"1">
+				>
+				["at0048"] = <
+					text = <"2">
+					description = <"2">
+				>
+				["at0049"] = <
+					text = <"3">
+					description = <"3">
+				>
+				["at0050"] = <
+					text = <"4">
+					description = <"4">
+				>
+				["at0051"] = <
+					text = <"5">
+					description = <"5">
+				>
+				["at0052"] = <
+					text = <"6">
+					description = <"6">
+				>
+				["at0053"] = <
+					text = <"7">
+					description = <"7">
+				>
+				["at0054"] = <
+					text = <"8">
+					description = <"8">
+				>
+				["at0055"] = <
+					text = <"9">
+					description = <"9">
+				>
+				["at0056"] = <
+					text = <"Very poorly">
+					description = <"Very poorly">
+				>
+			>
+		>
+	>
+	term_bindings = <
+		["LOINC"] = <
+			items = <
+				["at0024"] = <[LOINC::LA15227-4]>
+				["at0034"] = <[LOINC::LA15727-3]>
+			>
+		>
+		["OID-2.16.840.1.113883.2.4.3.11.60.114.5.1"] = <
+			items = <
+				["at0013"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.01.01]>
+				["at0014"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.01.02]>
+				["at0015"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.01.03]>
+				["at0016"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.01.04]>
+				["at0017"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.01.05]>
+				["at0018"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.01.06]>
+				["at0019"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.01.07]>
+				["at0020"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.01.08]>
+				["at0021"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.01.09]>
+				["at0022"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.01.10]>
+				["at0023"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.01.11]>
+				["at0024"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.02.01]>
+				["at0025"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.02.02]>
+				["at0026"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.02.03]>
+				["at0027"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.02.04]>
+				["at0028"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.02.05]>
+				["at0029"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.02.06]>
+				["at0030"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.02.07]>
+				["at0031"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.02.08]>
+				["at0032"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.02.09]>
+				["at0033"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.02.10]>
+				["at0034"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.02.11]>
+				["at0035"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.03.01]>
+				["at0036"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.03.02]>
+				["at0037"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.03.03]>
+				["at0038"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.03.04]>
+				["at0039"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.03.05]>
+				["at0040"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.03.06]>
+				["at0041"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.03.07]>
+				["at0042"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.03.08]>
+				["at0043"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.03.09]>
+				["at0044"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.03.10]>
+				["at0045"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.03.11]>
+				["at0046"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.04.01]>
+				["at0047"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.04.02]>
+				["at0048"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.04.03]>
+				["at0049"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.04.04]>
+				["at0050"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.04.05]>
+				["at0051"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.04.06]>
+				["at0052"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.04.07]>
+				["at0053"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.04.08]>
+				["at0054"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.04.09]>
+				["at0055"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.04.10]>
+				["at0056"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::RAID.04.10]>
+			>
+		>
+		["SNOMED-CT"] = <
+			items = <
+				["at0013"] = <[SNOMED-CT::260413007]>
+				["at0023"] = <[SNOMED-CT::12565001]>
+			>
+		>
+	>

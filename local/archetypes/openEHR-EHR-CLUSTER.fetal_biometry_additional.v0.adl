@@ -1,0 +1,149 @@
+archetype (adl_version=1.4; uid=2f7f14b5-fc0a-49de-aed4-d3b1c2052d77)
+	openEHR-EHR-CLUSTER.fetal_biometry_additional.v0
+
+concept
+	[at0000]	-- Fetal biometry additional measurements
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Operationele Data Catalogus (Claude)">
+				["organisation"] = <"ITCAdvies">
+			>
+			accreditation = <"Vastgesteld door Igor Schoonbrood op 2026-11-19">
+		>
+	>
+description
+	original_author = <
+		["name"] = <"Operationele Data Catalogus">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-11-19">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record ultrasound measurements of a fetus that OBSERVATION.fetal_biometry does not provide: the nuchal translucency, the longitudinal bladder diameter and the percentile of the trans-cerebellar diameter.">
+			use = <"Use in the slot Extension of OBSERVATION.fetal_biometry, together with the other biometric measurements of the same examination. The nuchal translucency is measured in the first trimester (combined test); the longitudinal bladder diameter in the first trimester to assess megacystis. The percentile of the trans-cerebellar diameter is recorded here because OBSERVATION.fetal_growth has no growth indicator for it; percentiles of the other measurements belong in OBSERVATION.fetal_growth.">
+			keywords = <"nuchal translucency", "NT", "fetal bladder", "megacystis", "trans-cerebellar diameter", "percentile", "fetal ultrasound">
+			misuse = <"Not to be used for the measurements that OBSERVATION.fetal_biometry already contains (CRL, BPD, OFD, HC, TCD, IOD, BOD, AC, FL, HL). Not to be used for the nuchal fold thickness in the second trimester.">
+			copyright = <"© ITCAdvies">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Vastleggen van echografische metingen van een foetus die OBSERVATION.fetal_biometry niet biedt: de nekplooidikte, de longitudinale blaasdiameter en het percentiel van de transcerebellaire diameter.">
+			use = <"Gebruiken in het slot Extension van OBSERVATION.fetal_biometry, samen met de andere biometrische metingen van hetzelfde onderzoek. De nekplooidikte wordt in het eerste trimester gemeten (combinatietest), de longitudinale blaasdiameter in het eerste trimester om een megacystis te beoordelen. Het percentiel van de transcerebellaire diameter staat hier omdat OBSERVATION.fetal_growth er geen groei-indicator voor heeft; percentielen van de andere metingen horen in OBSERVATION.fetal_growth.">
+			keywords = <"nekplooidikte", "NT", "foetale blaas", "megacystis", "transcerebellaire diameter", "percentiel", "foetale echografie">
+			misuse = <"Niet gebruiken voor de metingen die OBSERVATION.fetal_biometry al bevat (CRL, BPD, OFD, HC, TCD, IOD, BOD, AC, FL, HL). Niet gebruiken voor de nekplooidikte in het tweede trimester.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["references"] = <"Nictiz Geboortezorg 4.0.0-beta.2, Perinatale Dataset (PWD) 3.2, transaction Echo: FoetaleNekplooidikte / NT, FoetaalLongitudinaleBlaasDiameter / LBD and TCDPercentielWaarde. Usecase Geboortezorg of the Operationele Data Catalogus (plan geboortezorg phase 2a, decision W4, 19-11-2026).">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	CLUSTER[at0000] matches {	-- Fetal biometry additional measurements
+		items cardinality matches {1..*; unordered} matches {
+			ELEMENT[at0001] occurrences matches {0..1} matches {	-- Nuchal translucency (NT)
+				value matches {
+					C_DV_QUANTITY <
+						property = <[openehr::122]>
+						list = <
+							["1"] = <
+								units = <"mm">
+								magnitude = <|0.0..20.0|>
+								precision = <|1|>
+							>
+						>
+					>
+				}
+			}
+			ELEMENT[at0002] occurrences matches {0..1} matches {	-- Longitudinal bladder diameter (LBD)
+				value matches {
+					C_DV_QUANTITY <
+						property = <[openehr::122]>
+						list = <
+							["1"] = <
+								units = <"mm">
+								magnitude = <|0.0..100.0|>
+								precision = <|1|>
+							>
+						>
+					>
+				}
+			}
+			ELEMENT[at0003] occurrences matches {0..1} matches {	-- Trans-cerebellar diameter percentile
+				value matches {
+					DV_PROPORTION matches {
+						numerator matches {|0.0..100.0|}
+						type matches {2}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	terminologies_available = <"LOINC", ...>
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Fetal biometry additional measurements">
+					description = <"Ultrasound measurements of a fetus that OBSERVATION.fetal_biometry does not provide.">
+				>
+				["at0001"] = <
+					text = <"Nuchal translucency (NT)">
+					description = <"The maximum thickness of the subcutaneous translucency between the skin and the soft tissue overlying the cervical spine of the fetus, measured in the first trimester.">
+				>
+				["at0002"] = <
+					text = <"Longitudinal bladder diameter (LBD)">
+					description = <"The longitudinal diameter of the fetal urinary bladder.">
+				>
+				["at0003"] = <
+					text = <"Trans-cerebellar diameter percentile">
+					description = <"The percentile of the trans-cerebellar diameter for the gestational age.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Aanvullende foetale biometrie">
+					description = <"Echografische metingen van een foetus die OBSERVATION.fetal_biometry niet biedt.">
+				>
+				["at0001"] = <
+					text = <"Nekplooidikte (NT)">
+					description = <"De grootste dikte van de onderhuidse doorschijnendheid tussen de huid en het weke weefsel boven de halswervelkolom van de foetus, gemeten in het eerste trimester.">
+				>
+				["at0002"] = <
+					text = <"Longitudinale blaasdiameter (LBD)">
+					description = <"De lengtediameter van de foetale urineblaas.">
+				>
+				["at0003"] = <
+					text = <"Percentiel transcerebellaire diameter">
+					description = <"Het percentiel van de transcerebellaire diameter voor de zwangerschapsduur.">
+				>
+			>
+		>
+	>
+	term_bindings = <
+		["LOINC"] = <
+			items = <
+				["at0001"] = <[LOINC::12146-7]>
+				["at0002"] = <[LOINC::11815-8]>
+				["at0003"] = <[LOINC::95938-7]>
+			>
+		>
+	>

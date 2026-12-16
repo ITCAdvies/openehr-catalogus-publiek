@@ -1,0 +1,174 @@
+archetype (adl_version=1.4; uid=ecacf1ab-7e33-55eb-98e8-2325b8384f18)
+	openEHR-EHR-CLUSTER.decision_capacity_assent.v0
+
+concept
+	[at0000]	-- Decision-making capacity and assent
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Operationele Data Catalogus (Claude)">
+				["organisation"] = <"ITCAdvies">
+			>
+			accreditation = <"Vastgesteld door Igor Schoonbrood op 2026-11-21">
+		>
+	>
+description
+	original_author = <
+		["name"] = <"Operationele Data Catalogus">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-11-21">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record whether the individual is considered to have decision-making capacity for a specific intervention, and the assent of the individual or their legal representative to that intervention, in the context of involuntary care.">
+			use = <"Use within an ENTRY about an intervention that restricts the freedom of the individual (involuntary or compulsory care), for example in the Extension slot of ACTION.procedure. Decision-making capacity is the judgement for this intervention only; Capacity comment states for which decisions the individual lacks capacity. Assent records whether the individual or the legal representative assents to the intervention (the Dutch zib VrijheidsbeperkendeInterventie, value set InstemmingCodelijst). The legal status and representation themselves are recorded elsewhere.">
+			keywords = <"decision-making capacity", "mental capacity", "assent", "involuntary care", "compulsory care", "restraint", "legal representative">
+			misuse = <"Not to be used for a full assessment of mental capacity: use EVALUATION.mental_capacity. Not to be used for informed consent to a procedure: use the consent archetypes.">
+			copyright = <"© ITCAdvies">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"To record whether the individual is considered to have decision-making capacity for a specific intervention, and the assent of the individual or their legal representative to that intervention, in the context of involuntary care.">
+			use = <"Use within an ENTRY about an intervention that restricts the freedom of the individual (involuntary or compulsory care), for example in the Extension slot of ACTION.procedure. Decision-making capacity is the judgement for this intervention only; Capacity comment states for which decisions the individual lacks capacity. Assent records whether the individual or the legal representative assents to the intervention (the Dutch zib VrijheidsbeperkendeInterventie, value set InstemmingCodelijst). The legal status and representation themselves are recorded elsewhere.">
+			keywords = <"decision-making capacity", "mental capacity", "assent", "involuntary care", "compulsory care", "restraint", "legal representative">
+			misuse = <"Not to be used for a full assessment of mental capacity: use EVALUATION.mental_capacity. Not to be used for informed consent to a procedure: use the consent archetypes.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["references"] = <"Nictiz. zib VrijheidsbeperkendeInterventie v1.3 (publication 2024), concepts Wilsbekwaam, WilsbekwaamToelichting and Instemming. https://zibs.nl/wiki/VrijheidsbeperkendeInterventie-v1.3(2024NL). No suitable archetype in the international or Norwegian CKM (searched 21-11-2026: EVALUATION.mental_capacity.v0 is a separate assessment, CLUSTER.consent_details.v0 is consent to a procedure, the Norwegian coercion archetypes are national ITEM_TREEs); decision Igor 21-11-2026 (question 5c).">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	CLUSTER[at0000] matches {	-- Decision-making capacity and assent
+		items cardinality matches {1..*; unordered} matches {
+			ELEMENT[at0001] occurrences matches {0..1} matches {	-- Decision-making capacity
+				value matches {
+					DV_BOOLEAN matches {
+						value matches {True, False}
+					}
+				}
+			}
+			ELEMENT[at0002] occurrences matches {0..1} matches {	-- Capacity comment
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
+			ELEMENT[at0003] occurrences matches {0..1} matches {	-- Assent
+				value matches {
+					DV_CODED_TEXT matches {
+						defining_code matches {
+							[local::
+							at0004, 	-- No assent of individual
+							at0005, 	-- Assent of individual
+							at0006, 	-- No assent of legal representative
+							at0007]	-- Assent of legal representative
+						}
+					}
+				}
+			}
+			ELEMENT[at0008] occurrences matches {0..1} matches {	-- Comment
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
+		}
+	}
+
+ontology
+	terminologies_available = <"SNOMED-CT", ...>
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Decision-making capacity and assent">
+					description = <"Whether the individual is considered to have decision-making capacity for an intervention, and the assent of the individual or the legal representative to that intervention.">
+				>
+				["at0001"] = <
+					text = <"Decision-making capacity">
+					description = <"Is the individual considered able to oversee the consequences of a certain action, situation or decision?">
+				>
+				["at0002"] = <
+					text = <"Capacity comment">
+					description = <"Narrative description of the decisions for which the individual lacks capacity.">
+				>
+				["at0003"] = <
+					text = <"Assent">
+					description = <"The assent of the individual or the legal representative to the intervention.">
+				>
+				["at0004"] = <
+					text = <"No assent of individual">
+					description = <"The individual does not assent to the intervention.">
+				>
+				["at0005"] = <
+					text = <"Assent of individual">
+					description = <"The individual assents to the intervention.">
+				>
+				["at0006"] = <
+					text = <"No assent of legal representative">
+					description = <"The legal representative does not assent to the intervention.">
+				>
+				["at0007"] = <
+					text = <"Assent of legal representative">
+					description = <"The legal representative assents to the intervention.">
+				>
+				["at0008"] = <
+					text = <"Comment">
+					description = <"Additional narrative about the decision-making capacity or the assent not captured in other fields.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Wilsbekwaamheid en instemming">
+					description = <"Of de persoon wilsbekwaam wordt geacht voor een interventie, en de instemming van de persoon of de wettelijk vertegenwoordiger met die interventie.">
+				>
+				["at0001"] = <
+					text = <"Wilsbekwaam">
+					description = <"Wordt de persoon in staat geacht de gevolgen van een bepaalde handeling, situatie of besluitvorming te overzien?">
+				>
+				["at0002"] = <
+					text = <"Toelichting wilsbekwaamheid">
+					description = <"Beschrijving van de beslissingen waarvoor de persoon wilsonbekwaam is.">
+				>
+				["at0003"] = <
+					text = <"Instemming">
+					description = <"De instemming van de persoon of de wettelijk vertegenwoordiger met de interventie.">
+				>
+				["at0004"] = <
+					text = <"Geen instemming patiënt">
+					description = <"De persoon stemt niet in met de interventie.">
+				>
+				["at0005"] = <
+					text = <"Instemming patiënt">
+					description = <"De persoon stemt in met de interventie.">
+				>
+				["at0006"] = <
+					text = <"Geen instemming wettelijk vertegenwoordiger">
+					description = <"De wettelijk vertegenwoordiger stemt niet in met de interventie.">
+				>
+				["at0007"] = <
+					text = <"Instemming wettelijke vertegenwoordiger">
+					description = <"De wettelijk vertegenwoordiger stemt in met de interventie.">
+				>
+				["at0008"] = <
+					text = <"Toelichting">
+					description = <"Aanvullende toelichting op de wilsbekwaamheid of de instemming die niet in andere velden is vastgelegd.">
+				>
+			>
+		>
+	>

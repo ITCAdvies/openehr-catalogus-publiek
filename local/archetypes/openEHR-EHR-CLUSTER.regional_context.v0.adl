@@ -1,0 +1,220 @@
+archetype (adl_version=1.4; uid=e94507fc-c5e7-5133-8fbf-2e22bb2fadde)
+	openEHR-EHR-CLUSTER.regional_context.v0
+
+concept
+	[at0000]	-- Regional context
+
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Operationele Data Catalogus (Claude)">
+				["organisation"] = <"ITCAdvies">
+			>
+			accreditation = <"Vastgesteld door Igor Schoonbrood op 2026-11-12">
+		>
+	>
+
+description
+	original_author = <
+		["name"] = <"Operationele Data Catalogus">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-10-02">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record, in one fixed place in the context of every composition, the regional context of a registration that the Reference Model does not provide: the department, the encounter, the care pathway, the provenance of the observation time and the enrichment status.">
+			use = <"Use in COMPOSITION.context/other_context of every regional template, always at the same place, so that one query works across all templates (agreement AF-08 of the regional policy framework). Data that the Reference Model already provides (composer, health_care_facility, start_time, setting, participations, feeder_audit, EVENT.time) is not repeated here. Elements are only ever added, never renamed or removed.">
+			keywords = <"context", "department", "encounter", "care pathway", "provenance", "enrichment">
+			misuse = <"Not to be used for clinical content, or for data that the Reference Model records itself.">
+			copyright = <"© ITCAdvies">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Om op één vaste plek in de context van elke compositie de regionale context van een registratie vast te leggen die het Reference Model niet biedt: de afdeling, het contactmoment, het zorgpad, de herkomst van de waarnemingstijd en de verrijkingsstatus.">
+			use = <"Gebruik in COMPOSITION.context/other_context van elke regionale template, altijd op dezelfde plek, zodat één bevraging over alle templates heen werkt (afspraak AF-08 van het regionale beleidskader). Gegevens die het Reference Model zelf heeft (composer, health_care_facility, start_time, setting, participations, feeder_audit, EVENT.time) worden hier niet herhaald. Elementen worden alleen toegevoegd, nooit hernoemd of verwijderd.">
+			keywords = <"context", "afdeling", "contactmoment", "zorgpad", "herkomst", "verrijking">
+			misuse = <"Niet voor klinische inhoud, en niet voor gegevens die het Reference Model zelf vastlegt.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_details = <
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["references"] = <"Beleidskader v2.1, afspraken AF-08 (één regionaal contextcluster), AF-36 (de waarnemingstijd is leidend) en AF-42 (verrijking mag niet blokkeren). Het contactmoment sluit aan bij CLUSTER.encounter_details.v0 (Encounter ID) in de internationale CKM.">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	CLUSTER[at0000] matches {	-- Regional context
+		items cardinality matches {1..*; unordered} matches {
+			ELEMENT[at0001] occurrences matches {0..1} matches {	-- Department identifier
+				value matches {
+					DV_IDENTIFIER matches {*}
+				}
+			}
+			ELEMENT[at0002] occurrences matches {0..1} matches {	-- Department name
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
+			ELEMENT[at0003] occurrences matches {0..1} matches {	-- Encounter identifier
+				value matches {
+					DV_IDENTIFIER matches {*}
+				}
+			}
+			ELEMENT[at0004] occurrences matches {0..*} matches {	-- Care pathway identifier
+				value matches {
+					DV_IDENTIFIER matches {*}
+				}
+			}
+			ELEMENT[at0005] occurrences matches {0..1} matches {	-- Observation time provenance
+				value matches {
+					DV_CODED_TEXT matches {
+						defining_code matches {
+							[local::
+							at0010, 	-- Observed
+							at0011, 	-- Derived from encounter
+							at0012]	-- Submission time
+						}
+					}
+				}
+			}
+			ELEMENT[at0006] occurrences matches {0..1} matches {	-- Enrichment status
+				value matches {
+					DV_CODED_TEXT matches {
+						defining_code matches {
+							[local::
+							at0013, 	-- Complete
+							at0014, 	-- Incomplete
+							at0015]	-- Performer not supplied
+						}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Regional context">
+					description = <"The regional context of a registration that the Reference Model does not provide, in one fixed place in every composition.">
+				>
+				["at0001"] = <
+					text = <"Department identifier">
+					description = <"Identifier of the department where the registration was made.">
+				>
+				["at0002"] = <
+					text = <"Department name">
+					description = <"Name of the department where the registration was made.">
+				>
+				["at0003"] = <
+					text = <"Encounter identifier">
+					description = <"Identifier of the encounter (visit, admission) the registration belongs to.">
+				>
+				["at0004"] = <
+					text = <"Care pathway identifier">
+					description = <"Identifier of the care pathway the registration belongs to.">
+				>
+				["at0005"] = <
+					text = <"Observation time provenance">
+					description = <"Where the observation time (EVENT.time) comes from (AF-36).">
+				>
+				["at0006"] = <
+					text = <"Enrichment status">
+					description = <"Whether the enrichment of the context (for example the performer) was complete (AF-42).">
+				>
+				["at0010"] = <
+					text = <"Observed">
+					description = <"The time at which the observation was made, as recorded by the source.">
+				>
+				["at0011"] = <
+					text = <"Derived from encounter">
+					description = <"Derived from the encounter period that encloses the observation.">
+				>
+				["at0012"] = <
+					text = <"Submission time">
+					description = <"The time the data was submitted; the observation time is unknown. Excluded from time series by default.">
+				>
+				["at0013"] = <
+					text = <"Complete">
+					description = <"All context was available when the data was recorded.">
+				>
+				["at0014"] = <
+					text = <"Incomplete">
+					description = <"Part of the context could not be retrieved; a new version follows when the enrichment succeeds.">
+				>
+				["at0015"] = <
+					text = <"Performer not supplied">
+					description = <"The source message did not contain a performer.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Regionale context">
+					description = <"De regionale context van een registratie die het Reference Model niet biedt, op één vaste plek in elke compositie.">
+				>
+				["at0001"] = <
+					text = <"Afdelings-id">
+					description = <"Identificatie van de afdeling waar de registratie is gedaan.">
+				>
+				["at0002"] = <
+					text = <"Afdeling">
+					description = <"Naam van de afdeling waar de registratie is gedaan.">
+				>
+				["at0003"] = <
+					text = <"Contact-id">
+					description = <"Identificatie van het contactmoment (bezoek, opname) waar de registratie bij hoort.">
+				>
+				["at0004"] = <
+					text = <"Zorgpad-id">
+					description = <"Identificatie van het zorgpad waar de registratie bij hoort.">
+				>
+				["at0005"] = <
+					text = <"Herkomst tijdstip">
+					description = <"Waar de waarnemingstijd (EVENT.time) vandaan komt (AF-36).">
+				>
+				["at0006"] = <
+					text = <"Verrijkingsstatus">
+					description = <"Of de verrijking van de context (bijvoorbeeld de uitvoerder) volledig was (AF-42).">
+				>
+				["at0010"] = <
+					text = <"Waargenomen">
+					description = <"Het tijdstip waarop de waarneming is gedaan, zoals de bron het vastlegde.">
+				>
+				["at0011"] = <
+					text = <"Afgeleid van contact">
+					description = <"Afgeleid uit de periode van het contactmoment waarbinnen de waarneming viel.">
+				>
+				["at0012"] = <
+					text = <"Tijd aanvraag">
+					description = <"Het tijdstip van aanleveren; de waarnemingstijd is onbekend. Standaard uitgesloten uit tijdreeksen.">
+				>
+				["at0013"] = <
+					text = <"Volledig">
+					description = <"Alle context was beschikbaar bij het vastleggen.">
+				>
+				["at0014"] = <
+					text = <"Onvolledig">
+					description = <"Een deel van de context kon niet worden opgehaald; een nieuwe versie volgt als de verrijking slaagt.">
+				>
+				["at0015"] = <
+					text = <"Uitvoerder niet opgegeven">
+					description = <"Het bronbericht bevatte geen uitvoerder.">
+				>
+			>
+		>
+	>

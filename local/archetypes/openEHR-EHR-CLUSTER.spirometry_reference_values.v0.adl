@@ -1,0 +1,232 @@
+archetype (adl_version=1.4; uid=c6effffc-a41e-517e-ad35-c62e4d262c19)
+	openEHR-EHR-CLUSTER.spirometry_reference_values.v0
+
+concept
+	[at0000]	-- Spirometry reference values
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Operationele Data Catalogus (Claude)">
+				["organisation"] = <"ITCAdvies">
+			>
+			accreditation = <"Vastgesteld door Igor Schoonbrood op 2026-11-24">
+		>
+	>
+description
+	original_author = <
+		["name"] = <"Operationele Data Catalogus">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-11-24">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record the z-score and the lower limit of normal (LLN) of spirometry results, per parameter and per moment (before or after the bronchodilator).">
+			use = <"Use in the slot Extension in the protocol of OBSERVATION.spirometry_result.v2, which has no elements for the z-score and the LLN. One instance per observation, with one Parameter result per parameter and moment. The measured and predicted values and the measured/predicted ratio stay in the spirometry archetype; the reference equations used (for example GLI-2012) in its slot Predicted results source.">
+			keywords = <"spirometry", "z-score", "lower limit of normal", "LLN", "GLI", "reference equations", "COPD">
+			misuse = <"Not to be used for other pulmonary function tests (diffusion, body plethysmography) without review of the parameter list.">
+			copyright = <"© ITCAdvies">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Vastleggen van de z-score en de ondergrens van normaal (LLN) van spirometrie-uitslagen, per parameter en per moment (vóór of na de luchtwegverwijder).">
+			use = <"Gebruiken in het slot Extension in het protocol van OBSERVATION.spirometry_result.v2, dat geen elementen heeft voor de z-score en de LLN. Eén exemplaar per observatie, met per parameter en moment één Uitslag per parameter. De gemeten en voorspelde waarden en de verhouding gemeten/voorspeld blijven in het spirometrie-archetype; de gebruikte referentievergelijkingen (bijvoorbeeld GLI-2012) in het slot Predicted results source daarvan.">
+			keywords = <"spirometrie", "z-score", "ondergrens van normaal", "LLN", "GLI", "referentievergelijkingen", "COPD">
+			misuse = <"Niet gebruiken voor andere longfunctietests (diffusie, bodyplethysmografie) zonder de parameterlijst te herzien.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["references"] = <"Quanjer PH, Stanojevic S, Cole TJ, et al. Multi-ethnic reference values for spirometry for the 3-95-yr age range: the global lung function 2012 equations. Eur Respir J. 2012;40(6):1324-1343. Stanojevic S, Kaminsky DA, Miller MR, et al. ERS/ATS technical standard on interpretive strategies for routine lung function tests. Eur Respir J. 2022;60(1):2101499. OBSERVATION.spirometry_result.v2 (international CKM) has no z-score or LLN (checked 24-11-2026); usecase Monitoring COPD of the Operationele Data Catalogus.">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	CLUSTER[at0000] matches {	-- Spirometry reference values
+		items cardinality matches {1..*; unordered} matches {
+			CLUSTER[at0001] occurrences matches {0..*} matches {	-- Parameter result
+				items cardinality matches {1..*; unordered} matches {
+					ELEMENT[at0002] occurrences matches {0..1} matches {	-- Parameter
+						value matches {
+							DV_CODED_TEXT matches {
+								defining_code matches {
+									[local::
+									at0010, 	-- FEV1
+									at0011, 	-- FVC
+									at0012, 	-- FEV1/FVC ratio
+									at0013] 	-- PEFR
+								}
+							}
+						}
+					}
+					ELEMENT[at0003] occurrences matches {0..1} matches {	-- Timing
+						value matches {
+							DV_CODED_TEXT matches {
+								defining_code matches {
+									[local::
+									at0020, 	-- Pre-bronchodilator
+									at0021] 	-- Post-bronchodilator
+								}
+							}
+						}
+					}
+					ELEMENT[at0004] occurrences matches {0..1} matches {	-- Z-score
+						value matches {
+							C_DV_QUANTITY <
+								property = <[openehr::380]>
+								list = <
+									["1"] = <
+										units = <"1">
+										precision = <|2|>
+									>
+								>
+							>
+						}
+					}
+					ELEMENT[at0005] occurrences matches {0..1} matches {	-- Lower limit of normal
+						value matches {
+							C_DV_QUANTITY <
+								list = <
+									["1"] = <
+										units = <"L">
+										magnitude = <|>=0.0|>
+										precision = <|2|>
+									>
+									["2"] = <
+										units = <"L/s">
+										magnitude = <|>=0.0|>
+										precision = <|2|>
+									>
+									["3"] = <
+										units = <"%">
+										magnitude = <|0.0..100.0|>
+										precision = <|1|>
+									>
+								>
+							>
+						}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	terminologies_available = <"SNOMED-CT", ...>
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Spirometry reference values">
+					description = <"The z-score and the lower limit of normal (LLN) of spirometry results, calculated with reference equations (for example GLI-2012).">
+				>
+				["at0001"] = <
+					text = <"Parameter result">
+					description = <"The z-score and LLN of one spirometry parameter at one moment.">
+				>
+				["at0002"] = <
+					text = <"Parameter">
+					description = <"The spirometry parameter the values belong to.">
+				>
+				["at0003"] = <
+					text = <"Timing">
+					description = <"Whether the values belong to the measurement before or after the bronchodilator.">
+				>
+				["at0004"] = <
+					text = <"Z-score">
+					description = <"The number of standard deviations the measured value lies from the predicted value (negative is below predicted).">
+				>
+				["at0005"] = <
+					text = <"Lower limit of normal">
+					description = <"The lower limit of normal (LLN, the 5th percentile, z-score -1.645) of the parameter.">
+				>
+				["at0010"] = <
+					text = <"FEV1">
+					description = <"Forced expiratory volume in 1 second.">
+				>
+				["at0011"] = <
+					text = <"FVC">
+					description = <"Forced vital capacity.">
+				>
+				["at0012"] = <
+					text = <"FEV1/FVC ratio">
+					description = <"The ratio of FEV1 to FVC.">
+				>
+				["at0013"] = <
+					text = <"PEFR">
+					description = <"Peak expiratory flow rate.">
+				>
+				["at0020"] = <
+					text = <"Pre-bronchodilator">
+					description = <"Measurement before the bronchodilator.">
+				>
+				["at0021"] = <
+					text = <"Post-bronchodilator">
+					description = <"Measurement after the bronchodilator.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Referentiewaarden spirometrie">
+					description = <"De z-score en de ondergrens van normaal (LLN) van spirometrie-uitslagen, berekend met referentievergelijkingen (bijvoorbeeld GLI-2012).">
+				>
+				["at0001"] = <
+					text = <"Uitslag per parameter">
+					description = <"De z-score en LLN van één spirometrieparameter op één moment.">
+				>
+				["at0002"] = <
+					text = <"Parameter">
+					description = <"De spirometrieparameter waar de waarden bij horen.">
+				>
+				["at0003"] = <
+					text = <"Moment">
+					description = <"Of de waarden horen bij de meting vóór of na de luchtwegverwijder.">
+				>
+				["at0004"] = <
+					text = <"Z-score">
+					description = <"Het aantal standaarddeviaties dat de gemeten waarde van de voorspelde waarde afligt (negatief is onder voorspeld).">
+				>
+				["at0005"] = <
+					text = <"Ondergrens van normaal">
+					description = <"De ondergrens van normaal (LLN, het 5e percentiel, z-score -1,645) van de parameter.">
+				>
+				["at0010"] = <
+					text = <"FEV1">
+					description = <"Geforceerd expiratoir volume in 1 seconde.">
+				>
+				["at0011"] = <
+					text = <"FVC">
+					description = <"Geforceerde vitale capaciteit.">
+				>
+				["at0012"] = <
+					text = <"FEV1/FVC-verhouding">
+					description = <"De verhouding tussen FEV1 en FVC.">
+				>
+				["at0013"] = <
+					text = <"PEFR">
+					description = <"Piekstroom (peak expiratory flow rate).">
+				>
+				["at0020"] = <
+					text = <"Vóór luchtwegverwijding">
+					description = <"Meting vóór de luchtwegverwijder.">
+				>
+				["at0021"] = <
+					text = <"Na luchtwegverwijding">
+					description = <"Meting na de luchtwegverwijder.">
+				>
+			>
+		>
+	>

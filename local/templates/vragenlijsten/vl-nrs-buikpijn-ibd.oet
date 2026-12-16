@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="openEHR/v1/Template">
+	<id>a1a8d50e-93d3-5858-97a2-5c1b2f45f9c8</id>
+	<name>nl.itcadvies::openEHR-EHR-COMPOSITION.questionnaire_nrs_buikpijn_ibd.v1.0.1</name>
+	<description>
+		<lifecycle_state>Initial</lifecycle_state>
+		<details>
+			<purpose>Vragenlijst NRS buikpijn IBD - Numerieke beoordelingsschaal pijn en ongemak (IBD, ITCAdvies (Operationele Data Catalogus), voor de usecase IBD (definitieve dataset 23-11-2026)): 1 items. 1 vraag staat in de vragenbibliotheek. Bron: https://itcadvies.nl/fhir/Questionnaire/nrs-buikpijn-ibd De FHIR Questionnaire heeft een Engelse vertaling.</purpose>
+			<use>Gegenereerd door de Operationele Data Catalogus (ITCAdvies) uit een vragenlijst van Nictiz of IKNL.</use>
+		</details>
+	</description>
+	<definition xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.self_reported_data.v1">
+		<Content xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.nrs_buikpijn_ibd.v0" path="/content" />
+		<Context>
+			<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.regional_context.v0" path="/context/other_context[at0003]/items" />
+		</Context>
+	</definition>
+</template>

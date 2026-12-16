@@ -1,0 +1,2730 @@
+archetype (adl_version=1.4; uid=3dc70725-c44c-567a-b3ba-dcc9d032cb90)
+	openEHR-EHR-OBSERVATION.echocardiography_result.v0
+
+concept
+	[at0000]	-- Echocardiography result
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Operationele Data Catalogus (Claude)">
+				["organisation"] = <"ITCAdvies">
+			>
+			accreditation = <"Vastgesteld door Igor Schoonbrood op 2026-11-12">
+		>
+	>
+description
+	original_author = <
+		["name"] = <"Operationele Data Catalogus">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-10-14">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record the structured result of a transthoracic echocardiogram in adults, as used in heart failure care and research.">
+			use = <"Next to the report (OBSERVATION.imaging_exam_result): the measurements and findings that have no published CKM archetype. Measurements are bound to LOINC, findings and answers to SNOMED CT where a concept exists.">
+			keywords = <"echocardiography", "heart failure", "Icare4CVD", "TIME-CHF">
+			misuse = <"Not for transoesophageal, stress or foetal echocardiography without extending the archetype.">
+			copyright = <"© ITCAdvies">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Vastleggen van de gestructureerde uitslag van een transthoracale echocardiografie bij volwassenen, zoals gebruikt in de zorg voor en het onderzoek naar hartfalen.">
+			use = <"Naast het verslag (OBSERVATION.imaging_exam_result): de metingen en bevindingen die geen gepubliceerd CKM-archetype hebben. Metingen met een binding naar LOINC, bevindingen en antwoorden naar SNOMED CT waar een concept bestaat.">
+			keywords = <"echocardiografie", "hartfalen", "Icare4CVD", "TIME-CHF">
+			misuse = <"Niet voor transoesofageale, stress- of foetale echocardiografie zonder het archetype uit te breiden.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["references"] = <"TIME-CHF-datadictionary (4 augustus 2026); codes opgezocht in de OMOP-vocabulary (Athena), 14 oktober 2026.">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	OBSERVATION[at0000] matches {	-- Echocardiography result
+		data matches {
+			HISTORY[at0001] matches {	-- Event Series
+				events cardinality matches {1..*; unordered} matches {
+					EVENT[at0002] occurrences matches {0..*} matches {	-- Any point in time event
+						data matches {
+							ITEM_TREE[at0003] matches {	-- Tree
+								items cardinality matches {0..*; unordered} matches {
+								ELEMENT[at0004] occurrences matches {0..1} matches {	-- Heart rate during echocardiography
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::382]>
+											list = <
+												["1"] = <
+													units = <"/min">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0005] occurrences matches {0..1} matches {	-- Image quality
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+												[local::
+												at0087,
+												at0088,
+												at0089]
+											}
+										}
+									}
+								}
+								ELEMENT[at0006] occurrences matches {0..1} matches {	-- LV end-diastolic diameter
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::122]>
+											list = <
+												["1"] = <
+													units = <"mm">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0007] occurrences matches {0..1} matches {	-- LV end-systolic diameter
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::122]>
+											list = <
+												["1"] = <
+													units = <"mm">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0008] occurrences matches {0..1} matches {	-- Interventricular septum thickness in diastole
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::122]>
+											list = <
+												["1"] = <
+													units = <"mm">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0009] occurrences matches {0..1} matches {	-- Interventricular septum thickness in systole
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::122]>
+											list = <
+												["1"] = <
+													units = <"mm">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0010] occurrences matches {0..1} matches {	-- LV posterior wall thickness in diastole
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::122]>
+											list = <
+												["1"] = <
+													units = <"mm">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0011] occurrences matches {0..1} matches {	-- LV posterior wall thickness in systole
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::122]>
+											list = <
+												["1"] = <
+													units = <"mm">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0012] occurrences matches {0..1} matches {	-- Left atrial diameter
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::122]>
+											list = <
+												["1"] = <
+													units = <"mm">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0013] occurrences matches {0..1} matches {	-- Left atrial long axis
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::122]>
+											list = <
+												["1"] = <
+													units = <"mm">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0014] occurrences matches {0..1} matches {	-- Left atrial short axis
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::122]>
+											list = <
+												["1"] = <
+													units = <"mm">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0015] occurrences matches {0..1} matches {	-- Right atrial long axis
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::122]>
+											list = <
+												["1"] = <
+													units = <"mm">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0016] occurrences matches {0..1} matches {	-- Right atrial short axis
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::122]>
+											list = <
+												["1"] = <
+													units = <"mm">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0017] occurrences matches {0..1} matches {	-- Left atrial area
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::335]>
+											list = <
+												["1"] = <
+													units = <"cm2">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0018] occurrences matches {0..1} matches {	-- Right atrial area
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::335]>
+											list = <
+												["1"] = <
+													units = <"cm2">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0019] occurrences matches {0..1} matches {	-- Aortic root diameter
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::122]>
+											list = <
+												["1"] = <
+													units = <"mm">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0020] occurrences matches {0..1} matches {	-- LVOT diameter
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::122]>
+											list = <
+												["1"] = <
+													units = <"mm">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0021] occurrences matches {0..1} matches {	-- Inferior vena cava maximum diameter
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::122]>
+											list = <
+												["1"] = <
+													units = <"mm">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0022] occurrences matches {0..1} matches {	-- Inferior vena cava minimum diameter
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::122]>
+											list = <
+												["1"] = <
+													units = <"mm">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0023] occurrences matches {0..1} matches {	-- Inferior vena cava collapse
+									value matches {
+										DV_BOOLEAN matches {
+											value matches {True, False}
+										}
+									}
+								}
+								ELEMENT[at0024] occurrences matches {0..1} matches {	-- LV end-diastolic volume
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::129]>
+											list = <
+												["1"] = <
+													units = <"mL">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0025] occurrences matches {0..1} matches {	-- LV end-systolic volume
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::129]>
+											list = <
+												["1"] = <
+													units = <"mL">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0026] occurrences matches {0..1} matches {	-- LV end-diastolic volume index
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::380]>
+											list = <
+												["1"] = <
+													units = <"mL/m2">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0027] occurrences matches {0..1} matches {	-- LV end-systolic volume index
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::380]>
+											list = <
+												["1"] = <
+													units = <"mL/m2">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0028] occurrences matches {0..1} matches {	-- LV ejection fraction (biplane Simpson)
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::380]>
+											list = <
+												["1"] = <
+													units = <"%">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0029] occurrences matches {0..1} matches {	-- LV ejection fraction (visual estimate)
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::380]>
+											list = <
+												["1"] = <
+													units = <"%">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0030] occurrences matches {0..1} matches {	-- RV systolic function
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+												[local::
+												at0090,
+												at0091,
+												at0092,
+												at0093]
+											}
+										}
+									}
+								}
+								ELEMENT[at0031] occurrences matches {0..1} matches {	-- TAPSE
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::122]>
+											list = <
+												["1"] = <
+													units = <"mm">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0032] occurrences matches {0..1} matches {	-- MAPSE lateral
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::122]>
+											list = <
+												["1"] = <
+													units = <"mm">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0033] occurrences matches {0..1} matches {	-- MAPSE medial
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::122]>
+											list = <
+												["1"] = <
+													units = <"mm">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0034] occurrences matches {0..1} matches {	-- RV area at end-diastole
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::335]>
+											list = <
+												["1"] = <
+													units = <"cm2">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0035] occurrences matches {0..1} matches {	-- RV area at end-systole
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::335]>
+											list = <
+												["1"] = <
+													units = <"cm2">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0036] occurrences matches {0..1} matches {	-- RV fractional area change
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::380]>
+											list = <
+												["1"] = <
+													units = <"%">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0037] occurrences matches {0..1} matches {	-- Mitral E velocity
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::338]>
+											list = <
+												["1"] = <
+													units = <"cm/s">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0038] occurrences matches {0..1} matches {	-- Mitral A velocity
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::338]>
+											list = <
+												["1"] = <
+													units = <"cm/s">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0039] occurrences matches {0..1} matches {	-- E/A ratio
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::380]>
+											list = <
+												["1"] = <
+													units = <"1">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0040] occurrences matches {0..1} matches {	-- E-wave deceleration time
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::128]>
+											list = <
+												["1"] = <
+													units = <"ms">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0041] occurrences matches {0..1} matches {	-- Isovolumic relaxation time
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::128]>
+											list = <
+												["1"] = <
+													units = <"ms">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0042] occurrences matches {0..1} matches {	-- e' lateral
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::338]>
+											list = <
+												["1"] = <
+													units = <"cm/s">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0043] occurrences matches {0..1} matches {	-- e' septal
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::338]>
+											list = <
+												["1"] = <
+													units = <"cm/s">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0044] occurrences matches {0..1} matches {	-- a' lateral
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::338]>
+											list = <
+												["1"] = <
+													units = <"cm/s">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0045] occurrences matches {0..1} matches {	-- a' septal
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::338]>
+											list = <
+												["1"] = <
+													units = <"cm/s">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0046] occurrences matches {0..1} matches {	-- s' lateral
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::338]>
+											list = <
+												["1"] = <
+													units = <"cm/s">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0047] occurrences matches {0..1} matches {	-- s' septal
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::338]>
+											list = <
+												["1"] = <
+													units = <"cm/s">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0048] occurrences matches {0..1} matches {	-- e' right ventricle
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::338]>
+											list = <
+												["1"] = <
+													units = <"cm/s">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0049] occurrences matches {0..1} matches {	-- a' right ventricle
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::338]>
+											list = <
+												["1"] = <
+													units = <"cm/s">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0050] occurrences matches {0..1} matches {	-- s' right ventricle
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::338]>
+											list = <
+												["1"] = <
+													units = <"cm/s">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0051] occurrences matches {0..1} matches {	-- E/e' lateral
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::380]>
+											list = <
+												["1"] = <
+													units = <"1">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0052] occurrences matches {0..1} matches {	-- E/e' septal
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::380]>
+											list = <
+												["1"] = <
+													units = <"1">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0053] occurrences matches {0..1} matches {	-- LVOT velocity-time integral
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::122]>
+											list = <
+												["1"] = <
+													units = <"cm">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0054] occurrences matches {0..1} matches {	-- Aortic valve velocity-time integral
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::122]>
+											list = <
+												["1"] = <
+													units = <"cm">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0055] occurrences matches {0..1} matches {	-- Pulmonary valve velocity-time integral
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::122]>
+											list = <
+												["1"] = <
+													units = <"cm">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0056] occurrences matches {0..1} matches {	-- Aortic acceleration time
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::128]>
+											list = <
+												["1"] = <
+													units = <"ms">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0057] occurrences matches {0..1} matches {	-- Aortic ejection time
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::128]>
+											list = <
+												["1"] = <
+													units = <"ms">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0058] occurrences matches {0..1} matches {	-- Pulmonary valve peak systolic velocity
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::338]>
+											list = <
+												["1"] = <
+													units = <"cm/s">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0059] occurrences matches {0..1} matches {	-- Pulmonary valve peak diastolic velocity
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::338]>
+											list = <
+												["1"] = <
+													units = <"cm/s">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0060] occurrences matches {0..1} matches {	-- Aortic valve peak gradient
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::125]>
+											list = <
+												["1"] = <
+													units = <"mm[Hg]">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0061] occurrences matches {0..1} matches {	-- Aortic valve mean gradient
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::125]>
+											list = <
+												["1"] = <
+													units = <"mm[Hg]">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0062] occurrences matches {0..1} matches {	-- Pulmonary valve mean gradient
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::125]>
+											list = <
+												["1"] = <
+													units = <"mm[Hg]">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0063] occurrences matches {0..1} matches {	-- Tricuspid regurgitation peak gradient (RV/RA)
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::125]>
+											list = <
+												["1"] = <
+													units = <"mm[Hg]">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0064] occurrences matches {0..1} matches {	-- Tricuspid valve mean gradient (RV/RA)
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::125]>
+											list = <
+												["1"] = <
+													units = <"mm[Hg]">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0065] occurrences matches {0..1} matches {	-- Aortic regurgitation
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+												[local::
+												at0094,
+												at0095,
+												at0096,
+												at0097,
+												at0098]
+											}
+										}
+									}
+								}
+								ELEMENT[at0066] occurrences matches {0..1} matches {	-- Aortic stenosis
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+												[local::
+												at0099,
+												at0100,
+												at0101,
+												at0102,
+												at0103]
+											}
+										}
+									}
+								}
+								ELEMENT[at0067] occurrences matches {0..1} matches {	-- Mitral regurgitation
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+												[local::
+												at0104,
+												at0105,
+												at0106,
+												at0107,
+												at0108]
+											}
+										}
+									}
+								}
+								ELEMENT[at0068] occurrences matches {0..1} matches {	-- Mitral stenosis
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+												[local::
+												at0109,
+												at0110,
+												at0111,
+												at0112,
+												at0113]
+											}
+										}
+									}
+								}
+								ELEMENT[at0069] occurrences matches {0..1} matches {	-- Pulmonary regurgitation
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+												[local::
+												at0114,
+												at0115,
+												at0116,
+												at0117,
+												at0118]
+											}
+										}
+									}
+								}
+								ELEMENT[at0070] occurrences matches {0..1} matches {	-- Tricuspid regurgitation
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+												[local::
+												at0119,
+												at0120,
+												at0121,
+												at0122,
+												at0123]
+											}
+										}
+									}
+								}
+								ELEMENT[at0071] occurrences matches {0..1} matches {	-- Aortic valve anatomy
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+												[local::
+												at0124,
+												at0125,
+												at0126,
+												at0127,
+												at0128]
+											}
+										}
+									}
+								}
+								ELEMENT[at0072] occurrences matches {0..1} matches {	-- Aortic valve calcification
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+												[local::
+												at0129,
+												at0130,
+												at0131,
+												at0132,
+												at0133]
+											}
+										}
+									}
+								}
+								ELEMENT[at0073] occurrences matches {0..1} matches {	-- Mitral annular calcification
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+												[local::
+												at0134,
+												at0135,
+												at0136,
+												at0137,
+												at0138]
+											}
+										}
+									}
+								}
+								ELEMENT[at0074] occurrences matches {0..1} matches {	-- Mitral valve status
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+												[local::
+												at0139,
+												at0140,
+												at0141]
+											}
+										}
+									}
+								}
+								ELEMENT[at0075] occurrences matches {0..1} matches {	-- Mitral prosthesis size
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::122]>
+											list = <
+												["1"] = <
+													units = <"mm">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0076] occurrences matches {0..1} matches {	-- Mitral prosthesis type
+									value matches {
+										DV_TEXT matches {*}
+									}
+								}
+								ELEMENT[at0077] occurrences matches {0..1} matches {	-- Mitral valve prolapse
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+												[local::
+												at0142,
+												at0143,
+												at0144]
+											}
+										}
+									}
+								}
+								ELEMENT[at0078] occurrences matches {0..*} matches {	-- Valve finding
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+												[local::
+												at0145,
+												at0146,
+												at0147,
+												at0148,
+												at0149,
+												at0150,
+												at0151,
+												at0152,
+												at0153,
+												at0154]
+											}
+										}
+									}
+								}
+								ELEMENT[at0079] occurrences matches {0..1} matches {	-- Valve finding location
+									value matches {
+										DV_TEXT matches {*}
+									}
+								}
+								ELEMENT[at0080] occurrences matches {0..1} matches {	-- Wall motion anterior
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+												[local::
+												at0155,
+												at0156,
+												at0157,
+												at0158,
+												at0159]
+											}
+										}
+									}
+								}
+								ELEMENT[at0081] occurrences matches {0..1} matches {	-- Wall motion inferior
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+												[local::
+												at0160,
+												at0161,
+												at0162,
+												at0163,
+												at0164]
+											}
+										}
+									}
+								}
+								ELEMENT[at0082] occurrences matches {0..1} matches {	-- Wall motion lateral
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+												[local::
+												at0165,
+												at0166,
+												at0167,
+												at0168,
+												at0169]
+											}
+										}
+									}
+								}
+								ELEMENT[at0083] occurrences matches {0..1} matches {	-- Wall motion apical
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+												[local::
+												at0170,
+												at0171,
+												at0172,
+												at0173,
+												at0174]
+											}
+										}
+									}
+								}
+								ELEMENT[at0084] occurrences matches {0..1} matches {	-- Wall motion septal
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+												[local::
+												at0175,
+												at0176,
+												at0177,
+												at0178,
+												at0179]
+											}
+										}
+									}
+								}
+								ELEMENT[at0085] occurrences matches {0..*} matches {	-- Finding
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+												[local::
+												at0180,
+												at0181,
+												at0182,
+												at0183,
+												at0184]
+											}
+										}
+									}
+								}
+								ELEMENT[at0086] occurrences matches {0..1} matches {	-- Conclusion
+									value matches {
+										DV_TEXT matches {*}
+									}
+								}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	terminologies_available = <"LOINC", "SNOMED-CT", ...>
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Echocardiography result">
+					description = <"The result of a transthoracic echocardiogram: dimensions, volumes, function, Doppler, valves and wall motion.">
+				>
+				["at0001"] = <
+					text = <"Event Series">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Any point in time event">
+					description = <"The time of the examination.">
+				>
+				["at0003"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Heart rate during echocardiography">
+					description = <"The heart rate during the examination.">
+				>
+				["at0005"] = <
+					text = <"Image quality">
+					description = <"The image quality of the examination.">
+				>
+				["at0006"] = <
+					text = <"LV end-diastolic diameter">
+					description = <"Left ventricular internal diameter at end-diastole.">
+				>
+				["at0007"] = <
+					text = <"LV end-systolic diameter">
+					description = <"Left ventricular internal diameter at end-systole.">
+				>
+				["at0008"] = <
+					text = <"Interventricular septum thickness in diastole">
+					description = <"Interventricular septum thickness in diastole.">
+				>
+				["at0009"] = <
+					text = <"Interventricular septum thickness in systole">
+					description = <"Interventricular septum thickness in systole.">
+				>
+				["at0010"] = <
+					text = <"LV posterior wall thickness in diastole">
+					description = <"Left ventricular posterior wall thickness in diastole.">
+				>
+				["at0011"] = <
+					text = <"LV posterior wall thickness in systole">
+					description = <"Left ventricular posterior wall thickness in systole.">
+				>
+				["at0012"] = <
+					text = <"Left atrial diameter">
+					description = <"Anteroposterior diameter of the left atrium.">
+				>
+				["at0013"] = <
+					text = <"Left atrial long axis">
+					description = <"Length of the left atrium in the long axis.">
+				>
+				["at0014"] = <
+					text = <"Left atrial short axis">
+					description = <"Width of the left atrium in the short axis.">
+				>
+				["at0015"] = <
+					text = <"Right atrial long axis">
+					description = <"Length of the right atrium in the long axis.">
+				>
+				["at0016"] = <
+					text = <"Right atrial short axis">
+					description = <"Width of the right atrium in the short axis.">
+				>
+				["at0017"] = <
+					text = <"Left atrial area">
+					description = <"Left atrial area at end-systole (four-chamber view).">
+				>
+				["at0018"] = <
+					text = <"Right atrial area">
+					description = <"Right atrial area at end-systole (four-chamber view).">
+				>
+				["at0019"] = <
+					text = <"Aortic root diameter">
+					description = <"Diameter of the aortic root (sinus).">
+				>
+				["at0020"] = <
+					text = <"LVOT diameter">
+					description = <"Left ventricular outflow tract diameter.">
+				>
+				["at0021"] = <
+					text = <"Inferior vena cava maximum diameter">
+					description = <"Maximum diameter of the inferior vena cava.">
+				>
+				["at0022"] = <
+					text = <"Inferior vena cava minimum diameter">
+					description = <"Minimum diameter of the inferior vena cava.">
+				>
+				["at0023"] = <
+					text = <"Inferior vena cava collapse">
+					description = <"Inspiratory collapse of the inferior vena cava of more than 50%.">
+				>
+				["at0024"] = <
+					text = <"LV end-diastolic volume">
+					description = <"Left ventricular volume at end-diastole.">
+				>
+				["at0025"] = <
+					text = <"LV end-systolic volume">
+					description = <"Left ventricular volume at end-systole.">
+				>
+				["at0026"] = <
+					text = <"LV end-diastolic volume index">
+					description = <"Left ventricular end-diastolic volume per m² body surface area.">
+				>
+				["at0027"] = <
+					text = <"LV end-systolic volume index">
+					description = <"Left ventricular end-systolic volume per m² body surface area.">
+				>
+				["at0028"] = <
+					text = <"LV ejection fraction (biplane Simpson)">
+					description = <"Left ventricular ejection fraction, calculated (biplane Simpson, otherwise monoplane).">
+				>
+				["at0029"] = <
+					text = <"LV ejection fraction (visual estimate)">
+					description = <"Left ventricular ejection fraction, visual estimate.">
+				>
+				["at0030"] = <
+					text = <"RV systolic function">
+					description = <"Right ventricular systolic function, visually assessed.">
+				>
+				["at0031"] = <
+					text = <"TAPSE">
+					description = <"Tricuspid annular plane systolic excursion (M-mode).">
+				>
+				["at0032"] = <
+					text = <"MAPSE lateral">
+					description = <"Mitral annular plane systolic excursion, lateral.">
+				>
+				["at0033"] = <
+					text = <"MAPSE medial">
+					description = <"Mitral annular plane systolic excursion, medial (septal).">
+				>
+				["at0034"] = <
+					text = <"RV area at end-diastole">
+					description = <"Right ventricular area at end-diastole.">
+				>
+				["at0035"] = <
+					text = <"RV area at end-systole">
+					description = <"Right ventricular area at end-systole.">
+				>
+				["at0036"] = <
+					text = <"RV fractional area change">
+					description = <"Right ventricular fractional area change.">
+				>
+				["at0037"] = <
+					text = <"Mitral E velocity">
+					description = <"Maximum E-wave velocity across the mitral valve.">
+				>
+				["at0038"] = <
+					text = <"Mitral A velocity">
+					description = <"Maximum A-wave velocity across the mitral valve.">
+				>
+				["at0039"] = <
+					text = <"E/A ratio">
+					description = <"Ratio of the E and A waves.">
+				>
+				["at0040"] = <
+					text = <"E-wave deceleration time">
+					description = <"Deceleration time of the E wave.">
+				>
+				["at0041"] = <
+					text = <"Isovolumic relaxation time">
+					description = <"Isovolumic relaxation time.">
+				>
+				["at0042"] = <
+					text = <"e' lateral">
+					description = <"Tissue E-wave velocity at the lateral mitral annulus.">
+				>
+				["at0043"] = <
+					text = <"e' septal">
+					description = <"Tissue E-wave velocity at the septal mitral annulus.">
+				>
+				["at0044"] = <
+					text = <"a' lateral">
+					description = <"Tissue A-wave velocity at the lateral mitral annulus.">
+				>
+				["at0045"] = <
+					text = <"a' septal">
+					description = <"Tissue A-wave velocity at the septal mitral annulus.">
+				>
+				["at0046"] = <
+					text = <"s' lateral">
+					description = <"Systolic tissue velocity at the lateral mitral annulus.">
+				>
+				["at0047"] = <
+					text = <"s' septal">
+					description = <"Systolic tissue velocity at the septal mitral annulus.">
+				>
+				["at0048"] = <
+					text = <"e' right ventricle">
+					description = <"Tissue E-wave velocity at the tricuspid annulus.">
+				>
+				["at0049"] = <
+					text = <"a' right ventricle">
+					description = <"Tissue A-wave velocity at the tricuspid annulus.">
+				>
+				["at0050"] = <
+					text = <"s' right ventricle">
+					description = <"Systolic tissue velocity at the tricuspid annulus.">
+				>
+				["at0051"] = <
+					text = <"E/e' lateral">
+					description = <"Ratio of mitral E and lateral e'.">
+				>
+				["at0052"] = <
+					text = <"E/e' septal">
+					description = <"Ratio of mitral E and septal e'.">
+				>
+				["at0053"] = <
+					text = <"LVOT velocity-time integral">
+					description = <"Velocity-time integral in the left ventricular outflow tract.">
+				>
+				["at0054"] = <
+					text = <"Aortic valve velocity-time integral">
+					description = <"Velocity-time integral across the aortic valve.">
+				>
+				["at0055"] = <
+					text = <"Pulmonary valve velocity-time integral">
+					description = <"Velocity-time integral across the pulmonary valve.">
+				>
+				["at0056"] = <
+					text = <"Aortic acceleration time">
+					description = <"Acceleration time across the aortic valve.">
+				>
+				["at0057"] = <
+					text = <"Aortic ejection time">
+					description = <"Ejection time across the aortic valve.">
+				>
+				["at0058"] = <
+					text = <"Pulmonary valve peak systolic velocity">
+					description = <"Peak systolic velocity across the pulmonary valve.">
+				>
+				["at0059"] = <
+					text = <"Pulmonary valve peak diastolic velocity">
+					description = <"Peak diastolic velocity across the pulmonary valve.">
+				>
+				["at0060"] = <
+					text = <"Aortic valve peak gradient">
+					description = <"Peak pressure gradient across the aortic valve.">
+				>
+				["at0061"] = <
+					text = <"Aortic valve mean gradient">
+					description = <"Mean pressure gradient across the aortic valve.">
+				>
+				["at0062"] = <
+					text = <"Pulmonary valve mean gradient">
+					description = <"Mean pressure gradient across the pulmonary valve.">
+				>
+				["at0063"] = <
+					text = <"Tricuspid regurgitation peak gradient (RV/RA)">
+					description = <"Peak pressure gradient of the tricuspid regurgitation (RV/RA).">
+				>
+				["at0064"] = <
+					text = <"Tricuspid valve mean gradient (RV/RA)">
+					description = <"Mean pressure gradient across the tricuspid valve (RV/RA).">
+				>
+				["at0065"] = <
+					text = <"Aortic regurgitation">
+					description = <"Severity of aortic regurgitation.">
+				>
+				["at0066"] = <
+					text = <"Aortic stenosis">
+					description = <"Severity of aortic stenosis.">
+				>
+				["at0067"] = <
+					text = <"Mitral regurgitation">
+					description = <"Severity of mitral regurgitation.">
+				>
+				["at0068"] = <
+					text = <"Mitral stenosis">
+					description = <"Severity of mitral stenosis.">
+				>
+				["at0069"] = <
+					text = <"Pulmonary regurgitation">
+					description = <"Severity of pulmonary regurgitation.">
+				>
+				["at0070"] = <
+					text = <"Tricuspid regurgitation">
+					description = <"Severity of tricuspid regurgitation.">
+				>
+				["at0071"] = <
+					text = <"Aortic valve anatomy">
+					description = <"The number of cusps of the aortic valve or a prosthesis.">
+				>
+				["at0072"] = <
+					text = <"Aortic valve calcification">
+					description = <"Severity of aortic valve calcification.">
+				>
+				["at0073"] = <
+					text = <"Mitral annular calcification">
+					description = <"Severity of mitral annular calcification (visual).">
+				>
+				["at0074"] = <
+					text = <"Mitral valve status">
+					description = <"Native, repaired or prosthesis.">
+				>
+				["at0075"] = <
+					text = <"Mitral prosthesis size">
+					description = <"The size of the mitral valve prosthesis.">
+				>
+				["at0076"] = <
+					text = <"Mitral prosthesis type">
+					description = <"The type of mitral valve prosthesis.">
+				>
+				["at0077"] = <
+					text = <"Mitral valve prolapse">
+					description = <"Mitral valve prolapse and its timing in systole.">
+				>
+				["at0078"] = <
+					text = <"Valve finding">
+					description = <"An abnormality of a heart valve.">
+				>
+				["at0079"] = <
+					text = <"Valve finding location">
+					description = <"For a leaflet finding: anterior or posterior.">
+				>
+				["at0080"] = <
+					text = <"Wall motion anterior">
+					description = <"Wall motion of the anterior wall.">
+				>
+				["at0081"] = <
+					text = <"Wall motion inferior">
+					description = <"Wall motion of the inferior wall.">
+				>
+				["at0082"] = <
+					text = <"Wall motion lateral">
+					description = <"Wall motion of the lateral wall.">
+				>
+				["at0083"] = <
+					text = <"Wall motion apical">
+					description = <"Wall motion of the apex.">
+				>
+				["at0084"] = <
+					text = <"Wall motion septal">
+					description = <"Wall motion of the septum.">
+				>
+				["at0085"] = <
+					text = <"Finding">
+					description = <"Another finding during the echocardiogram.">
+				>
+				["at0086"] = <
+					text = <"Conclusion">
+					description = <"The conclusion of the echocardiogram.">
+				>
+				["at0087"] = <
+					text = <"Good">
+					description = <"Good">
+				>
+				["at0088"] = <
+					text = <"Moderate">
+					description = <"Moderate">
+				>
+				["at0089"] = <
+					text = <"Poor">
+					description = <"Poor">
+				>
+				["at0090"] = <
+					text = <"Normal">
+					description = <"Normal">
+				>
+				["at0091"] = <
+					text = <"Mildly reduced">
+					description = <"Mildly reduced">
+				>
+				["at0092"] = <
+					text = <"Moderately reduced">
+					description = <"Moderately reduced">
+				>
+				["at0093"] = <
+					text = <"Severely reduced">
+					description = <"Severely reduced">
+				>
+				["at0094"] = <
+					text = <"None">
+					description = <"None">
+				>
+				["at0095"] = <
+					text = <"Trace">
+					description = <"Trace">
+				>
+				["at0096"] = <
+					text = <"Mild">
+					description = <"Mild">
+				>
+				["at0097"] = <
+					text = <"Moderate">
+					description = <"Moderate">
+				>
+				["at0098"] = <
+					text = <"Severe">
+					description = <"Severe">
+				>
+				["at0099"] = <
+					text = <"None">
+					description = <"None">
+				>
+				["at0100"] = <
+					text = <"Trace">
+					description = <"Trace">
+				>
+				["at0101"] = <
+					text = <"Mild">
+					description = <"Mild">
+				>
+				["at0102"] = <
+					text = <"Moderate">
+					description = <"Moderate">
+				>
+				["at0103"] = <
+					text = <"Severe">
+					description = <"Severe">
+				>
+				["at0104"] = <
+					text = <"None">
+					description = <"None">
+				>
+				["at0105"] = <
+					text = <"Trace">
+					description = <"Trace">
+				>
+				["at0106"] = <
+					text = <"Mild">
+					description = <"Mild">
+				>
+				["at0107"] = <
+					text = <"Moderate">
+					description = <"Moderate">
+				>
+				["at0108"] = <
+					text = <"Severe">
+					description = <"Severe">
+				>
+				["at0109"] = <
+					text = <"None">
+					description = <"None">
+				>
+				["at0110"] = <
+					text = <"Trace">
+					description = <"Trace">
+				>
+				["at0111"] = <
+					text = <"Mild">
+					description = <"Mild">
+				>
+				["at0112"] = <
+					text = <"Moderate">
+					description = <"Moderate">
+				>
+				["at0113"] = <
+					text = <"Severe">
+					description = <"Severe">
+				>
+				["at0114"] = <
+					text = <"None">
+					description = <"None">
+				>
+				["at0115"] = <
+					text = <"Trace">
+					description = <"Trace">
+				>
+				["at0116"] = <
+					text = <"Mild">
+					description = <"Mild">
+				>
+				["at0117"] = <
+					text = <"Moderate">
+					description = <"Moderate">
+				>
+				["at0118"] = <
+					text = <"Severe">
+					description = <"Severe">
+				>
+				["at0119"] = <
+					text = <"None">
+					description = <"None">
+				>
+				["at0120"] = <
+					text = <"Trace">
+					description = <"Trace">
+				>
+				["at0121"] = <
+					text = <"Mild">
+					description = <"Mild">
+				>
+				["at0122"] = <
+					text = <"Moderate">
+					description = <"Moderate">
+				>
+				["at0123"] = <
+					text = <"Severe">
+					description = <"Severe">
+				>
+				["at0124"] = <
+					text = <"Tricuspid">
+					description = <"Tricuspid">
+				>
+				["at0125"] = <
+					text = <"Bicuspid with raphe">
+					description = <"Bicuspid with raphe">
+				>
+				["at0126"] = <
+					text = <"Bicuspid">
+					description = <"Bicuspid">
+				>
+				["at0127"] = <
+					text = <"Unicuspid">
+					description = <"Unicuspid">
+				>
+				["at0128"] = <
+					text = <"Prosthesis">
+					description = <"Prosthesis">
+				>
+				["at0129"] = <
+					text = <"None">
+					description = <"None">
+				>
+				["at0130"] = <
+					text = <"Trace">
+					description = <"Trace">
+				>
+				["at0131"] = <
+					text = <"Mild">
+					description = <"Mild">
+				>
+				["at0132"] = <
+					text = <"Moderate">
+					description = <"Moderate">
+				>
+				["at0133"] = <
+					text = <"Severe">
+					description = <"Severe">
+				>
+				["at0134"] = <
+					text = <"None">
+					description = <"None">
+				>
+				["at0135"] = <
+					text = <"Trace">
+					description = <"Trace">
+				>
+				["at0136"] = <
+					text = <"Mild">
+					description = <"Mild">
+				>
+				["at0137"] = <
+					text = <"Moderate">
+					description = <"Moderate">
+				>
+				["at0138"] = <
+					text = <"Severe">
+					description = <"Severe">
+				>
+				["at0139"] = <
+					text = <"Native">
+					description = <"Native">
+				>
+				["at0140"] = <
+					text = <"Repaired">
+					description = <"Repaired">
+				>
+				["at0141"] = <
+					text = <"Prosthesis">
+					description = <"Prosthesis">
+				>
+				["at0142"] = <
+					text = <"None">
+					description = <"None">
+				>
+				["at0143"] = <
+					text = <"Mid- to late systolic">
+					description = <"Mid- to late systolic">
+				>
+				["at0144"] = <
+					text = <"Holosystolic">
+					description = <"Holosystolic">
+				>
+				["at0145"] = <
+					text = <"Dilation of mitral annulus">
+					description = <"Dilation of mitral annulus">
+				>
+				["at0146"] = <
+					text = <"Dilatation of annulus of aortic valve">
+					description = <"Dilatation of annulus of aortic valve">
+				>
+				["at0147"] = <
+					text = <"Dilatation of tricuspid annulus">
+					description = <"Dilatation of tricuspid annulus">
+				>
+				["at0148"] = <
+					text = <"Noncoapting mitral leaflet">
+					description = <"Noncoapting mitral leaflet">
+				>
+				["at0149"] = <
+					text = <"Tricuspid leaflet noncoapting">
+					description = <"Tricuspid leaflet noncoapting">
+				>
+				["at0150"] = <
+					text = <"Mitral chordae rupture">
+					description = <"Mitral chordae rupture">
+				>
+				["at0151"] = <
+					text = <"Ruptured tricuspid chordae">
+					description = <"Ruptured tricuspid chordae">
+				>
+				["at0152"] = <
+					text = <"Myxoid degeneration">
+					description = <"Myxoid degeneration">
+				>
+				["at0153"] = <
+					text = <"Thickened mitral leaflet">
+					description = <"Thickened mitral leaflet">
+				>
+				["at0154"] = <
+					text = <"Systolic anterior movement of mitral valve">
+					description = <"Systolic anterior movement of mitral valve">
+				>
+				["at0155"] = <
+					text = <"Normal">
+					description = <"Normal">
+				>
+				["at0156"] = <
+					text = <"Hypokinetic">
+					description = <"Hypokinetic">
+				>
+				["at0157"] = <
+					text = <"Severely hypokinetic">
+					description = <"Severely hypokinetic">
+				>
+				["at0158"] = <
+					text = <"Akinetic">
+					description = <"Akinetic">
+				>
+				["at0159"] = <
+					text = <"Dyskinetic">
+					description = <"Dyskinetic">
+				>
+				["at0160"] = <
+					text = <"Normal">
+					description = <"Normal">
+				>
+				["at0161"] = <
+					text = <"Hypokinetic">
+					description = <"Hypokinetic">
+				>
+				["at0162"] = <
+					text = <"Severely hypokinetic">
+					description = <"Severely hypokinetic">
+				>
+				["at0163"] = <
+					text = <"Akinetic">
+					description = <"Akinetic">
+				>
+				["at0164"] = <
+					text = <"Dyskinetic">
+					description = <"Dyskinetic">
+				>
+				["at0165"] = <
+					text = <"Normal">
+					description = <"Normal">
+				>
+				["at0166"] = <
+					text = <"Hypokinetic">
+					description = <"Hypokinetic">
+				>
+				["at0167"] = <
+					text = <"Severely hypokinetic">
+					description = <"Severely hypokinetic">
+				>
+				["at0168"] = <
+					text = <"Akinetic">
+					description = <"Akinetic">
+				>
+				["at0169"] = <
+					text = <"Dyskinetic">
+					description = <"Dyskinetic">
+				>
+				["at0170"] = <
+					text = <"Normal">
+					description = <"Normal">
+				>
+				["at0171"] = <
+					text = <"Hypokinetic">
+					description = <"Hypokinetic">
+				>
+				["at0172"] = <
+					text = <"Severely hypokinetic">
+					description = <"Severely hypokinetic">
+				>
+				["at0173"] = <
+					text = <"Akinetic">
+					description = <"Akinetic">
+				>
+				["at0174"] = <
+					text = <"Dyskinetic">
+					description = <"Dyskinetic">
+				>
+				["at0175"] = <
+					text = <"Normal">
+					description = <"Normal">
+				>
+				["at0176"] = <
+					text = <"Hypokinetic">
+					description = <"Hypokinetic">
+				>
+				["at0177"] = <
+					text = <"Severely hypokinetic">
+					description = <"Severely hypokinetic">
+				>
+				["at0178"] = <
+					text = <"Akinetic">
+					description = <"Akinetic">
+				>
+				["at0179"] = <
+					text = <"Dyskinetic">
+					description = <"Dyskinetic">
+				>
+				["at0180"] = <
+					text = <"Pericardial effusion">
+					description = <"Pericardial effusion">
+				>
+				["at0181"] = <
+					text = <"Atrial fibrillation during the examination">
+					description = <"Atrial fibrillation during the examination">
+				>
+				["at0182"] = <
+					text = <"Atrioventricular block during the examination">
+					description = <"Atrioventricular block during the examination">
+				>
+				["at0183"] = <
+					text = <"Left ventricular dyssynchrony">
+					description = <"Left ventricular dyssynchrony">
+				>
+				["at0184"] = <
+					text = <"Abnormal right ventricular geometry">
+					description = <"Abnormal right ventricular geometry">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Echocardiografie">
+					description = <"De uitslag van een transthoracale echocardiografie: afmetingen, volumes, functie, Doppler, kleppen en wandbeweging.">
+				>
+				["at0001"] = <
+					text = <"Event Series">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Meting">
+					description = <"Het moment van het onderzoek.">
+				>
+				["at0003"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Hartfrequentie">
+					description = <"De hartfrequentie tijdens het onderzoek.">
+				>
+				["at0005"] = <
+					text = <"Beeldkwaliteit">
+					description = <"De beeldkwaliteit van het onderzoek.">
+				>
+				["at0006"] = <
+					text = <"LVEDD">
+					description = <"Inwendige diameter van de linkerventrikel aan het einde van de diastole.">
+				>
+				["at0007"] = <
+					text = <"LVESD">
+					description = <"Inwendige diameter van de linkerventrikel aan het einde van de systole.">
+				>
+				["at0008"] = <
+					text = <"IVSd">
+					description = <"Dikte van het interventriculaire septum in diastole.">
+				>
+				["at0009"] = <
+					text = <"IVSs">
+					description = <"Dikte van het interventriculaire septum in systole.">
+				>
+				["at0010"] = <
+					text = <"LVPWd">
+					description = <"Dikte van de posterieure wand van de linkerventrikel in diastole.">
+				>
+				["at0011"] = <
+					text = <"LVPWs">
+					description = <"Dikte van de posterieure wand van de linkerventrikel in systole.">
+				>
+				["at0012"] = <
+					text = <"LADiameter">
+					description = <"Anteroposterieure diameter van het linkeratrium.">
+				>
+				["at0013"] = <
+					text = <"Linkeratrium lange as">
+					description = <"Lengte van het linkeratrium in de lange as.">
+				>
+				["at0014"] = <
+					text = <"Linkeratrium korte as">
+					description = <"Breedte van het linkeratrium in de korte as.">
+				>
+				["at0015"] = <
+					text = <"Rechteratrium lange as">
+					description = <"Lengte van het rechteratrium in de lange as.">
+				>
+				["at0016"] = <
+					text = <"Rechteratrium korte as">
+					description = <"Breedte van het rechteratrium in de korte as.">
+				>
+				["at0017"] = <
+					text = <"LAOppervlak">
+					description = <"Oppervlak van het linkeratrium eind-systolisch (vierkamerbeeld).">
+				>
+				["at0018"] = <
+					text = <"RAOppervlak">
+					description = <"Oppervlak van het rechteratrium eind-systolisch (vierkamerbeeld).">
+				>
+				["at0019"] = <
+					text = <"Aortawortel">
+					description = <"Diameter van de aortawortel (sinus).">
+				>
+				["at0020"] = <
+					text = <"LVOTDiameter">
+					description = <"Diameter van de uitstroombaan van de linkerventrikel.">
+				>
+				["at0021"] = <
+					text = <"VCIMaximaal">
+					description = <"Maximale diameter van de vena cava inferior.">
+				>
+				["at0022"] = <
+					text = <"VCIMinimaal">
+					description = <"Minimale diameter van de vena cava inferior.">
+				>
+				["at0023"] = <
+					text = <"VCICollaps">
+					description = <"Inspiratoire collaps van de vena cava inferior van meer dan 50%.">
+				>
+				["at0024"] = <
+					text = <"LVEDV">
+					description = <"Volume van de linkerventrikel aan het einde van de diastole.">
+				>
+				["at0025"] = <
+					text = <"LVESV">
+					description = <"Volume van de linkerventrikel aan het einde van de systole.">
+				>
+				["at0026"] = <
+					text = <"LVEDVI">
+					description = <"Eind-diastolisch volume van de linkerventrikel per m² lichaamsoppervlak.">
+				>
+				["at0027"] = <
+					text = <"LVESVI">
+					description = <"Eind-systolisch volume van de linkerventrikel per m² lichaamsoppervlak.">
+				>
+				["at0028"] = <
+					text = <"LVEF">
+					description = <"Ejectiefractie van de linkerventrikel, berekend (Simpson biplane, anders monoplane).">
+				>
+				["at0029"] = <
+					text = <"LVEFGeschat">
+					description = <"Ejectiefractie van de linkerventrikel, visueel geschat.">
+				>
+				["at0030"] = <
+					text = <"RVFunctie">
+					description = <"Systolische functie van de rechterventrikel, visueel beoordeeld.">
+				>
+				["at0031"] = <
+					text = <"TAPSE">
+					description = <"Systolische verplaatsing van de tricuspidalisannulus (M-mode).">
+				>
+				["at0032"] = <
+					text = <"MAPSELateraal">
+					description = <"Systolische verplaatsing van de laterale mitralisannulus.">
+				>
+				["at0033"] = <
+					text = <"MAPSEMediaal">
+					description = <"Systolische verplaatsing van de mediale (septale) mitralisannulus.">
+				>
+				["at0034"] = <
+					text = <"RV-oppervlak einddiastolisch">
+					description = <"Oppervlak van de rechterventrikel eind-diastolisch.">
+				>
+				["at0035"] = <
+					text = <"RV-oppervlak eindsystolisch">
+					description = <"Oppervlak van de rechterventrikel eind-systolisch.">
+				>
+				["at0036"] = <
+					text = <"RVFAC">
+					description = <"Fractionele oppervlakteverandering van de rechterventrikel.">
+				>
+				["at0037"] = <
+					text = <"Mitralis E-snelheid">
+					description = <"Maximale snelheid van de E-golf over de mitralisklep.">
+				>
+				["at0038"] = <
+					text = <"Mitralis A-snelheid">
+					description = <"Maximale snelheid van de A-golf over de mitralisklep.">
+				>
+				["at0039"] = <
+					text = <"EARatio">
+					description = <"Verhouding van de E- en A-golf.">
+				>
+				["at0040"] = <
+					text = <"Deceleratietijd">
+					description = <"Deceleratietijd van de E-golf.">
+				>
+				["at0041"] = <
+					text = <"IVRT">
+					description = <"Isovolumetrische relaxatietijd.">
+				>
+				["at0042"] = <
+					text = <"e' lateraal">
+					description = <"Weefselsnelheid van de E-golf aan de laterale mitralisannulus.">
+				>
+				["at0043"] = <
+					text = <"e' septaal">
+					description = <"Weefselsnelheid van de E-golf aan de septale mitralisannulus.">
+				>
+				["at0044"] = <
+					text = <"a' lateraal">
+					description = <"Weefselsnelheid van de A-golf aan de laterale mitralisannulus.">
+				>
+				["at0045"] = <
+					text = <"a' septaal">
+					description = <"Weefselsnelheid van de A-golf aan de septale mitralisannulus.">
+				>
+				["at0046"] = <
+					text = <"s' lateraal">
+					description = <"Systolische weefselsnelheid aan de laterale mitralisannulus.">
+				>
+				["at0047"] = <
+					text = <"s' septaal">
+					description = <"Systolische weefselsnelheid aan de septale mitralisannulus.">
+				>
+				["at0048"] = <
+					text = <"e' rechterventrikel">
+					description = <"Weefselsnelheid van de E-golf aan de tricuspidalisannulus.">
+				>
+				["at0049"] = <
+					text = <"a' rechterventrikel">
+					description = <"Weefselsnelheid van de A-golf aan de tricuspidalisannulus.">
+				>
+				["at0050"] = <
+					text = <"s' rechterventrikel">
+					description = <"Systolische weefselsnelheid aan de tricuspidalisannulus.">
+				>
+				["at0051"] = <
+					text = <"E/e' lateraal">
+					description = <"Verhouding van de mitralis-E en e' lateraal.">
+				>
+				["at0052"] = <
+					text = <"E/e' septaal">
+					description = <"Verhouding van de mitralis-E en e' septaal.">
+				>
+				["at0053"] = <
+					text = <"VTILVOT">
+					description = <"Snelheid-tijdintegraal in de uitstroombaan van de linkerventrikel.">
+				>
+				["at0054"] = <
+					text = <"VTIAortaklep">
+					description = <"Snelheid-tijdintegraal over de aortaklep.">
+				>
+				["at0055"] = <
+					text = <"VTIPulmonalisklep">
+					description = <"Snelheid-tijdintegraal over de pulmonalisklep.">
+				>
+				["at0056"] = <
+					text = <"Acceleratietijd aorta">
+					description = <"Acceleratietijd over de aortaklep.">
+				>
+				["at0057"] = <
+					text = <"Ejectietijd aorta">
+					description = <"Ejectietijd over de aortaklep.">
+				>
+				["at0058"] = <
+					text = <"Piek systolische snelheid pulmonalisklep">
+					description = <"Maximale systolische snelheid over de pulmonalisklep.">
+				>
+				["at0059"] = <
+					text = <"Piek diastolische snelheid pulmonalisklep">
+					description = <"Maximale diastolische snelheid over de pulmonalisklep.">
+				>
+				["at0060"] = <
+					text = <"Piekgradiënt aortaklep">
+					description = <"Maximale drukgradiënt over de aortaklep.">
+				>
+				["at0061"] = <
+					text = <"Gemiddelde gradiënt aortaklep">
+					description = <"Gemiddelde drukgradiënt over de aortaklep.">
+				>
+				["at0062"] = <
+					text = <"Gemiddelde gradiënt pulmonalisklep">
+					description = <"Gemiddelde drukgradiënt over de pulmonalisklep.">
+				>
+				["at0063"] = <
+					text = <"Piekgradiënt tricuspidalisinsufficiëntie (RV/RA)">
+					description = <"Maximale drukgradiënt van de tricuspidalisinsufficiëntie (RV/RA).">
+				>
+				["at0064"] = <
+					text = <"Gemiddelde gradiënt tricuspidalisklep (RV/RA)">
+					description = <"Gemiddelde drukgradiënt over de tricuspidalisklep (RV/RA).">
+				>
+				["at0065"] = <
+					text = <"Aortaklepinsufficientie">
+					description = <"Ernst van de aortaklepinsufficiëntie.">
+				>
+				["at0066"] = <
+					text = <"Aortaklepstenose">
+					description = <"Ernst van de aortaklepstenose.">
+				>
+				["at0067"] = <
+					text = <"Mitralisklepinsufficientie">
+					description = <"Ernst van de mitralisklepinsufficiëntie.">
+				>
+				["at0068"] = <
+					text = <"Mitralisklepstenose">
+					description = <"Ernst van de mitralisklepstenose.">
+				>
+				["at0069"] = <
+					text = <"Pulmonalisklepinsufficientie">
+					description = <"Ernst van de pulmonalisklepinsufficiëntie.">
+				>
+				["at0070"] = <
+					text = <"Tricuspidalisklepinsufficientie">
+					description = <"Ernst van de tricuspidalisklepinsufficiëntie.">
+				>
+				["at0071"] = <
+					text = <"Anatomie aortaklep">
+					description = <"Het aantal cuspen van de aortaklep of een prothese.">
+				>
+				["at0072"] = <
+					text = <"Verkalking aortaklep">
+					description = <"Ernst van de verkalking van de aortaklep.">
+				>
+				["at0073"] = <
+					text = <"Verkalking mitralisannulus">
+					description = <"Ernst van de verkalking van de mitralisannulus (visueel).">
+				>
+				["at0074"] = <
+					text = <"Status mitralisklep">
+					description = <"Eigen klep, gerepareerd of prothese.">
+				>
+				["at0075"] = <
+					text = <"Maat mitralisprothese">
+					description = <"De maat van de mitralisklepprothese.">
+				>
+				["at0076"] = <
+					text = <"Soort mitralisprothese">
+					description = <"Het type mitralisklepprothese.">
+				>
+				["at0077"] = <
+					text = <"Mitralisprolaps">
+					description = <"Mitralisprolaps en de fase in de systole.">
+				>
+				["at0078"] = <
+					text = <"Klepbevinding">
+					description = <"Een afwijking van een hartklep.">
+				>
+				["at0079"] = <
+					text = <"Locatie klepbevinding">
+					description = <"Bij een bevinding aan een klepblad: anterieur of posterieur.">
+				>
+				["at0080"] = <
+					text = <"Wandbeweging anterior">
+					description = <"Wandbeweging van de anterieure wand.">
+				>
+				["at0081"] = <
+					text = <"Wandbeweging inferior">
+					description = <"Wandbeweging van de inferieure wand.">
+				>
+				["at0082"] = <
+					text = <"Wandbeweging lateraal">
+					description = <"Wandbeweging van de laterale wand.">
+				>
+				["at0083"] = <
+					text = <"Wandbeweging apicaal">
+					description = <"Wandbeweging van de apex.">
+				>
+				["at0084"] = <
+					text = <"Wandbeweging septaal">
+					description = <"Wandbeweging van het septum.">
+				>
+				["at0085"] = <
+					text = <"Bevinding">
+					description = <"Een overige bevinding tijdens de echo.">
+				>
+				["at0086"] = <
+					text = <"Conclusie">
+					description = <"De conclusie van de echocardiografie.">
+				>
+				["at0087"] = <
+					text = <"Goed">
+					description = <"Goed">
+				>
+				["at0088"] = <
+					text = <"Matig">
+					description = <"Matig">
+				>
+				["at0089"] = <
+					text = <"Slecht">
+					description = <"Slecht">
+				>
+				["at0090"] = <
+					text = <"Normaal">
+					description = <"Normaal">
+				>
+				["at0091"] = <
+					text = <"Licht verminderd">
+					description = <"Licht verminderd">
+				>
+				["at0092"] = <
+					text = <"Matig verminderd">
+					description = <"Matig verminderd">
+				>
+				["at0093"] = <
+					text = <"Ernstig verminderd">
+					description = <"Ernstig verminderd">
+				>
+				["at0094"] = <
+					text = <"Geen">
+					description = <"Geen">
+				>
+				["at0095"] = <
+					text = <"Spoor">
+					description = <"Spoor">
+				>
+				["at0096"] = <
+					text = <"Licht">
+					description = <"Licht">
+				>
+				["at0097"] = <
+					text = <"Matig">
+					description = <"Matig">
+				>
+				["at0098"] = <
+					text = <"Ernstig">
+					description = <"Ernstig">
+				>
+				["at0099"] = <
+					text = <"Geen">
+					description = <"Geen">
+				>
+				["at0100"] = <
+					text = <"Spoor">
+					description = <"Spoor">
+				>
+				["at0101"] = <
+					text = <"Licht">
+					description = <"Licht">
+				>
+				["at0102"] = <
+					text = <"Matig">
+					description = <"Matig">
+				>
+				["at0103"] = <
+					text = <"Ernstig">
+					description = <"Ernstig">
+				>
+				["at0104"] = <
+					text = <"Geen">
+					description = <"Geen">
+				>
+				["at0105"] = <
+					text = <"Spoor">
+					description = <"Spoor">
+				>
+				["at0106"] = <
+					text = <"Licht">
+					description = <"Licht">
+				>
+				["at0107"] = <
+					text = <"Matig">
+					description = <"Matig">
+				>
+				["at0108"] = <
+					text = <"Ernstig">
+					description = <"Ernstig">
+				>
+				["at0109"] = <
+					text = <"Geen">
+					description = <"Geen">
+				>
+				["at0110"] = <
+					text = <"Spoor">
+					description = <"Spoor">
+				>
+				["at0111"] = <
+					text = <"Licht">
+					description = <"Licht">
+				>
+				["at0112"] = <
+					text = <"Matig">
+					description = <"Matig">
+				>
+				["at0113"] = <
+					text = <"Ernstig">
+					description = <"Ernstig">
+				>
+				["at0114"] = <
+					text = <"Geen">
+					description = <"Geen">
+				>
+				["at0115"] = <
+					text = <"Spoor">
+					description = <"Spoor">
+				>
+				["at0116"] = <
+					text = <"Licht">
+					description = <"Licht">
+				>
+				["at0117"] = <
+					text = <"Matig">
+					description = <"Matig">
+				>
+				["at0118"] = <
+					text = <"Ernstig">
+					description = <"Ernstig">
+				>
+				["at0119"] = <
+					text = <"Geen">
+					description = <"Geen">
+				>
+				["at0120"] = <
+					text = <"Spoor">
+					description = <"Spoor">
+				>
+				["at0121"] = <
+					text = <"Licht">
+					description = <"Licht">
+				>
+				["at0122"] = <
+					text = <"Matig">
+					description = <"Matig">
+				>
+				["at0123"] = <
+					text = <"Ernstig">
+					description = <"Ernstig">
+				>
+				["at0124"] = <
+					text = <"Tricuspide">
+					description = <"Tricuspide">
+				>
+				["at0125"] = <
+					text = <"Bicuspide met raphe">
+					description = <"Bicuspide met raphe">
+				>
+				["at0126"] = <
+					text = <"Bicuspide">
+					description = <"Bicuspide">
+				>
+				["at0127"] = <
+					text = <"Unicuspide">
+					description = <"Unicuspide">
+				>
+				["at0128"] = <
+					text = <"Prothese">
+					description = <"Prothese">
+				>
+				["at0129"] = <
+					text = <"Geen">
+					description = <"Geen">
+				>
+				["at0130"] = <
+					text = <"Spoor">
+					description = <"Spoor">
+				>
+				["at0131"] = <
+					text = <"Licht">
+					description = <"Licht">
+				>
+				["at0132"] = <
+					text = <"Matig">
+					description = <"Matig">
+				>
+				["at0133"] = <
+					text = <"Ernstig">
+					description = <"Ernstig">
+				>
+				["at0134"] = <
+					text = <"Geen">
+					description = <"Geen">
+				>
+				["at0135"] = <
+					text = <"Spoor">
+					description = <"Spoor">
+				>
+				["at0136"] = <
+					text = <"Licht">
+					description = <"Licht">
+				>
+				["at0137"] = <
+					text = <"Matig">
+					description = <"Matig">
+				>
+				["at0138"] = <
+					text = <"Ernstig">
+					description = <"Ernstig">
+				>
+				["at0139"] = <
+					text = <"Eigen klep">
+					description = <"Eigen klep">
+				>
+				["at0140"] = <
+					text = <"Gerepareerd">
+					description = <"Gerepareerd">
+				>
+				["at0141"] = <
+					text = <"Prothese">
+					description = <"Prothese">
+				>
+				["at0142"] = <
+					text = <"Geen">
+					description = <"Geen">
+				>
+				["at0143"] = <
+					text = <"Meso-/telesystolisch">
+					description = <"Meso-/telesystolisch">
+				>
+				["at0144"] = <
+					text = <"Holosystolisch">
+					description = <"Holosystolisch">
+				>
+				["at0145"] = <
+					text = <"Dilatatie mitralisannulus">
+					description = <"Dilatatie mitralisannulus">
+				>
+				["at0146"] = <
+					text = <"Dilatatie aortaklepannulus">
+					description = <"Dilatatie aortaklepannulus">
+				>
+				["at0147"] = <
+					text = <"Dilatatie tricuspidalisannulus">
+					description = <"Dilatatie tricuspidalisannulus">
+				>
+				["at0148"] = <
+					text = <"Coaptatiestoornis mitralisklep">
+					description = <"Coaptatiestoornis mitralisklep">
+				>
+				["at0149"] = <
+					text = <"Coaptatiestoornis tricuspidalisklep">
+					description = <"Coaptatiestoornis tricuspidalisklep">
+				>
+				["at0150"] = <
+					text = <"Chordaruptuur mitralisklep">
+					description = <"Chordaruptuur mitralisklep">
+				>
+				["at0151"] = <
+					text = <"Chordaruptuur tricuspidalisklep">
+					description = <"Chordaruptuur tricuspidalisklep">
+				>
+				["at0152"] = <
+					text = <"Myxoïde degeneratie mitralisklep">
+					description = <"Myxoïde degeneratie mitralisklep">
+				>
+				["at0153"] = <
+					text = <"Verdikt mitralisklepblad">
+					description = <"Verdikt mitralisklepblad">
+				>
+				["at0154"] = <
+					text = <"Systolic anterior motion (SAM)">
+					description = <"Systolic anterior motion (SAM)">
+				>
+				["at0155"] = <
+					text = <"Normaal">
+					description = <"Normaal">
+				>
+				["at0156"] = <
+					text = <"Hypokinetisch">
+					description = <"Hypokinetisch">
+				>
+				["at0157"] = <
+					text = <"Ernstig hypokinetisch">
+					description = <"Ernstig hypokinetisch">
+				>
+				["at0158"] = <
+					text = <"Akinetisch">
+					description = <"Akinetisch">
+				>
+				["at0159"] = <
+					text = <"Dyskinetisch">
+					description = <"Dyskinetisch">
+				>
+				["at0160"] = <
+					text = <"Normaal">
+					description = <"Normaal">
+				>
+				["at0161"] = <
+					text = <"Hypokinetisch">
+					description = <"Hypokinetisch">
+				>
+				["at0162"] = <
+					text = <"Ernstig hypokinetisch">
+					description = <"Ernstig hypokinetisch">
+				>
+				["at0163"] = <
+					text = <"Akinetisch">
+					description = <"Akinetisch">
+				>
+				["at0164"] = <
+					text = <"Dyskinetisch">
+					description = <"Dyskinetisch">
+				>
+				["at0165"] = <
+					text = <"Normaal">
+					description = <"Normaal">
+				>
+				["at0166"] = <
+					text = <"Hypokinetisch">
+					description = <"Hypokinetisch">
+				>
+				["at0167"] = <
+					text = <"Ernstig hypokinetisch">
+					description = <"Ernstig hypokinetisch">
+				>
+				["at0168"] = <
+					text = <"Akinetisch">
+					description = <"Akinetisch">
+				>
+				["at0169"] = <
+					text = <"Dyskinetisch">
+					description = <"Dyskinetisch">
+				>
+				["at0170"] = <
+					text = <"Normaal">
+					description = <"Normaal">
+				>
+				["at0171"] = <
+					text = <"Hypokinetisch">
+					description = <"Hypokinetisch">
+				>
+				["at0172"] = <
+					text = <"Ernstig hypokinetisch">
+					description = <"Ernstig hypokinetisch">
+				>
+				["at0173"] = <
+					text = <"Akinetisch">
+					description = <"Akinetisch">
+				>
+				["at0174"] = <
+					text = <"Dyskinetisch">
+					description = <"Dyskinetisch">
+				>
+				["at0175"] = <
+					text = <"Normaal">
+					description = <"Normaal">
+				>
+				["at0176"] = <
+					text = <"Hypokinetisch">
+					description = <"Hypokinetisch">
+				>
+				["at0177"] = <
+					text = <"Ernstig hypokinetisch">
+					description = <"Ernstig hypokinetisch">
+				>
+				["at0178"] = <
+					text = <"Akinetisch">
+					description = <"Akinetisch">
+				>
+				["at0179"] = <
+					text = <"Dyskinetisch">
+					description = <"Dyskinetisch">
+				>
+				["at0180"] = <
+					text = <"Pericardvocht">
+					description = <"Pericardvocht">
+				>
+				["at0181"] = <
+					text = <"Atriumfibrilleren tijdens het onderzoek">
+					description = <"Atriumfibrilleren tijdens het onderzoek">
+				>
+				["at0182"] = <
+					text = <"AV-blok tijdens het onderzoek">
+					description = <"AV-blok tijdens het onderzoek">
+				>
+				["at0183"] = <
+					text = <"Dyssynchronie linkerventrikel">
+					description = <"Dyssynchronie linkerventrikel">
+				>
+				["at0184"] = <
+					text = <"Afwijkende geometrie rechterventrikel">
+					description = <"Afwijkende geometrie rechterventrikel">
+				>
+			>
+		>
+	>
+	term_bindings = <
+		["LOINC"] = <
+			items = <
+				["at0004"] = <[LOINC::8867-4]>
+				["at0005"] = <[LOINC::18067-9]>
+				["at0006"] = <[LOINC::29436-3]>
+				["at0008"] = <[LOINC::18154-5]>
+				["at0009"] = <[LOINC::18158-6]>
+				["at0010"] = <[LOINC::18152-9]>
+				["at0011"] = <[LOINC::18156-0]>
+				["at0012"] = <[LOINC::29468-6]>
+				["at0013"] = <[LOINC::79980-9]>
+				["at0014"] = <[LOINC::79975-9]>
+				["at0017"] = <[LOINC::79974-2]>
+				["at0018"] = <[LOINC::80075-5]>
+				["at0019"] = <[LOINC::78176-5]>
+				["at0020"] = <[LOINC::11803-4]>
+				["at0021"] = <[LOINC::18006-7]>
+				["at0022"] = <[LOINC::18006-7]>
+				["at0023"] = <[LOINC::93634-4]>
+				["at0024"] = <[LOINC::18026-5]>
+				["at0025"] = <[LOINC::18148-7]>
+				["at0027"] = <[LOINC::104161-5]>
+				["at0028"] = <[LOINC::77892-8]>
+				["at0029"] = <[LOINC::8807-0]>
+				["at0030"] = <[LOINC::8814-6]>
+				["at0031"] = <[LOINC::77903-3]>
+				["at0034"] = <[LOINC::80081-3]>
+				["at0035"] = <[LOINC::80082-1]>
+				["at0036"] = <[LOINC::78175-7]>
+				["at0037"] = <[LOINC::80070-6]>
+				["at0038"] = <[LOINC::80066-4]>
+				["at0039"] = <[LOINC::59129-7]>
+				["at0040"] = <[LOINC::78191-4]>
+				["at0041"] = <[LOINC::80015-1]>
+				["at0042"] = <[LOINC::78186-4]>
+				["at0043"] = <[LOINC::78185-6]>
+				["at0044"] = <[LOINC::81397-2]>
+				["at0045"] = <[LOINC::81396-4]>
+				["at0046"] = <[LOINC::78188-0]>
+				["at0047"] = <[LOINC::78187-2]>
+				["at0048"] = <[LOINC::79924-7]>
+				["at0049"] = <[LOINC::79922-1]>
+				["at0050"] = <[LOINC::79926-2]>
+				["at0051"] = <[LOINC::78190-6]>
+				["at0052"] = <[LOINC::78189-8]>
+				["at0053"] = <[LOINC::18170-1]>
+				["at0054"] = <[LOINC::18169-3]>
+				["at0055"] = <[LOINC::18174-3]>
+				["at0056"] = <[LOINC::17981-2]>
+				["at0057"] = <[LOINC::18041-4]>
+				["at0058"] = <[LOINC::11710-1]>
+				["at0059"] = <[LOINC::18162-8]>
+				["at0063"] = <[LOINC::18065-3]>
+				["at0064"] = <[LOINC::18056-2]>
+				["at0065"] = <[LOINC::18112-3]>
+				["at0066"] = <[LOINC::77912-4]>
+				["at0067"] = <[LOINC::18113-1]>
+				["at0068"] = <[LOINC::77916-5]>
+				["at0069"] = <[LOINC::18114-9]>
+				["at0070"] = <[LOINC::18115-6]>
+				["at0080"] = <[LOINC::18129-7]>
+				["at0081"] = <[LOINC::18131-3]>
+				["at0082"] = <[LOINC::18132-1]>
+				["at0083"] = <[LOINC::78198-9]>
+				["at0084"] = <[LOINC::18134-7]>
+			>
+		>
+		["SNOMED-CT"] = <
+			items = <
+				["at0007"] = <[SNOMED-CT::250931004]>
+				["at0060"] = <[SNOMED-CT::45321000087109]>
+				["at0061"] = <[SNOMED-CT::45311000087101]>
+				["at0062"] = <[SNOMED-CT::45361000087104]>
+				["at0072"] = <[SNOMED-CT::250978003]>
+				["at0073"] = <[SNOMED-CT::473372009]>
+				["at0077"] = <[SNOMED-CT::409712001]>
+				["at0090"] = <[SNOMED-CT::17621005]>
+				["at0091"] = <[SNOMED-CT::255604002]>
+				["at0092"] = <[SNOMED-CT::1255665007]>
+				["at0093"] = <[SNOMED-CT::24484000]>
+				["at0094"] = <[SNOMED-CT::260413007]>
+				["at0096"] = <[SNOMED-CT::255604002]>
+				["at0097"] = <[SNOMED-CT::1255665007]>
+				["at0098"] = <[SNOMED-CT::24484000]>
+				["at0099"] = <[SNOMED-CT::260413007]>
+				["at0101"] = <[SNOMED-CT::255604002]>
+				["at0102"] = <[SNOMED-CT::1255665007]>
+				["at0103"] = <[SNOMED-CT::24484000]>
+				["at0104"] = <[SNOMED-CT::260413007]>
+				["at0106"] = <[SNOMED-CT::255604002]>
+				["at0107"] = <[SNOMED-CT::1255665007]>
+				["at0108"] = <[SNOMED-CT::24484000]>
+				["at0109"] = <[SNOMED-CT::260413007]>
+				["at0111"] = <[SNOMED-CT::255604002]>
+				["at0112"] = <[SNOMED-CT::1255665007]>
+				["at0113"] = <[SNOMED-CT::24484000]>
+				["at0114"] = <[SNOMED-CT::260413007]>
+				["at0116"] = <[SNOMED-CT::255604002]>
+				["at0117"] = <[SNOMED-CT::1255665007]>
+				["at0118"] = <[SNOMED-CT::24484000]>
+				["at0119"] = <[SNOMED-CT::260413007]>
+				["at0121"] = <[SNOMED-CT::255604002]>
+				["at0122"] = <[SNOMED-CT::1255665007]>
+				["at0123"] = <[SNOMED-CT::24484000]>
+				["at0124"] = <[SNOMED-CT::449115006]>
+				["at0126"] = <[SNOMED-CT::72352009]>
+				["at0127"] = <[SNOMED-CT::253610004]>
+				["at0129"] = <[SNOMED-CT::260413007]>
+				["at0131"] = <[SNOMED-CT::255604002]>
+				["at0132"] = <[SNOMED-CT::1255665007]>
+				["at0133"] = <[SNOMED-CT::24484000]>
+				["at0134"] = <[SNOMED-CT::260413007]>
+				["at0136"] = <[SNOMED-CT::255604002]>
+				["at0137"] = <[SNOMED-CT::1255665007]>
+				["at0138"] = <[SNOMED-CT::24484000]>
+				["at0142"] = <[SNOMED-CT::260413007]>
+				["at0145"] = <[SNOMED-CT::253398001]>
+				["at0146"] = <[SNOMED-CT::448903003]>
+				["at0147"] = <[SNOMED-CT::253377001]>
+				["at0148"] = <[SNOMED-CT::760031000000108]>
+				["at0149"] = <[SNOMED-CT::446630000]>
+				["at0150"] = <[SNOMED-CT::270906004]>
+				["at0151"] = <[SNOMED-CT::297197008]>
+				["at0152"] = <[SNOMED-CT::9831005]>
+				["at0153"] = <[SNOMED-CT::448820003]>
+				["at0154"] = <[SNOMED-CT::417081007]>
+				["at0155"] = <[SNOMED-CT::17621005]>
+				["at0156"] = <[SNOMED-CT::37706002]>
+				["at0157"] = <[SNOMED-CT::371870001]>
+				["at0158"] = <[SNOMED-CT::255326006]>
+				["at0159"] = <[SNOMED-CT::255340007]>
+				["at0160"] = <[SNOMED-CT::17621005]>
+				["at0161"] = <[SNOMED-CT::37706002]>
+				["at0162"] = <[SNOMED-CT::371870001]>
+				["at0163"] = <[SNOMED-CT::255326006]>
+				["at0164"] = <[SNOMED-CT::255340007]>
+				["at0165"] = <[SNOMED-CT::17621005]>
+				["at0166"] = <[SNOMED-CT::37706002]>
+				["at0167"] = <[SNOMED-CT::371870001]>
+				["at0168"] = <[SNOMED-CT::255326006]>
+				["at0169"] = <[SNOMED-CT::255340007]>
+				["at0170"] = <[SNOMED-CT::17621005]>
+				["at0171"] = <[SNOMED-CT::37706002]>
+				["at0172"] = <[SNOMED-CT::371870001]>
+				["at0173"] = <[SNOMED-CT::255326006]>
+				["at0174"] = <[SNOMED-CT::255340007]>
+				["at0175"] = <[SNOMED-CT::17621005]>
+				["at0176"] = <[SNOMED-CT::37706002]>
+				["at0177"] = <[SNOMED-CT::371870001]>
+				["at0178"] = <[SNOMED-CT::255326006]>
+				["at0179"] = <[SNOMED-CT::255340007]>
+				["at0180"] = <[SNOMED-CT::373945007]>
+				["at0181"] = <[SNOMED-CT::49436004]>
+				["at0182"] = <[SNOMED-CT::233917008]>
+			>
+		>
+	>

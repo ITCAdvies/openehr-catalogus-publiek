@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="openEHR/v1/Template">
+	<id>07ec98b6-1253-549d-b587-4b6fe3df9abe</id>
+	<name>ITCAdvies Geboortezorg - Maternity care intake.v3</name>
+	<description>
+		<original_author>
+			<item><key>name</key><value>Operationele Data Catalogus</value></item>
+			<item><key>organisation</key><value>ITCAdvies</value></item>
+			<item><key>email</key><value>igor.schoonbrood@itcadvies.nl</value></item>
+		</original_author>
+		<lifecycle_state>Initial</lifecycle_state>
+		<details>
+			<purpose>The maternity care intake (encounter) with the indicated hours of maternity care, the intentions of the pregnant woman (place of birth, feeding) and the family and living situation (FO 2.5.4: KraamzorgIntake, Voornemens vrouw, Gezinssituatie).</purpose>
+			<keywords>
+				<item>Maternity care intake</item>
+				<item>Geboortezorg</item>
+				<item>Process template</item>
+				<item>Usecase template</item>
+				<item>ITCAdvies</item>
+				<item>Operational Data Catalogue</item>
+			</keywords>
+			<use>Process template of the use case Geboortezorg (Intake by the maternity care organisation during pregnancy), composed by the Data Catalogue (ITCAdvies) from the templates of the data elements Encounter, Maternity care, Birth preferences, Family situation, Living situation. Each data element is an optional section; within it the paths equal those of the template of the data element. Building blocks (data element templates, taken over unchanged): Encounter (nl.itcadvies::openEHR-EHR-COMPOSITION.encounter.v1.1.1); Maternity care (nl.itcadvies::openEHR-EHR-COMPOSITION.maternity_care.v1.0.0); Birth preferences (nl.itcadvies::openEHR-EHR-COMPOSITION.birth_preferences.v2.0.0); Family situation (nl.itcadvies::openEHR-EHR-COMPOSITION.family_situation.v1.0.0); Living situation (nl.itcadvies::openEHR-EHR-COMPOSITION.living_situation.v1.0.0). This use case does not narrow them.</use>
+			<misuse>Not for data outside this process step; for a single data element use the template of that data element.</misuse>
+			<copyright>© ITCAdvies</copyright>
+		</details>
+		<other_details>
+			<item><key>custodian_organisation</key><value>ITCAdvies</value></item>
+			<item><key>original_namespace</key><value>nl.itcadvies</value></item>
+			<item><key>original_publisher</key><value>ITCAdvies</value></item>
+			<item><key>custodian_namespace</key><value>nl.itcadvies</value></item>
+			<item><key>licence</key><value>This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</value></item>
+			<item><key>references</key><value>Use case Geboortezorg in the Data Catalogue, proof of concept by ITCAdvies; process step: Intake by the maternity care organisation during pregnancy; building blocks: the templates of the data elements Encounter, Maternity care, Birth preferences, Family situation, Living situation; Regional CDR Standards Framework (ITCAdvies), agreements AF-35 and AF-48.</value></item>
+			<item><key>purpose_nl</key><value>De kraamzorgintake (contact) met het geïndiceerde aantal uren kraamzorg, de voornemens van de zwangere (plaats van de baring, voeding) en de gezins- en woonsituatie (FO 2.5.4: KraamzorgIntake, Voornemens vrouw, Gezinssituatie).</value></item>
+			<item><key>use_nl</key><value>Procestemplate van de usecase Geboortezorg (Intake door de kraamzorgaanbieder in de zwangerschap), door de Operationele Data Catalogus (ITCAdvies) samengesteld uit de templates van de data-elementen Contact, Kraamzorg, Voornemens zwangere, Gezinssituatie, Woonsituatie. Elk data-element is een optionele sectie; daarbinnen zijn de paden gelijk aan die in de template van het data-element. Bouwstenen (templates van de data-elementen, ongewijzigd overgenomen): Contact (nl.itcadvies::openEHR-EHR-COMPOSITION.encounter.v1.1.1); Kraamzorg (nl.itcadvies::openEHR-EHR-COMPOSITION.maternity_care.v1.0.0); Voornemens zwangere (nl.itcadvies::openEHR-EHR-COMPOSITION.birth_preferences.v2.0.0); Gezinssituatie (nl.itcadvies::openEHR-EHR-COMPOSITION.family_situation.v1.0.0); Woonsituatie (nl.itcadvies::openEHR-EHR-COMPOSITION.living_situation.v1.0.0). Deze usecase perkt ze niet in.</value></item>
+			<item><key>misuse_nl</key><value>Niet voor gegevens buiten deze processtap; gebruik voor één data-element de template van dat data-element.</value></item>
+		</other_details>
+	</description>
+	<definition xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Encounter" max="1">
+			<Item xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.reason_for_encounter.v1" path="/items" min="1" max="1">
+				<Rule path="/data[at0001]/items[at0002]">
+					<constraint xsi:type="textConstraint">
+						<includedValues>SNOMED-CT::225390008::Triage</includedValues>
+						<includedValues>SNOMED-CT::105251000146109::1e poliklinisch consult</includedValues>
+						<includedValues>SNOMED-CT::93881000146109::Poliklinisch vervolgconsult</includedValues>
+						<includedValues>SNOMED-CT::180191000146100::Poliklinisch intercollegiaal consult</includedValues>
+						<includedValues>SNOMED-CT::86181006::Klinisch contact</includedValues>
+						<includedValues>SNOMED-CT::24882007::Klinisch intercollegiaal consult</includedValues>
+						<includedValues>SNOMED-CT::180211000146101::Meekijkconsult</includedValues>
+						<includedValues>SNOMED-CT::182770003::Preoperatieve screening</includedValues>
+						<includedValues>SNOMED-CT::439708006::Huisbezoek</includedValues>
+						<includedValues>SNOMED-CT::4525004::SEH-bezoek</includedValues>
+						<includedValues>SNOMED-CT::715537001::Ambulancecontact</includedValues>
+						<includedValues>SNOMED-CT::715540001::Traumahelicontact</includedValues>
+						<includedValues>SNOMED-CT::180221000146106::Praktijkbezoek</includedValues>
+						<includedValues>SNOMED-CT::180231000146108::Fysiek</includedValues>
+						<includedValues>SNOMED-CT::185316007::Op afstand</includedValues>
+						<includedValues>SNOMED-CT::185317003::Telefonisch</includedValues>
+						<includedValues>SNOMED-CT::719410009::Video</includedValues>
+						<includedValues>SNOMED-CT::448337001::Digitaal tekstueel</includedValues>
+						<includedValues>SNOMED-CT::50811001::Routine</includedValues>
+						<includedValues>SNOMED-CT::1348333007::Minder urgent (binnen een maand)</includedValues>
+						<includedValues>SNOMED-CT::103391001::Urgent (binnen een week)</includedValues>
+						<includedValues>SNOMED-CT::25876001::Spoed</includedValues>
+					</constraint>
+				</Rule>
+				<Rule path="/data[at0001]/items[at0004]">
+					<constraint xsi:type="textConstraint" limitToList="false">
+						<includedValues>SNOMED-CT::185349003::Controle</includedValues>
+						<includedValues>SNOMED-CT::185387006::Intake</includedValues>
+						<includedValues>SNOMED-CT::20135006::Screening</includedValues>
+						<includedValues>SNOMED-CT::409063005::Adviesgesprek</includedValues>
+						<includedValues>SNOMED-CT::77406008::Second opinion</includedValues>
+						<includedValues>SNOMED-CT::223487003::Bespreken beleid</includedValues>
+						<includedValues>SNOMED-CT::185346005::Verandering klachten</includedValues>
+						<includedValues>SNOMED-CT::281036007::Follow-up</includedValues>
+						<includedValues>SNOMED-CT::409073007::Voorlichting/Instructie</includedValues>
+						<includedValues>SNOMED-CT::110465008::Wetenschappelijk onderzoek</includedValues>
+						<includedValues>SNOMED-CT::410140003::Nagesprek</includedValues>
+						<includedValues>SNOMED-CT::180201000146103::Acuut probleem</includedValues>
+						<includedValues>SNOMED-CT::225351009::Verzorging/verpleging</includedValues>
+						<includedValues>SNOMED-CT::180311000146105::Waken</includedValues>
+						<includedValues>SNOMED-CT::370851004::Bespreken uitslagen/metingen</includedValues>
+					</constraint>
+				</Rule>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Maternity care" max="1">
+			<Item xsi:type="ACTION" archetype_id="openEHR-EHR-ACTION.service.v1" path="/items" min="1" max="1">
+				<Rule path="/description[at0001]/items[at0012]" max="0" />
+				<Rule path="/description[at0001]/items[at0013]" max="0" />
+				<Rule path="/description[at0001]/items[at0014]" max="0" />
+				<Rule path="/description[at0001]/items[at0021]" max="0" />
+				<Rule path="/description[at0001]/items[at0025]" max="0" />
+				<Rule path="/description[at0001]/items[at0032]" max="0" />
+				<Rule path="/protocol[at0015]/items[at0016]" max="0" />
+				<Rule path="/protocol[at0015]/items[at0018]" max="0" />
+				<Rule path="/description[at0001]/items[at0011]">
+					<constraint xsi:type="textConstraint">
+						<includedValues>SNOMED-CT::133906008::Kraamzorg</includedValues>
+					</constraint>
+				</Rule>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.maternity_care_details.v0" path="/description[at0001]/items" max="1">
+					<Rule path="/items[at0004]" max="0" />
+					<Rule path="/items[at0005]" max="0" />
+					<Rule path="/items[at0006]" max="0" />
+				</Items>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Birth preferences" max="1">
+			<Item xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.birth_preferences.v0" path="/items" min="1" max="1">
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.organisation.v1" path="/data[at0001]/items" max="1">
+					<Rule path="/items[at0003]" max="0" />
+					<Rule path="/items[at0004]" max="0" />
+					<Rule path="/items[at0019]" max="0" />
+				</Items>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Family situation" max="1">
+			<Item xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.social_network.v1" path="/items" name="MaritalStatus-v3.2(2024EN)" min="1" max="1">
+				<Rule path="/data[at0001]/items[at0015]" max="0" />
+				<Rule path="/data[at0001]/items[at0018]" max="0" />
+				<Rule path="/protocol[at0010]/items[at0011]" max="0" />
+			</Item>
+			<Item xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.living_arrangement.v0" path="/items" min="1" max="1">
+				<Rule path="/data[at0001]/items[at0003]" max="0" />
+				<Rule path="/data[at0001]/items[at0005]" max="0" />
+				<Rule path="/data[at0001]/items[at0006]" max="0" />
+				<Rule path="/protocol[at0002]/items[at0012]" max="0" />
+				<Rule path="/data[at0001]/items[at0004]">
+					<constraint xsi:type="textConstraint" limitToList="false">
+						<includedValues>SNOMED-CT::105529008::Woont alleen</includedValues>
+						<includedValues>SNOMED-CT::408821002::Woont samen met levenspartner</includedValues>
+						<includedValues>SNOMED-CT::8871000146101::Inwonende minderjarige kinderen</includedValues>
+						<includedValues>SNOMED-CT::8861000146107::Inwonende meerderjarige kinderen</includedValues>
+						<includedValues>SNOMED-CT::224137008::Woont met ouders</includedValues>
+						<includedValues>SNOMED-CT::224133007::Woont met gezin</includedValues>
+					</constraint>
+				</Rule>
+			</Item>
+			<Item xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.social_network-JM.v0" path="/items" min="1" max="1">
+				<Rule path="/data[at0001]/items[at0002]" max="0" />
+				<Rule path="/data[at0001]/items[at0015]" max="0" />
+				<Rule path="/data[at0001]/items[at0018]" max="0" />
+				<Rule path="/protocol[at0010]/items[at0011]" max="0" />
+			</Item>
+			<Item xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.social_summary.v1" path="/items" min="1" max="1">
+				<Rule path="/protocol[at0004]/items[at0006]" max="0" />
+			</Item>
+			<Item xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/items" name="Child" min="1" max="1">
+				<Item xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.birth_summary.v0" path="/items" min="1" max="1" />
+				<Item xsi:type="ADMIN_ENTRY" archetype_id="openEHR-EHR-ADMIN_ENTRY.demographics.v0" path="/items" min="1" max="1">
+					<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.person.v1" path="/data[at0001]/items" max="1">
+						<Rule path="/items[at0001]" max="0" />
+						<Rule path="/items[at0003]" max="0" />
+						<Rule path="/items[at0004]" max="0" />
+						<Rule path="/items[at0011]" max="0" />
+					</Items>
+				</Item>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Living situation" max="1">
+			<Item xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.housing_summary.v1" path="/items" min="1" max="1">
+				<Rule path="/data[at0001]/items[at0002]" max="0" />
+				<Rule path="/data[at0001]/items[at0005]" max="0" />
+				<Rule path="/protocol[at0012]/items[at0013]" max="0" />
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.housing_record.v1" path="/data[at0001]/items" max="1">
+					<Rule path="/items[at0005]" max="0" />
+					<Rule path="/items[at0008]" max="0" />
+					<Rule path="/items[at0013]" max="0" />
+					<Rule path="/items[at0016]" max="0" />
+					<Rule path="/items[at0001]">
+						<constraint xsi:type="textConstraint">
+							<includedValues>zib-WoningType::BOVENW::Bovenwoning</includedValues>
+							<includedValues>zib-WoningType::BENEDENW::Benedenwoning</includedValues>
+							<includedValues>zib-WoningType::EENGEZW::Eengezinswoning</includedValues>
+							<includedValues>zib-WoningType::FLATW::Appartement of flatwoning</includedValues>
+							<includedValues>zib-WoningType::AANLW::Aanleunwoning</includedValues>
+							<includedValues>zib-WoningType::WOONB::Woonboot</includedValues>
+							<includedValues>zib-WoningType::WOONW::Woonwagen</includedValues>
+							<includedValues>zib-WoningType::WLZIN::Instelling WLZ</includedValues>
+							<includedValues>zib-WoningType::ZVWIN::Instelling ZVW</includedValues>
+							<includedValues>zib-WoningType::WMOIN::Instelling WMO</includedValues>
+							<includedValues>zib-WoningType::AZC::Asielzoekers-centrum</includedValues>
+							<includedValues>zib-WoningType::DAKLOO::Dakloos</includedValues>
+							<includedValues>zib-WoningType::JSTINR::Justitiële inrichting</includedValues>
+						</constraint>
+					</Rule>
+					<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.dwelling.v0" path="/items" name="Home modification" max="1">
+						<Rule path="/items[at0001]" max="0" />
+						<Rule path="/items[at0002]" max="0" />
+						<Rule path="/items[at0004]" max="0" />
+						<Rule path="/items[at0005]" max="0" />
+						<Rule path="/items[at0006]" max="0" />
+						<Rule path="/items[at0007]" max="0" />
+						<Rule path="/items[at0008]" max="0" />
+						<Rule path="/items[at0009]" max="0" />
+						<Rule path="/items[at0010]" max="0" />
+						<Rule path="/items[at0011]" max="0" />
+						<Rule path="/items[at0012]" max="0" />
+						<Rule path="/items[at0013]" max="0" />
+						<Rule path="/items[at0014]" max="0" />
+						<Rule path="/items[at0015]" max="0" />
+						<Rule path="/items[at0016]" max="0" />
+						<Rule path="/items[at0017]" max="0" />
+						<Rule path="/items[at0018]" max="0" />
+						<Rule path="/items[at0020]" max="0" />
+						<Rule path="/items[at0021]" max="0" />
+						<Rule path="/items[at0022]" max="0" />
+						<Rule path="/items[at0023]" max="0" />
+						<Rule path="/items[at0025]" max="0" />
+						<Rule path="/items[at0026]" max="0" />
+						<Rule path="/items[at0028]" max="0" />
+						<Rule path="/items[at0029]" max="0" />
+						<Rule path="/items[at0033]" max="0" />
+						<Rule path="/items[at0034]" max="0" />
+						<Rule path="/items[at0035]" max="0" />
+						<Rule path="/items[at0037]" max="0" />
+						<Rule path="/items[at0038]" max="0" />
+						<Rule path="/items[at0039]" max="0" />
+						<Rule path="/items[at0040]" max="0" />
+						<Rule path="/items[at0041]" max="0" />
+						<Rule path="/items[at0043]" max="0" />
+						<Rule path="/items[at0046]" max="0" />
+						<Rule path="/items[at0048]/items[at0050]" max="0" />
+						<Rule path="/items[at0054]" max="0" />
+						<Rule path="/items[at0055]" max="0" />
+						<Rule path="/items[at0056]" max="0" />
+						<Rule path="/items[at0057]" max="0" />
+						<Rule path="/items[at0058]" max="0" />
+						<Rule path="/items[at0036]">
+							<constraint xsi:type="textConstraint" limitToList="false">
+								<includedValues>SNOMED-CT::160708008::Huis bevat trap</includedValues>
+								<includedValues>SNOMED-CT::609241003::Woont in appartement met lift</includedValues>
+								<includedValues>SNOMED-CT::715758005::Toegang tot woning via trap</includedValues>
+								<includedValues>SNOMED-CT::424948003::Ingang van woning geblokkeerd</includedValues>
+								<includedValues>SNOMED-CT::423155007::Huis bevat structurele belemmering voor verplaatsing</includedValues>
+								<includedValues>SNOMED-CT::424661000::Rommelige leefruimte</includedValues>
+								<includedValues>SNOMED-CT::424415008::Vieze leefomstandigheden</includedValues>
+								<includedValues>SNOMED-CT::224152001::Houdt huisdieren</includedValues>
+								<includedValues>SNOMED-CT::423527000::Vloerbedekking onveilig</includedValues>
+							</constraint>
+						</Rule>
+						<Rule path="/items[at0048]/items[at0049]">
+							<constraint xsi:type="textConstraint" limitToList="false">
+								<includedValues>SNOMED-CT::467158009::Badstoel en/of douchestoel</includedValues>
+								<includedValues>SNOMED-CT::465153004::Traplift</includedValues>
+								<includedValues>SNOMED-CT::465302005::Aangepast toilet</includedValues>
+								<includedValues>SNOMED-CT::705401004::Aangepast bed</includedValues>
+								<includedValues>SNOMED-CT::705390009::Woningaanpassing</includedValues>
+								<includedValues>SNOMED-CT::360303004::Wandbeugel</includedValues>
+							</constraint>
+						</Rule>
+					</Items>
+					<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.dwelling.v0" path="/items" name="Housing circumstances" max="1">
+						<Rule path="/items[at0001]" max="0" />
+						<Rule path="/items[at0002]" max="0" />
+						<Rule path="/items[at0004]" max="0" />
+						<Rule path="/items[at0005]" max="0" />
+						<Rule path="/items[at0006]" max="0" />
+						<Rule path="/items[at0007]" max="0" />
+						<Rule path="/items[at0008]" max="0" />
+						<Rule path="/items[at0009]" max="0" />
+						<Rule path="/items[at0010]" max="0" />
+						<Rule path="/items[at0011]" max="0" />
+						<Rule path="/items[at0012]" max="0" />
+						<Rule path="/items[at0013]" max="0" />
+						<Rule path="/items[at0014]" max="0" />
+						<Rule path="/items[at0015]" max="0" />
+						<Rule path="/items[at0016]" max="0" />
+						<Rule path="/items[at0017]" max="0" />
+						<Rule path="/items[at0018]" max="0" />
+						<Rule path="/items[at0020]" max="0" />
+						<Rule path="/items[at0021]" max="0" />
+						<Rule path="/items[at0022]" max="0" />
+						<Rule path="/items[at0023]" max="0" />
+						<Rule path="/items[at0025]" max="0" />
+						<Rule path="/items[at0026]" max="0" />
+						<Rule path="/items[at0028]" max="0" />
+						<Rule path="/items[at0029]" max="0" />
+						<Rule path="/items[at0033]" max="0" />
+						<Rule path="/items[at0034]" max="0" />
+						<Rule path="/items[at0035]" max="0" />
+						<Rule path="/items[at0037]" max="0" />
+						<Rule path="/items[at0038]" max="0" />
+						<Rule path="/items[at0039]" max="0" />
+						<Rule path="/items[at0040]" max="0" />
+						<Rule path="/items[at0041]" max="0" />
+						<Rule path="/items[at0043]" max="0" />
+						<Rule path="/items[at0046]" max="0" />
+						<Rule path="/items[at0048]/items[at0050]" max="0" />
+						<Rule path="/items[at0054]" max="0" />
+						<Rule path="/items[at0055]" max="0" />
+						<Rule path="/items[at0056]" max="0" />
+						<Rule path="/items[at0057]" max="0" />
+						<Rule path="/items[at0058]" max="0" />
+						<Rule path="/items[at0036]">
+							<constraint xsi:type="textConstraint" limitToList="false">
+								<includedValues>SNOMED-CT::160708008::Huis bevat trap</includedValues>
+								<includedValues>SNOMED-CT::609241003::Woont in appartement met lift</includedValues>
+								<includedValues>SNOMED-CT::715758005::Toegang tot woning via trap</includedValues>
+								<includedValues>SNOMED-CT::424948003::Ingang van woning geblokkeerd</includedValues>
+								<includedValues>SNOMED-CT::423155007::Huis bevat structurele belemmering voor verplaatsing</includedValues>
+								<includedValues>SNOMED-CT::424661000::Rommelige leefruimte</includedValues>
+								<includedValues>SNOMED-CT::424415008::Vieze leefomstandigheden</includedValues>
+								<includedValues>SNOMED-CT::224152001::Houdt huisdieren</includedValues>
+								<includedValues>SNOMED-CT::423527000::Vloerbedekking onveilig</includedValues>
+							</constraint>
+						</Rule>
+						<Rule path="/items[at0048]/items[at0049]">
+							<constraint xsi:type="textConstraint" limitToList="false">
+								<includedValues>SNOMED-CT::467158009::Badstoel en/of douchestoel</includedValues>
+								<includedValues>SNOMED-CT::465153004::Traplift</includedValues>
+								<includedValues>SNOMED-CT::465302005::Aangepast toilet</includedValues>
+								<includedValues>SNOMED-CT::705401004::Aangepast bed</includedValues>
+								<includedValues>SNOMED-CT::705390009::Woningaanpassing</includedValues>
+								<includedValues>SNOMED-CT::360303004::Wandbeugel</includedValues>
+							</constraint>
+						</Rule>
+					</Items>
+				</Items>
+			</Item>
+		</Content>
+		<Context>
+			<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.regional_context.v0" path="/context/other_context[at0001]/items" />
+		</Context>
+	</definition>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-ACTION.service.v1">
+		<digest id="MD5-CAM-1.0.1">925AA0073C71763B0E55BDF7C35E4E86</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-ADMIN_ENTRY.demographics.v0">
+		<digest id="MD5-CAM-1.0.1">B2439FE7CDCBBB0532C37A0F15FE82CD</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.dwelling.v0">
+		<digest id="MD5-CAM-1.0.1">1C1B56A17810AD34CFD1B58C1E6CF354</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.housing_record.v1">
+		<digest id="MD5-CAM-1.0.1">7FFDAC1E024C791BF5695F63B39692AE</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.organisation.v1">
+		<digest id="MD5-CAM-1.0.1">0ADCCEE0B479EBC26653C18C49B07B19</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.person.v1">
+		<digest id="MD5-CAM-1.0.1">CD21C16BEF470E3B1A24F31D027D3F0B</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+		<digest id="MD5-CAM-1.0.1">3B0765A6B395C9D01595FDF2D440E6CB</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-EVALUATION.birth_summary.v0">
+		<digest id="MD5-CAM-1.0.1">BC491CFE30BA4EE011D599F58D86CFCF</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-EVALUATION.housing_summary.v1">
+		<digest id="MD5-CAM-1.0.1">E4C0EC5F6CC1E6BE77C957C269EBDE23</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-EVALUATION.living_arrangement.v0">
+		<digest id="MD5-CAM-1.0.1">ABF9FDFC61409964E8E6BAC30680936C</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-EVALUATION.reason_for_encounter.v1">
+		<digest id="MD5-CAM-1.0.1">7313AC9D1C12B94659774834BEB899AE</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-EVALUATION.social_network-JM.v0">
+		<digest id="MD5-CAM-1.0.1">44CB6B887D0017BBFA70F276304C3C45</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-EVALUATION.social_network.v1">
+		<digest id="MD5-CAM-1.0.1">DB7D4B698449B0D99CB352CDB935B693</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-EVALUATION.social_summary.v1">
+		<digest id="MD5-CAM-1.0.1">42E30743E5A093075AA65AAF9B890DC0</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-SECTION.adhoc.v1">
+		<digest id="MD5-CAM-1.0.1">9FC6BA2D63BE451F034CE25153F4E298</digest>
+	</integrity_checks>
+</template>

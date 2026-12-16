@@ -1,0 +1,473 @@
+archetype (adl_version=1.4; uid=97d8ae3d-63aa-5b5f-bb41-5e1ea8595007)
+	openEHR-EHR-CLUSTER.medication_building_block.v0
+
+concept
+	[at0000]	-- Medication building block
+
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Operationele Data Catalogus (Claude)">
+				["organisation"] = <"ITCAdvies">
+			>
+			accreditation = <"Vastgesteld door Igor Schoonbrood op 2026-12-06">
+		>
+	>
+
+description
+	original_author = <
+		["name"] = <"Operationele Data Catalogus">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-11-25">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record the metadata that the Dutch Medication Process 9 (MP9) requires on every medication building block: the pharmaceutical treatment (MBH) it belongs to, its own identifier, the registration date/time, the stop type and the relations to other building blocks.">
+			use = <"Use in the Extension slot of the protocol of INSTRUCTION.medication_order (medication agreement, dispense request, administration agreement, variable dosing regimen), ACTION.medication (dispense, administration) and OBSERVATION.medication_statement (medication use). Building blocks are immutable: a change is a new composition with the same pharmaceutical treatment identifier and, where needed, a stop building block. Maps to the FHIR extensions PharmaceuticalTreatmentIdentifier, ext-RegistrationDateTime and ext-StopType and to the relation references of the MP9 FHIR profiles. Since revision 0.0.2: the author of a building block is COMPOSITION.composer (PARTY_SELF for the patient, PARTY_IDENTIFIED for a healthcare professional, the organisation in context/health_care_facility) and the informant of medication use is ENTRY.provider (PARTY_SELF, PARTY_RELATED with the relationship, or PARTY_IDENTIFIED). Since revision 0.0.3: the building-block-level MP9 data that the host archetypes lack: the repeat period of a cyclical schedule, the duration of the period of use, and for the administration agreement and the dispense the distribution form, the request date, the delivery location and the additional dispense information.">
+			keywords = <"medication", "MP9", "pharmaceutical treatment", "stop type", "building block">
+			misuse = <"Not for the clinical content of the building block itself (medication, dose, period), which stays in the host archetype. Do not use Author is patient (at0009) and Informant is patient (at0010): deprecated since revision 0.0.2, kept only so that existing data stays valid; use COMPOSITION.composer and ENTRY.provider instead.">
+			copyright = <"© ITCAdvies">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Om de metagegevens vast te leggen die Medicatieproces 9 (MP9) bij elke medicatiebouwsteen vraagt: de medicamenteuze behandeling (MBH) waartoe hij behoort, de eigen identificatie, het registratietijdstip, het stoptype en de relaties met andere bouwstenen.">
+			use = <"Gebruik in het Extension-slot van het protocol van INSTRUCTION.medication_order (medicatieafspraak, verstrekkingsverzoek, toedieningsafspraak, wisselend doseerschema), ACTION.medication (verstrekking, toediening) en OBSERVATION.medication_statement (medicatiegebruik). Bouwstenen zijn onveranderlijk: een wijziging is een nieuwe compositie met dezelfde MBH-id en zo nodig een stop-bouwsteen. Komt overeen met de FHIR-extensies PharmaceuticalTreatmentIdentifier, ext-RegistrationDateTime en ext-StopType en met de relatieverwijzingen van de MP9-profielen. Sinds revisie 0.0.2: de auteur van een bouwsteen is COMPOSITION.composer (PARTY_SELF voor de patiënt, PARTY_IDENTIFIED voor een zorgverlener, de organisatie in context/health_care_facility) en de informant van medicatiegebruik is ENTRY.provider (PARTY_SELF, PARTY_RELATED met de relatie, of PARTY_IDENTIFIED). Sinds revisie 0.0.3: de MP9-gegevens op bouwsteenniveau die de gastarchetypes missen: de herhaalperiode van een cyclisch schema, de duur van de gebruiksperiode, en bij de toedieningsafspraak en de verstrekking de distributievorm, de aanschrijfdatum, de afleverlocatie en de aanvullende informatie bij de verstrekking.">
+			keywords = <"medicatie", "MP9", "medicamenteuze behandeling", "stoptype", "bouwsteen">
+			misuse = <"Niet voor de klinische inhoud van de bouwsteen zelf (middel, dosering, periode); die blijft in het gastarchetype. Gebruik Auteur is patiënt (at0009) en Informant is patiënt (at0010) niet: vervallen sinds revisie 0.0.2, alleen nog aanwezig zodat bestaande gegevens geldig blijven; gebruik COMPOSITION.composer en ENTRY.provider.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_details = <
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["references"] = <"Nictiz, Functioneel ontwerp Medicatieproces 9 3.0.0-rc.3 (hoofdstukken 2.5, 4) en FHIR Implementation Guide Medication Process 9 3.0.0-rc.3 (pakket nictiz.fhir.nl.r4.medicationprocess9 2.0.0-rc.8): PharmaceuticalTreatmentIdentifier, ext-RegistrationDateTime, ext-StopType (SNOMED CT 410546004, 385655000, 89925002).">
+		["revision"] = <"0.0.3-alpha">
+	>
+
+definition
+	CLUSTER[at0000] matches {	-- Medication building block
+		items cardinality matches {1..*; unordered} matches {
+			ELEMENT[at0001] occurrences matches {0..1} matches {	-- Pharmaceutical treatment identifier
+				value matches {
+					DV_IDENTIFIER matches {*}
+				}
+			}
+			ELEMENT[at0002] occurrences matches {0..1} matches {	-- Building block identifier
+				value matches {
+					DV_IDENTIFIER matches {*}
+				}
+			}
+			ELEMENT[at0003] occurrences matches {0..1} matches {	-- Registration date/time
+				value matches {
+					DV_DATE_TIME matches {*}
+				}
+			}
+			ELEMENT[at0004] occurrences matches {0..1} matches {	-- Stop type
+				value matches {
+					DV_CODED_TEXT matches {
+						defining_code matches {
+							[local::
+							at0020, 	-- Discontinued
+							at0021, 	-- Suspended
+							at0022]	-- Cancelled
+						}
+					}
+				}
+			}
+			CLUSTER[at0005] occurrences matches {0..*} matches {	-- Relation
+				items cardinality matches {1..*; unordered} matches {
+					ELEMENT[at0006] occurrences matches {0..1} matches {	-- Relation type
+						value matches {
+							DV_CODED_TEXT matches {
+								defining_code matches {
+									[local::
+									at0030, 	-- Medication agreement
+									at0031, 	-- Dispense request
+									at0032, 	-- Administration agreement
+									at0033, 	-- Variable dosing regimen
+									at0034, 	-- Medication dispense
+									at0035, 	-- Medication use
+									at0036, 	-- Medication administration
+									at0037, 	-- Encounter
+									at0038]	-- Care episode
+								}
+							}
+						}
+					}
+					ELEMENT[at0007] occurrences matches {0..1} matches {	-- Target identifier
+						value matches {
+							DV_IDENTIFIER matches {*}
+						}
+					}
+					ELEMENT[at0008] occurrences matches {0..1} matches {	-- Target composition
+						value matches {
+							DV_EHR_URI matches {*}
+						}
+					}
+				}
+			}
+			ELEMENT[at0009] occurrences matches {0..1} matches {	-- Author is patient
+				value matches {
+					DV_BOOLEAN matches {*}
+				}
+			}
+			ELEMENT[at0010] occurrences matches {0..1} matches {	-- Informant is patient
+				value matches {
+					DV_BOOLEAN matches {*}
+				}
+			}
+			ELEMENT[at0011] occurrences matches {0..1} matches {	-- Use indicator
+				value matches {
+					DV_BOOLEAN matches {*}
+				}
+			}
+			ELEMENT[at0012] occurrences matches {0..1} matches {	-- Cycle repeat period
+				value matches {
+					DV_DURATION matches {
+						value matches {PYMWDTHMS/|>=PT0S|}
+					}
+				}
+			}
+			ELEMENT[at0013] occurrences matches {0..1} matches {	-- Period of use duration
+				value matches {
+					DV_DURATION matches {
+						value matches {PYMWDTHMS/|>=PT0S|}
+					}
+				}
+			}
+			ELEMENT[at0014] occurrences matches {0..1} matches {	-- Distribution form
+				value matches {
+					DV_CODED_TEXT matches {
+						defining_code matches {
+							[local::
+							at0040]	-- Multi-dose drug dispensing
+						}
+					}
+				}
+			}
+			ELEMENT[at0015] occurrences matches {0..1} matches {	-- Request date
+				value matches {
+					DV_DATE_TIME matches {*}
+				}
+			}
+			ELEMENT[at0016] occurrences matches {0..1} matches {	-- Delivery location
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
+			ELEMENT[at0017] occurrences matches {0..*} matches {	-- Dispense additional information
+				value matches {
+					DV_CODED_TEXT matches {
+						defining_code matches {
+							[local::
+							at0041, 	-- Quantity deliberately changed
+							at0042, 	-- Recall
+							at0043]	-- Return
+						}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Medication building block">
+					description = <"Metadata of a medication building block according to the Dutch Medication Process 9 (MP9): the pharmaceutical treatment it belongs to, its own identification, registration time, stop type and relations to other building blocks.">
+				>
+				["at0001"] = <
+					text = <"Pharmaceutical treatment identifier">
+					description = <"Identifier of the pharmaceutical treatment (MBH) that groups all related building blocks; the same in every building block of one treatment. Issuer is an OID.">
+				>
+				["at0002"] = <
+					text = <"Building block identifier">
+					description = <"Unique identifier of this building block. Issuer is an OID.">
+				>
+				["at0003"] = <
+					text = <"Registration date/time">
+					description = <"The moment the building block was registered by its author; used to determine the latest stop per pharmaceutical treatment.">
+				>
+				["at0004"] = <
+					text = <"Stop type">
+					description = <"The way this building block stops the treatment: discontinued, suspended or cancelled. Absent for a building block that does not stop anything.">
+				>
+				["at0005"] = <
+					text = <"Relation">
+					description = <"A relation to another building block, encounter or care episode.">
+				>
+				["at0006"] = <
+					text = <"Relation type">
+					description = <"The kind of item referred to.">
+				>
+				["at0007"] = <
+					text = <"Target identifier">
+					description = <"Identifier of the item referred to (logical reference).">
+				>
+				["at0008"] = <
+					text = <"Target composition">
+					description = <"The composition of the item referred to, when it is in the same EHR system (literal reference).">
+				>
+				["at0009"] = <
+					text = <"Author is patient">
+					description = <"True if the patient is the author of this building block.">
+				>
+				["at0010"] = <
+					text = <"Informant is patient">
+					description = <"True if the patient provided the information.">
+				>
+				["at0011"] = <
+					text = <"Use indicator">
+					description = <"Whether the patient uses the medication (medication use only).">
+				>
+				["at0020"] = <
+					text = <"Discontinued">
+					description = <"Definitively stopped.">
+				>
+				["at0021"] = <
+					text = <"Suspended">
+					description = <"Temporarily stopped; may be resumed.">
+				>
+				["at0022"] = <
+					text = <"Cancelled">
+					description = <"Cancelled before it started.">
+				>
+				["at0030"] = <
+					text = <"Medication agreement">
+					description = <"Medication agreement">
+				>
+				["at0031"] = <
+					text = <"Dispense request">
+					description = <"Dispense request">
+				>
+				["at0032"] = <
+					text = <"Administration agreement">
+					description = <"Administration agreement">
+				>
+				["at0033"] = <
+					text = <"Variable dosing regimen">
+					description = <"Variable dosing regimen">
+				>
+				["at0034"] = <
+					text = <"Medication dispense">
+					description = <"Medication dispense">
+				>
+				["at0035"] = <
+					text = <"Medication use">
+					description = <"Medication use">
+				>
+				["at0036"] = <
+					text = <"Medication administration">
+					description = <"Medication administration">
+				>
+				["at0037"] = <
+					text = <"Encounter">
+					description = <"Encounter">
+				>
+				["at0038"] = <
+					text = <"Care episode">
+					description = <"Care episode">
+				>
+				["at0012"] = <
+					text = <"Cycle repeat period">
+					description = <"The period after which a cyclical dosing schedule of the instructions for use starts again, for example 28 days for 21 days on and 7 days off (MP9 HerhaalperiodeCyclischSchema). One per building block; in FHIR the modifier extension RepeatPeriodCyclicalSchedule.">
+				>
+				["at0013"] = <
+					text = <"Period of use duration">
+					description = <"The duration of the period of use of the building block, when it is given as a duration (MP9 Gebruiksperiode/tijdsDuur).">
+				>
+				["at0014"] = <
+					text = <"Distribution form">
+					description = <"The form in which the medication is distributed (MP9 Distributievorm, DistributievormCodelijst 2.16.840.1.113883.2.4.3.11.60.20.77.5.3.8).">
+				>
+				["at0015"] = <
+					text = <"Request date">
+					description = <"Date/time at which the dispenser records an intended dispense (MP9 AanschrijfDatum).">
+				>
+				["at0016"] = <
+					text = <"Delivery location">
+					description = <"Where the dispensed medication is delivered, as text (MP9 Afleverlocatie).">
+				>
+				["at0017"] = <
+					text = <"Dispense additional information">
+					description = <"Additional information about the dispense (MP9 MedicatieverstrekkingAanvullendeInformatie, AanvInfoVS 2.16.840.1.113883.2.4.3.11.60.20.77.5.2.14.2052).">
+				>
+				["at0040"] = <
+					text = <"Multi-dose drug dispensing">
+					description = <"The medication is supplied in multi-dose drug dispensing (code 1, GDS).">
+				>
+				["at0041"] = <
+					text = <"Quantity deliberately changed">
+					description = <"The dispensed quantity was deliberately changed (code 1).">
+				>
+				["at0042"] = <
+					text = <"Recall">
+					description = <"The dispense concerns a recall (code 2).">
+				>
+				["at0043"] = <
+					text = <"Return">
+					description = <"The dispense concerns a return (code 3).">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Medicatiebouwsteen">
+					description = <"Metagegevens van een medicatiebouwsteen volgens Medicatieproces 9 (MP9): de medicamenteuze behandeling waartoe hij behoort, de eigen identificatie, het registratietijdstip, het stoptype en de relaties met andere bouwstenen.">
+				>
+				["at0001"] = <
+					text = <"Medicamenteuze behandeling-id">
+					description = <"Identificatie van de medicamenteuze behandeling (MBH) die alle samenhangende bouwstenen groepeert; gelijk in elke bouwsteen van één behandeling. Uitgever is een OID.">
+				>
+				["at0002"] = <
+					text = <"Identificatie">
+					description = <"Unieke identificatie van deze bouwsteen. Uitgever is een OID.">
+				>
+				["at0003"] = <
+					text = <"Registratiedatum/-tijd">
+					description = <"Het moment waarop de auteur de bouwsteen vastlegde; bepaalt de laatste stop per medicamenteuze behandeling.">
+				>
+				["at0004"] = <
+					text = <"Stoptype">
+					description = <"Hoe deze bouwsteen de behandeling stopt: stopgezet, onderbroken of geannuleerd. Leeg bij een bouwsteen die niets stopt.">
+				>
+				["at0005"] = <
+					text = <"Relatie">
+					description = <"Een relatie met een andere bouwsteen, een contact of een zorgepisode.">
+				>
+				["at0006"] = <
+					text = <"Soort relatie">
+					description = <"Het soort gegeven waarnaar verwezen wordt.">
+				>
+				["at0007"] = <
+					text = <"Identificatie doel">
+					description = <"Identificatie van het gegeven waarnaar verwezen wordt (logische verwijzing).">
+				>
+				["at0008"] = <
+					text = <"Compositie doel">
+					description = <"De compositie van het gegeven waarnaar verwezen wordt, als die in hetzelfde EHR-systeem staat (letterlijke verwijzing).">
+				>
+				["at0009"] = <
+					text = <"Auteur is patiënt">
+					description = <"Waar als de patiënt de auteur van deze bouwsteen is.">
+				>
+				["at0010"] = <
+					text = <"Informant is patiënt">
+					description = <"Waar als de patiënt de informatie heeft gegeven.">
+				>
+				["at0011"] = <
+					text = <"Gebruik">
+					description = <"Of de patiënt het middel gebruikt (alleen bij medicatiegebruik).">
+				>
+				["at0020"] = <
+					text = <"Stopgezet">
+					description = <"Definitief gestopt.">
+				>
+				["at0021"] = <
+					text = <"Onderbroken">
+					description = <"Tijdelijk gestopt; kan worden hervat.">
+				>
+				["at0022"] = <
+					text = <"Geannuleerd">
+					description = <"Geannuleerd voordat het begon.">
+				>
+				["at0030"] = <
+					text = <"Medicatieafspraak">
+					description = <"Medicatieafspraak">
+				>
+				["at0031"] = <
+					text = <"Verstrekkingsverzoek">
+					description = <"Verstrekkingsverzoek">
+				>
+				["at0032"] = <
+					text = <"Toedieningsafspraak">
+					description = <"Toedieningsafspraak">
+				>
+				["at0033"] = <
+					text = <"Wisselend doseerschema">
+					description = <"Wisselend doseerschema">
+				>
+				["at0034"] = <
+					text = <"Medicatieverstrekking">
+					description = <"Medicatieverstrekking">
+				>
+				["at0035"] = <
+					text = <"Medicatiegebruik">
+					description = <"Medicatiegebruik">
+				>
+				["at0036"] = <
+					text = <"Medicatietoediening">
+					description = <"Medicatietoediening">
+				>
+				["at0037"] = <
+					text = <"Contact">
+					description = <"Contact">
+				>
+				["at0038"] = <
+					text = <"Zorgepisode">
+					description = <"Zorgepisode">
+				>
+				["at0012"] = <
+					text = <"Herhaalperiode cyclisch schema">
+					description = <"De periode waarna een cyclisch doseerschema van de gebruiksinstructie opnieuw begint, bijvoorbeeld 28 dagen bij 21 dagen gebruik en 7 dagen stop (MP9 HerhaalperiodeCyclischSchema). Eén per bouwsteen; in FHIR de modifierExtension RepeatPeriodCyclicalSchedule.">
+				>
+				["at0013"] = <
+					text = <"Duur gebruiksperiode">
+					description = <"De duur van de gebruiksperiode van de bouwsteen, als die als duur is opgegeven (MP9 Gebruiksperiode/tijdsDuur).">
+				>
+				["at0014"] = <
+					text = <"Distributievorm">
+					description = <"De vorm waarin het geneesmiddel wordt verstrekt (MP9 Distributievorm, DistributievormCodelijst 2.16.840.1.113883.2.4.3.11.60.20.77.5.3.8).">
+				>
+				["at0015"] = <
+					text = <"Aanschrijfdatum">
+					description = <"De datum/tijd waarop de verstrekker een voorgenomen uitgifte vastlegt (MP9 AanschrijfDatum).">
+				>
+				["at0016"] = <
+					text = <"Afleverlocatie">
+					description = <"Waar het verstrekte geneesmiddel wordt afgeleverd, als tekst (MP9 Afleverlocatie).">
+				>
+				["at0017"] = <
+					text = <"Aanvullende informatie verstrekking">
+					description = <"Aanvullende informatie bij de verstrekking (MP9 MedicatieverstrekkingAanvullendeInformatie, AanvInfoVS 2.16.840.1.113883.2.4.3.11.60.20.77.5.2.14.2052).">
+				>
+				["at0040"] = <
+					text = <"GDS">
+					description = <"Het geneesmiddel wordt verstrekt in een geneesmiddeldistributiesysteem (code 1, GDS).">
+				>
+				["at0041"] = <
+					text = <"Aantal bewust gewijzigd">
+					description = <"Het verstrekte aantal is bewust gewijzigd (code 1).">
+				>
+				["at0042"] = <
+					text = <"Recall">
+					description = <"De verstrekking betreft een recall (code 2).">
+				>
+				["at0043"] = <
+					text = <"Retour">
+					description = <"De verstrekking betreft een retour (code 3).">
+				>
+			>
+		>
+	>
+	term_bindings = <
+		["SNOMED-CT"] = <
+			items = <
+				["at0020"] = <[SNOMED-CT::410546004]>
+				["at0021"] = <[SNOMED-CT::385655000]>
+				["at0022"] = <[SNOMED-CT::89925002]>
+			>
+		>
+	>

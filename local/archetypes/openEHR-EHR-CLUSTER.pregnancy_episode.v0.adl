@@ -1,0 +1,271 @@
+archetype (adl_version=1.4; uid=18531a0b-b80f-4956-8210-b5a8186c9c46)
+	openEHR-EHR-CLUSTER.pregnancy_episode.v0
+
+concept
+	[at0000]	-- Pregnancy episode
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Operationele Data Catalogus (Claude)">
+				["organisation"] = <"ITCAdvies">
+			>
+			accreditation = <"Vastgesteld door Igor Schoonbrood op 2026-11-19">
+		>
+	>
+description
+	original_author = <
+		["name"] = <"Operationele Data Catalogus">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-11-19">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To identify one pregnancy of a woman as an episode of care, so that all records about that pregnancy (antenatal care, birth, postnatal week) can be grouped: the identifier of the pregnancy, the identifier and name of the episode, its start and end, its status and the responsible and coordinating care providers.">
+			use = <"Use in the context (other_context) of a composition, in the record of the mother. The pregnancy identifier is also the name of the EHR FOLDER that groups the compositions of this pregnancy (decision K4: FOLDER instead of EpisodeOfCare). One pregnancy, one episode.">
+			keywords = <"pregnancy", "episode of care", "pregnancy identifier", "maternal record", "birth care">
+			misuse = <"Not to be used for the clinical details of the pregnancy (gestational age, estimated date of delivery): use OBSERVATION.pregnancy_assertion and OBSERVATION.gestation_assertion. Not to be used for episodes of care unrelated to a pregnancy.">
+			copyright = <"© ITCAdvies">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Eén zwangerschap van een vrouw als zorgepisode identificeren, zodat alle vastleggingen over die zwangerschap (prenatale zorg, bevalling, kraamweek) bij elkaar te vinden zijn: de identificatie van de zwangerschap, de identificatie en naam van de zorgepisode, begin en einde, de status en de verantwoordelijke en coördinerend zorgverlener.">
+			use = <"Gebruiken in de context (other_context) van een compositie, in het dossier van de moeder. De identificatie van de zwangerschap is ook de naam van de EHR-FOLDER die de composities van deze zwangerschap groepeert (besluit K4: FOLDER in plaats van EpisodeOfCare). Eén zwangerschap, één zorgepisode.">
+			keywords = <"zwangerschap", "zorgepisode", "zwangerschapsnummer", "zwangerschapsdossier", "geboortezorg">
+			misuse = <"Niet gebruiken voor de klinische gegevens van de zwangerschap (zwangerschapsduur, à terme datum): gebruik OBSERVATION.pregnancy_status en OBSERVATION.gestation_assertion. Niet gebruiken voor zorgepisodes die niet over een zwangerschap gaan.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["references"] = <"Nictiz Geboortezorg 4.0.0-beta.2, Perinatale Dataset (PWD) 3.2, transactions Kernset Kraamzorg and Kraam. Usecase Geboortezorg of the Operationele Data Catalogus (plan geboortezorg phase 1d, 19-11-2026). Concepts ZorgEpisode (Identificatienummer, BeginDatum, EindDatum, StatusZorgepisode, ZorgEpisodeNaam, ZorgEpisodeVerantwoordelijke, Toelichting), Identificatie van de zwangerschap and Coördinerend zorgverlener.">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	CLUSTER[at0000] matches {	-- Pregnancy episode
+		items cardinality matches {1..*; unordered} matches {
+			ELEMENT[at0001] occurrences matches {0..1} matches {	-- Pregnancy identifier
+				value matches {
+					DV_IDENTIFIER matches {*}
+				}
+			}
+			ELEMENT[at0002] occurrences matches {0..1} matches {	-- Episode identifier
+				value matches {
+					DV_IDENTIFIER matches {*}
+				}
+			}
+			ELEMENT[at0003] occurrences matches {0..1} matches {	-- Episode name
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
+			ELEMENT[at0004] occurrences matches {0..1} matches {	-- Start date
+				value matches {
+					DV_DATE_TIME matches {*}
+				}
+			}
+			ELEMENT[at0005] occurrences matches {0..1} matches {	-- End date
+				value matches {
+					DV_DATE_TIME matches {*}
+				}
+			}
+			ELEMENT[at0006] occurrences matches {0..1} matches {	-- Status
+				value matches {
+					DV_CODED_TEXT matches {
+						defining_code matches {
+							[local::
+							at0010, 	-- Planned
+							at0011, 	-- Waitlist
+							at0012, 	-- Active
+							at0013, 	-- On hold
+							at0014, 	-- Finished
+							at0015, 	-- Cancelled
+							at0016] 	-- Entered in error
+						}
+					}
+				}
+			}
+			allow_archetype CLUSTER[at0007] occurrences matches {0..1} matches {	-- Responsible care provider
+				include
+					archetype_id/value matches {/openEHR-EHR-CLUSTER\.individual_professional(-[a-zA-Z0-9_]+)*\.v0/}
+			}
+			allow_archetype CLUSTER[at0008] occurrences matches {0..1} matches {	-- Coordinating care provider
+				include
+					archetype_id/value matches {/openEHR-EHR-CLUSTER\.individual_professional(-[a-zA-Z0-9_]+)*\.v0/}
+			}
+			ELEMENT[at0009] occurrences matches {0..1} matches {	-- Comment
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
+		}
+	}
+
+ontology
+	terminologies_available = <"SNOMED-CT", ...>
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Pregnancy episode">
+					description = <"One pregnancy of a woman as an episode of care.">
+				>
+				["at0001"] = <
+					text = <"Pregnancy identifier">
+					description = <"The unique identifier of this pregnancy.">
+				>
+				["at0002"] = <
+					text = <"Episode identifier">
+					description = <"The identifier of the episode of care, issued by the organisation that keeps the record.">
+				>
+				["at0003"] = <
+					text = <"Episode name">
+					description = <"A name that characterises the episode for the care provider.">
+				>
+				["at0004"] = <
+					text = <"Start date">
+					description = <"The date that marks the start of the episode, in general the first contact about this pregnancy.">
+				>
+				["at0005"] = <
+					text = <"End date">
+					description = <"The date that marks the end of the episode, for example the end of the postnatal period.">
+				>
+				["at0006"] = <
+					text = <"Status">
+					description = <"The status of the episode.">
+				>
+				["at0007"] = <
+					text = <"Responsible care provider">
+					description = <"The care provider responsible for the episode in the record.">
+				>
+				["at0008"] = <
+					text = <"Coordinating care provider">
+					description = <"The care provider who is the first point of contact for this pregnancy and coordinates the care.">
+				>
+				["at0009"] = <
+					text = <"Comment">
+					description = <"Additional information about the episode that the care provider wants to see directly.">
+				>
+				["at0010"] = <
+					text = <"Planned">
+					description = <"The episode is planned but has not started.">
+				>
+				["at0011"] = <
+					text = <"Waitlist">
+					description = <"The episode is on a waiting list.">
+				>
+				["at0012"] = <
+					text = <"Active">
+					description = <"The episode is active.">
+				>
+				["at0013"] = <
+					text = <"On hold">
+					description = <"The episode is temporarily on hold.">
+				>
+				["at0014"] = <
+					text = <"Finished">
+					description = <"The episode has ended.">
+				>
+				["at0015"] = <
+					text = <"Cancelled">
+					description = <"The episode was cancelled before it started.">
+				>
+				["at0016"] = <
+					text = <"Entered in error">
+					description = <"The episode was recorded in error.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Zwangerschapsepisode">
+					description = <"Eén zwangerschap van een vrouw als zorgepisode.">
+				>
+				["at0001"] = <
+					text = <"Identificatie zwangerschap">
+					description = <"Het unieke nummer van deze zwangerschap.">
+				>
+				["at0002"] = <
+					text = <"Identificatienummer zorgepisode">
+					description = <"Het nummer van de zorgepisode, uitgegeven door de organisatie die het dossier bijhoudt.">
+				>
+				["at0003"] = <
+					text = <"Naam zorgepisode">
+					description = <"Een naam die de zorgepisode voor de zorgverlener kenmerkt.">
+				>
+				["at0004"] = <
+					text = <"Begindatum">
+					description = <"De datum die het begin van de zorgepisode markeert, in het algemeen het eerste contact over deze zwangerschap.">
+				>
+				["at0005"] = <
+					text = <"Einddatum">
+					description = <"De datum die het einde van de zorgepisode markeert, bijvoorbeeld het einde van de kraamperiode.">
+				>
+				["at0006"] = <
+					text = <"Status zorgepisode">
+					description = <"De status van de zorgepisode.">
+				>
+				["at0007"] = <
+					text = <"Verantwoordelijke zorgverlener">
+					description = <"De zorgverlener die verantwoordelijk is voor de zorgepisode in het dossier.">
+				>
+				["at0008"] = <
+					text = <"Coördinerend zorgverlener">
+					description = <"De zorgverlener die het eerste aanspreekpunt is voor deze zwangerschap en de zorg coördineert.">
+				>
+				["at0009"] = <
+					text = <"Toelichting">
+					description = <"Aanvullende informatie bij de zorgepisode die de zorgverlener direct in beeld wil hebben.">
+				>
+				["at0010"] = <
+					text = <"Gepland">
+					description = <"De zorgepisode is gepland maar nog niet begonnen.">
+				>
+				["at0011"] = <
+					text = <"Wachtlijst">
+					description = <"De zorgepisode staat op een wachtlijst.">
+				>
+				["at0012"] = <
+					text = <"Actief">
+					description = <"De zorgepisode is actief.">
+				>
+				["at0013"] = <
+					text = <"In de wacht">
+					description = <"De zorgepisode is tijdelijk onderbroken.">
+				>
+				["at0014"] = <
+					text = <"Afgesloten">
+					description = <"De zorgepisode is afgesloten.">
+				>
+				["at0015"] = <
+					text = <"Geannuleerd">
+					description = <"De zorgepisode is geannuleerd voordat zij begon.">
+				>
+				["at0016"] = <
+					text = <"Foutief vastgelegd">
+					description = <"De zorgepisode is per vergissing vastgelegd.">
+				>
+			>
+		>
+	>
+	term_bindings = <
+		["SNOMED-CT"] = <
+			items = <
+				["at0002"] = <[SNOMED-CT::396278008]>
+				["at0004"] = <[SNOMED-CT::413946009]>
+				["at0005"] = <[SNOMED-CT::413947000]>
+			>
+		>
+	>

@@ -1,0 +1,5820 @@
+archetype (adl_version=1.4; uid=a9395fe2-fa1f-5c19-9e4a-56f95aee4554)
+	openEHR-EHR-OBSERVATION.joint_arthroplasty.v0
+
+concept
+	[at0000]	-- Joint arthroplasty
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Operationele Data Catalogus (Claude)">
+				["organisation"] = <"ITCAdvies">
+			>
+			accreditation = <"Vastgesteld door Igor Schoonbrood op 2026-11-12">
+		>
+	>
+description
+	original_author = <
+		["name"] = <"Operationele Data Catalogus">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-10-12">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record the characteristics of placing or revising a hip, knee, ankle, shoulder, elbow, wrist or finger prosthesis, as required by the Dutch Arthroplasty Register (LROI).">
+			use = <"Next to the procedure (ACTION.procedure) and the implants (EVALUATION.device_summary): the characteristics that have no Dutch clinical information model (zib) and no published CKM archetype. Answers bound to the LROI code.">
+			keywords = <"LROI", "arthroplasty", "quality registry">
+			misuse = <"Not to be used for other joints than hip, knee, ankle, shoulder, elbow, wrist and thumb/finger without extending the value sets.">
+			copyright = <"© ITCAdvies">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Vastleggen van de kenmerken van het plaatsen of reviseren van een heup-, knie-, enkel-, schouder-, elleboog-, pols- of vingerprothese, zoals de LROI ze vraagt.">
+			use = <"Naast de verrichting (ACTION.procedure) en de implantaten (EVALUATION.device_summary): de kenmerken die geen zib en geen gepubliceerd CKM-archetype hebben. Antwoorden met een binding naar de code van de LROI.">
+			keywords = <"LROI", "gewrichtsprothese", "kwaliteitsregistratie">
+			misuse = <"Niet gebruiken voor andere gewrichten dan heup, knie, enkel, schouder, elleboog, pols en duim/vinger zonder de waardelijsten uit te breiden.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["references"] = <"LROI, woordenlijst v7.1-20260930 (meerkeuze.xlsx); de codes van de LROI staan als binding (terminologie LROI, code <labelset>-<waarde>).">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	OBSERVATION[at0000] matches {	-- Joint arthroplasty
+		data matches {
+			HISTORY[at0001] matches {	-- Event Series
+				events cardinality matches {1..*; unordered} matches {
+					EVENT[at0002] occurrences matches {0..*} matches {	-- Any point in time event
+						data matches {
+							ITEM_TREE[at0003] matches {	-- Tree
+								items cardinality matches {0..*; unordered} matches {
+								ELEMENT[at0004] occurrences matches {0..1} matches {	-- Joint
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0030,
+											at0031,
+											at0184,
+											at0185,
+											at0186,
+											at0440,
+											at0441]
+											}
+										}
+									}
+								}
+								ELEMENT[at0005] occurrences matches {0..1} matches {	-- Procedure type
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0032,
+											at0033]
+											}
+										}
+									}
+								}
+								ELEMENT[at0006] occurrences matches {0..1} matches {	-- Reoperation type
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0034,
+											at0035]
+											}
+										}
+									}
+								}
+								ELEMENT[at0007] occurrences matches {0..1} matches {	-- Prosthesis type
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0036,
+											at0037,
+											at0038,
+											at0039,
+											at0040,
+											at0041,
+											at0042,
+											at0043,
+											at0187,
+											at0188,
+											at0189,
+											at0190,
+											at0191,
+											at0192,
+											at0193,
+											at0194,
+											at0195,
+											at0196,
+											at0197,
+											at0442,
+											at0443,
+											at0444,
+											at0445,
+											at0446]
+											}
+										}
+									}
+								}
+								ELEMENT[at0008] occurrences matches {0..1} matches {	-- Unicondylar side
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0044,
+											at0045]
+											}
+										}
+									}
+								}
+								ELEMENT[at0009] occurrences matches {0..1} matches {	-- Patella component placed
+									value matches {
+										DV_BOOLEAN matches {
+											value matches {True, False}
+										}
+									}
+								}
+								ELEMENT[at0010] occurrences matches {0..*} matches {	-- Location of osteoarthritis
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0046,
+											at0047,
+											at0048,
+											at0049]
+											}
+										}
+									}
+								}
+								ELEMENT[at0011] occurrences matches {0..*} matches {	-- Reason for revision
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0050,
+											at0051,
+											at0052,
+											at0053,
+											at0054,
+											at0055,
+											at0056,
+											at0057,
+											at0058,
+											at0059,
+											at0060,
+											at0061,
+											at0062,
+											at0063,
+											at0064,
+											at0065,
+											at0066,
+											at0067,
+											at0068,
+											at0069,
+											at0070,
+											at0071,
+											at0072,
+											at0073,
+											at0074,
+											at0075,
+											at0198,
+											at0199,
+											at0200,
+											at0201,
+											at0202,
+											at0203,
+											at0204,
+											at0205,
+											at0206,
+											at0207,
+											at0208,
+											at0209,
+											at0210,
+											at0211,
+											at0212,
+											at0213,
+											at0214,
+											at0215,
+											at0216,
+											at0217,
+											at0218,
+											at0219,
+											at0220,
+											at0221,
+											at0222,
+											at0223,
+											at0224,
+											at0225,
+											at0226,
+											at0227,
+											at0228,
+											at0229,
+											at0230,
+											at0231,
+											at0232,
+											at0233,
+											at0234,
+											at0235,
+											at0236,
+											at0237,
+											at0238,
+											at0447,
+											at0448,
+											at0449,
+											at0450,
+											at0451,
+											at0452,
+											at0453,
+											at0454,
+											at0455,
+											at0456,
+											at0457,
+											at0458,
+											at0459,
+											at0460,
+											at0461,
+											at0462,
+											at0463,
+											at0464,
+											at0465,
+											at0466,
+											at0467,
+											at0468,
+											at0469,
+											at0470,
+											at0471,
+											at0472]
+											}
+										}
+									}
+								}
+								ELEMENT[at0012] occurrences matches {0..*} matches {	-- Reason for reoperation
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0076,
+											at0077,
+											at0078,
+											at0079]
+											}
+										}
+									}
+								}
+								ELEMENT[at0013] occurrences matches {0..1} matches {	-- Revision type
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0080,
+											at0081,
+											at0082,
+											at0083,
+											at0084,
+											at0085,
+											at0086,
+											at0087,
+											at0239,
+											at0240,
+											at0241,
+											at0242,
+											at0243,
+											at0244,
+											at0245,
+											at0246]
+											}
+										}
+									}
+								}
+								ELEMENT[at0014] occurrences matches {0..1} matches {	-- Total instead of partial revision
+									value matches {
+										DV_BOOLEAN matches {
+											value matches {True, False}
+										}
+									}
+								}
+								ELEMENT[at0015] occurrences matches {0..1} matches {	-- Conversion to total prosthesis
+									value matches {
+										DV_BOOLEAN matches {
+											value matches {True, False}
+										}
+									}
+								}
+								ELEMENT[at0016] occurrences matches {0..*} matches {	-- Revised components
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0088,
+											at0089,
+											at0090,
+											at0091,
+											at0092,
+											at0093,
+											at0094,
+											at0095,
+											at0247,
+											at0248,
+											at0249,
+											at0250,
+											at0251,
+											at0252,
+											at0253,
+											at0254,
+											at0255,
+											at0256,
+											at0257,
+											at0473,
+											at0474,
+											at0475,
+											at0476,
+											at0477,
+											at0478]
+											}
+										}
+									}
+								}
+								ELEMENT[at0017] occurrences matches {0..1} matches {	-- Amputation
+									value matches {
+										DV_BOOLEAN matches {
+											value matches {True, False}
+										}
+									}
+								}
+								ELEMENT[at0018] occurrences matches {0..1} matches {	-- Unicompartmental prosthesis added
+									value matches {
+										DV_BOOLEAN matches {
+											value matches {True, False}
+										}
+									}
+								}
+								ELEMENT[at0019] occurrences matches {0..1} matches {	-- Approach
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0096,
+											at0097,
+											at0098,
+											at0099,
+											at0100,
+											at0101,
+											at0102,
+											at0258,
+											at0259,
+											at0260,
+											at0261,
+											at0262,
+											at0263,
+											at0264,
+											at0265,
+											at0266,
+											at0267,
+											at0268,
+											at0269,
+											at0270,
+											at0271,
+											at0272,
+											at0479,
+											at0480,
+											at0481,
+											at0482,
+											at0483,
+											at0484,
+											at0485,
+											at0486]
+											}
+										}
+									}
+								}
+								ELEMENT[at0020] occurrences matches {0..*} matches {	-- Additional procedures
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0103,
+											at0104,
+											at0105,
+											at0106,
+											at0273,
+											at0274,
+											at0275,
+											at0276,
+											at0277,
+											at0278,
+											at0279,
+											at0280,
+											at0281,
+											at0487,
+											at0488,
+											at0489,
+											at0490]
+											}
+										}
+									}
+								}
+								ELEMENT[at0021] occurrences matches {0..1} matches {	-- Surgical tourniquet
+									value matches {
+										DV_BOOLEAN matches {
+											value matches {True, False}
+										}
+									}
+								}
+								ELEMENT[at0022] occurrences matches {0..*} matches {	-- Technology used
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0107,
+											at0108,
+											at0109,
+											at0110,
+											at0111,
+											at0112,
+											at0113]
+											}
+										}
+									}
+								}
+								ELEMENT[at0023] occurrences matches {0..1} matches {	-- Robot type
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0114,
+											at0115]
+											}
+										}
+									}
+								}
+								ELEMENT[at0024] occurrences matches {0..1} matches {	-- Bone graft
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0116,
+											at0117,
+											at0118,
+											at0119,
+											at0282,
+											at0283,
+											at0284,
+											at0285,
+											at0286,
+											at0287,
+											at0288]
+											}
+										}
+									}
+								}
+								ELEMENT[at0025] occurrences matches {0..*} matches {	-- Previous operations
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0120,
+											at0121,
+											at0122,
+											at0123,
+											at0124,
+											at0125,
+											at0126,
+											at0127,
+											at0128,
+											at0129,
+											at0130,
+											at0131,
+											at0132,
+											at0133,
+											at0134,
+											at0135,
+											at0289,
+											at0290,
+											at0291,
+											at0292,
+											at0293,
+											at0294,
+											at0295,
+											at0296,
+											at0297,
+											at0298,
+											at0299,
+											at0300,
+											at0301,
+											at0302,
+											at0303,
+											at0304,
+											at0305,
+											at0306,
+											at0307,
+											at0308,
+											at0309,
+											at0310,
+											at0311,
+											at0312,
+											at0313,
+											at0314,
+											at0315,
+											at0316,
+											at0317,
+											at0318,
+											at0319,
+											at0320,
+											at0321,
+											at0322,
+											at0323,
+											at0324,
+											at0491,
+											at0492,
+											at0493,
+											at0494,
+											at0495,
+											at0496,
+											at0497,
+											at0498,
+											at0499,
+											at0500,
+											at0501,
+											at0502,
+											at0503,
+											at0504,
+											at0505,
+											at0506,
+											at0507]
+											}
+										}
+									}
+								}
+								ELEMENT[at0026] occurrences matches {0..1} matches {	-- Fixation
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0136,
+											at0137,
+											at0138,
+											at0325,
+											at0326]
+											}
+										}
+									}
+								}
+								ELEMENT[at0027] occurrences matches {0..*} matches {	-- Cementing technique
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0139,
+											at0140,
+											at0141,
+											at0142,
+											at0327,
+											at0328,
+											at0329,
+											at0330,
+											at0331,
+											at0332,
+											at0333,
+											at0334,
+											at0335]
+											}
+										}
+									}
+								}
+								ELEMENT[at0028] occurrences matches {0..*} matches {	-- Cemented components
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0143,
+											at0144,
+											at0336,
+											at0337,
+											at0338,
+											at0339,
+											at0340,
+											at0508,
+											at0509,
+											at0510,
+											at0511,
+											at0512,
+											at0145,
+											at0146,
+											at0147,
+											at0148,
+											at0149]
+											}
+										}
+									}
+								}
+								ELEMENT[at0029] occurrences matches {0..1} matches {	-- Comment
+									value matches {
+										DV_TEXT matches {*}
+									}
+								}
+								ELEMENT[at0150] occurrences matches {0..1} matches {	-- Ligament reconstruction
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0341,
+											at0342,
+											at0343]
+											}
+										}
+									}
+								}
+								ELEMENT[at0151] occurrences matches {0..1} matches {	-- Soft tissue normal
+									value matches {
+										DV_BOOLEAN matches {
+											value matches {True, False}
+										}
+									}
+								}
+								ELEMENT[at0152] occurrences matches {0..1} matches {	-- Arthrodesis performed
+									value matches {
+										DV_BOOLEAN matches {
+											value matches {True, False}
+										}
+									}
+								}
+								ELEMENT[at0153] occurrences matches {0..1} matches {	-- Lavage performed
+									value matches {
+										DV_BOOLEAN matches {
+											value matches {True, False}
+										}
+									}
+								}
+								ELEMENT[at0154] occurrences matches {0..1} matches {	-- Use of blood thinners
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0344,
+											at0345,
+											at0346]
+											}
+										}
+									}
+								}
+								ELEMENT[at0155] occurrences matches {0..1} matches {	-- Handedness
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0347,
+											at0348,
+											at0349]
+											}
+										}
+									}
+								}
+								ELEMENT[at0156] occurrences matches {0..1} matches {	-- Walch classification
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0350,
+											at0351,
+											at0352,
+											at0353,
+											at0354,
+											at0355,
+											at0356,
+											at0357]
+											}
+										}
+									}
+								}
+								ELEMENT[at0157] occurrences matches {0..1} matches {	-- Measured anteversion
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0358,
+											at0359]
+											}
+										}
+									}
+								}
+								ELEMENT[at0158] occurrences matches {0..1} matches {	-- Measured retroversion
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0360,
+											at0361,
+											at0362,
+											at0363,
+											at0364]
+											}
+										}
+									}
+								}
+								ELEMENT[at0159] occurrences matches {0..1} matches {	-- Measured superior inclination
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0365,
+											at0366,
+											at0367,
+											at0368]
+											}
+										}
+									}
+								}
+								ELEMENT[at0160] occurrences matches {0..1} matches {	-- Measured inferior inclination
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0369,
+											at0370,
+											at0371]
+											}
+										}
+									}
+								}
+								ELEMENT[at0161] occurrences matches {0..1} matches {	-- Imaging for version
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0372,
+											at0373,
+											at0374]
+											}
+										}
+									}
+								}
+								ELEMENT[at0162] occurrences matches {0..1} matches {	-- Imaging for inclination
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0375,
+											at0376,
+											at0377]
+											}
+										}
+									}
+								}
+								ELEMENT[at0163] occurrences matches {0..1} matches {	-- Tissue cultures obtained
+									value matches {
+										DV_BOOLEAN matches {
+											value matches {True, False}
+										}
+									}
+								}
+								ELEMENT[at0164] occurrences matches {0..1} matches {	-- Revised prosthesis
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0378,
+											at0379,
+											at0380]
+											}
+										}
+									}
+								}
+								ELEMENT[at0165] occurrences matches {0..1} matches {	-- Conversion from hemi to total prosthesis
+									value matches {
+										DV_BOOLEAN matches {
+											value matches {True, False}
+										}
+									}
+								}
+								ELEMENT[at0166] occurrences matches {0..1} matches {	-- Conversion from total to hemi prosthesis
+									value matches {
+										DV_BOOLEAN matches {
+											value matches {True, False}
+										}
+									}
+								}
+								ELEMENT[at0167] occurrences matches {0..*} matches {	-- Skin preparation
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0381,
+											at0382,
+											at0383,
+											at0384]
+											}
+										}
+									}
+								}
+								ELEMENT[at0168] occurrences matches {0..*} matches {	-- Type of bone graft
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0385,
+											at0386,
+											at0387,
+											at0388,
+											at0389,
+											at0390]
+											}
+										}
+									}
+								}
+								ELEMENT[at0169] occurrences matches {0..*} matches {	-- Joint approach
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0391,
+											at0392,
+											at0393,
+											at0394,
+											at0395,
+											at0396]
+											}
+										}
+									}
+								}
+								ELEMENT[at0170] occurrences matches {0..*} matches {	-- Reconstruction
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0397,
+											at0398,
+											at0399]
+											}
+										}
+									}
+								}
+								ELEMENT[at0171] occurrences matches {0..1} matches {	-- Humeral component retroversion
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0400,
+											at0401,
+											at0402,
+											at0403,
+											at0404]
+											}
+										}
+									}
+								}
+								ELEMENT[at0172] occurrences matches {0..1} matches {	-- Glenoid treatment
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0405,
+											at0406,
+											at0407]
+											}
+										}
+									}
+								}
+								ELEMENT[at0173] occurrences matches {0..*} matches {	-- Additional findings
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0408,
+											at0409,
+											at0410]
+											}
+										}
+									}
+								}
+								ELEMENT[at0174] occurrences matches {0..1} matches {	-- Seebauer classification
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0411,
+											at0412,
+											at0413,
+											at0414,
+											at0415,
+											at0416,
+											at0417,
+											at0418]
+											}
+										}
+									}
+								}
+								ELEMENT[at0175] occurrences matches {0..*} matches {	-- Bone graft glenoid
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0419,
+											at0420,
+											at0421,
+											at0422,
+											at0423,
+											at0424]
+											}
+										}
+									}
+								}
+								ELEMENT[at0176] occurrences matches {0..*} matches {	-- Bone graft humerus
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0425,
+											at0426,
+											at0427,
+											at0428]
+											}
+										}
+									}
+								}
+								ELEMENT[at0177] occurrences matches {0..*} matches {	-- Soft tissue insufficiency
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0429,
+											at0430,
+											at0431,
+											at0432,
+											at0433]
+											}
+										}
+									}
+								}
+								ELEMENT[at0178] occurrences matches {0..1} matches {	-- Radial head component placed
+									value matches {
+										DV_BOOLEAN matches {
+											value matches {True, False}
+										}
+									}
+								}
+								ELEMENT[at0179] occurrences matches {0..1} matches {	-- Prosthesis linked
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0434,
+											at0435]
+											}
+										}
+									}
+								}
+								ELEMENT[at0180] occurrences matches {0..1} matches {	-- Radial head resection
+									value matches {
+										DV_BOOLEAN matches {
+											value matches {True, False}
+										}
+									}
+								}
+								ELEMENT[at0181] occurrences matches {0..1} matches {	-- Polyethylene exchanged
+									value matches {
+										DV_BOOLEAN matches {
+											value matches {True, False}
+										}
+									}
+								}
+								ELEMENT[at0182] occurrences matches {0..1} matches {	-- New linking
+									value matches {
+										DV_BOOLEAN matches {
+											value matches {True, False}
+										}
+									}
+								}
+								ELEMENT[at0183] occurrences matches {0..1} matches {	-- Anterior flange used
+									value matches {
+										DV_BOOLEAN matches {
+											value matches {True, False}
+										}
+									}
+								}
+								ELEMENT[at0436] occurrences matches {0..1} matches {	-- Removal of prosthesis
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0513,
+											at0514,
+											at0515]
+											}
+										}
+									}
+								}
+								ELEMENT[at0437] occurrences matches {0..1} matches {	-- Soft tissue stabilisation
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0516,
+											at0517,
+											at0518,
+											at0519,
+											at0520,
+											at0521,
+											at0522,
+											at0523,
+											at0524]
+											}
+										}
+									}
+								}
+								ELEMENT[at0438] occurrences matches {0..1} matches {	-- Location of prosthesis
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0525,
+											at0526,
+											at0527,
+											at0528]
+											}
+										}
+									}
+								}
+								ELEMENT[at0439] occurrences matches {0..1} matches {	-- Position of prosthesis
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+											[local::
+											at0529,
+											at0530,
+											at0531,
+											at0532,
+											at0533]
+											}
+										}
+									}
+								}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	terminologies_available = <"LROI", ...>
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Joint arthroplasty">
+					description = <"To record the characteristics of placing or revising a hip, knee, ankle, shoulder, elbow, wrist or finger prosthesis, as required by the Dutch Arthroplasty Register (LROI).">
+				>
+				["at0001"] = <
+					text = <"Event Series">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Any point in time event">
+					description = <"The time of recording.">
+				>
+				["at0003"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Joint">
+					description = <"The joint of the prosthesis.">
+				>
+				["at0005"] = <
+					text = <"Procedure type">
+					description = <"Primary placement, or revision or reoperation.">
+				>
+				["at0006"] = <
+					text = <"Reoperation type">
+					description = <"Revision (exchange of components) or reoperation without exchange of components.">
+				>
+				["at0007"] = <
+					text = <"Prosthesis type">
+					description = <"The type of prosthesis in a primary procedure.">
+				>
+				["at0008"] = <
+					text = <"Unicondylar side">
+					description = <"For a unicondylar knee prosthesis: medial or lateral.">
+				>
+				["at0009"] = <
+					text = <"Patella component placed">
+					description = <"Whether a patella component was placed or added.">
+				>
+				["at0010"] = <
+					text = <"Location of osteoarthritis">
+					description = <"Where in the knee the osteoarthritis is.">
+				>
+				["at0011"] = <
+					text = <"Reason for revision">
+					description = <"The reason(s) for the revision.">
+				>
+				["at0012"] = <
+					text = <"Reason for reoperation">
+					description = <"The reason(s) for the reoperation without exchange of components.">
+				>
+				["at0013"] = <
+					text = <"Revision type">
+					description = <"Total or partial revision, removal (Girdlestone or spacer) or other.">
+				>
+				["at0014"] = <
+					text = <"Total instead of partial revision">
+					description = <"Total instead of partial revision because components were not available.">
+				>
+				["at0015"] = <
+					text = <"Conversion to total prosthesis">
+					description = <"Conversion to a total hip, knee or elbow prosthesis.">
+				>
+				["at0016"] = <
+					text = <"Revised components">
+					description = <"In a partial revision: the revised components.">
+				>
+				["at0017"] = <
+					text = <"Amputation">
+					description = <"Removal of the prosthesis by amputation.">
+				>
+				["at0018"] = <
+					text = <"Unicompartmental prosthesis added">
+					description = <"An additional unicompartmental prosthesis added.">
+				>
+				["at0019"] = <
+					text = <"Approach">
+					description = <"The surgical approach to the joint.">
+				>
+				["at0020"] = <
+					text = <"Additional procedures">
+					description = <"Procedures during the same operation.">
+				>
+				["at0021"] = <
+					text = <"Surgical tourniquet">
+					description = <"Whether the procedure was at any time performed with a tourniquet.">
+				>
+				["at0022"] = <
+					text = <"Technology used">
+					description = <"The technology used (PSI, navigation, fluoroscopy, robot).">
+				>
+				["at0023"] = <
+					text = <"Robot type">
+					description = <"With robotic assistance: image based or non-image based.">
+				>
+				["at0024"] = <
+					text = <"Bone graft">
+					description = <"Whether bone graft was used, and which.">
+				>
+				["at0025"] = <
+					text = <"Previous operations">
+					description = <"Previous operations on the same joint.">
+				>
+				["at0026"] = <
+					text = <"Fixation">
+					description = <"Cementless, hybrid or cemented.">
+				>
+				["at0027"] = <
+					text = <"Cementing technique">
+					description = <"The cementing techniques used.">
+				>
+				["at0028"] = <
+					text = <"Cemented components">
+					description = <"With hybrid fixation: the cemented components.">
+				>
+				["at0029"] = <
+					text = <"Comment">
+					description = <"A comment, for example with an answer \"other, specify\".">
+				>
+				["at0030"] = <
+					text = <"Hip">
+					description = <"Hip">
+				>
+				["at0031"] = <
+					text = <"Knee">
+					description = <"Knee">
+				>
+				["at0032"] = <
+					text = <"Primary">
+					description = <"Primary">
+				>
+				["at0033"] = <
+					text = <"Revision or reoperation">
+					description = <"Revision or reoperation">
+				>
+				["at0034"] = <
+					text = <"Revision surgery">
+					description = <"Revision surgery">
+				>
+				["at0035"] = <
+					text = <"Reoperation without component exchange (open or arthroscopic procedure)">
+					description = <"Reoperation without component exchange (open or arthroscopic procedure)">
+				>
+				["at0036"] = <
+					text = <"Total hip prosthesis (THP)">
+					description = <"Total hip prosthesis (THP)">
+				>
+				["at0037"] = <
+					text = <"Hemi-prosthesis (KHP)">
+					description = <"Hemi-prosthesis (KHP)">
+				>
+				["at0038"] = <
+					text = <"Resurfacing prosthesis">
+					description = <"Resurfacing prosthesis">
+				>
+				["at0039"] = <
+					text = <"Other prosthesis type, specify (hip)">
+					description = <"Other prosthesis type, specify (hip)">
+				>
+				["at0040"] = <
+					text = <"Unicondylar knee prosthesis">
+					description = <"Unicondylar knee prosthesis">
+				>
+				["at0041"] = <
+					text = <"Total knee prosthesis">
+					description = <"Total knee prosthesis">
+				>
+				["at0042"] = <
+					text = <"Patellofemoral knee prosthesis">
+					description = <"Patellofemoral knee prosthesis">
+				>
+				["at0043"] = <
+					text = <"Other prosthesis type, specify (knee)">
+					description = <"Other prosthesis type, specify (knee)">
+				>
+				["at0044"] = <
+					text = <"Medial">
+					description = <"Medial">
+				>
+				["at0045"] = <
+					text = <"Lateral">
+					description = <"Lateral">
+				>
+				["at0046"] = <
+					text = <"Location osteoarthritis medial">
+					description = <"Location osteoarthritis medial">
+				>
+				["at0047"] = <
+					text = <"Location osteoarthritis lateral">
+					description = <"Location osteoarthritis lateral">
+				>
+				["at0048"] = <
+					text = <"Location osteoarthritis patellofemoral">
+					description = <"Location osteoarthritis patellofemoral">
+				>
+				["at0049"] = <
+					text = <"Location osteoarthritis diffuse">
+					description = <"Location osteoarthritis diffuse">
+				>
+				["at0050"] = <
+					text = <"Infection (hip)">
+					description = <"Infection (hip)">
+				>
+				["at0051"] = <
+					text = <"Wear cup/liner">
+					description = <"Wear cup/liner">
+				>
+				["at0052"] = <
+					text = <"Periprosthetic fracture (hip)">
+					description = <"Periprosthetic fracture (hip)">
+				>
+				["at0053"] = <
+					text = <"Malposition or malalignment (hip)">
+					description = <"Malposition or malalignment (hip)">
+				>
+				["at0054"] = <
+					text = <"Dislocation">
+					description = <"Dislocation">
+				>
+				["at0055"] = <
+					text = <"Peri-articulaire ossificatie">
+					description = <"Peri-articulaire ossificatie">
+				>
+				["at0056"] = <
+					text = <"Loosening acetabular component">
+					description = <"Loosening acetabular component">
+				>
+				["at0057"] = <
+					text = <"Loosening femoral component (hip)">
+					description = <"Loosening femoral component (hip)">
+				>
+				["at0058"] = <
+					text = <"Symptomatic MoM bearing">
+					description = <"Symptomatic MoM bearing">
+				>
+				["at0059"] = <
+					text = <"Status after hip prosthesis removal (Girdlestone)">
+					description = <"Status after hip prosthesis removal (Girdlestone)">
+				>
+				["at0060"] = <
+					text = <"Other reason revision (hip)">
+					description = <"Other reason revision (hip)">
+				>
+				["at0061"] = <
+					text = <"Infection (knee)">
+					description = <"Infection (knee)">
+				>
+				["at0062"] = <
+					text = <"Patella dislocation">
+					description = <"Patella dislocation">
+				>
+				["at0063"] = <
+					text = <"Dislocation bearing">
+					description = <"Dislocation bearing">
+				>
+				["at0064"] = <
+					text = <"Wear insert">
+					description = <"Wear insert">
+				>
+				["at0065"] = <
+					text = <"Periprosthetic fracture (knee)">
+					description = <"Periprosthetic fracture (knee)">
+				>
+				["at0066"] = <
+					text = <"Malposition or malalignment (knee)">
+					description = <"Malposition or malalignment (knee)">
+				>
+				["at0067"] = <
+					text = <"Instability or displacement">
+					description = <"Instability or displacement">
+				>
+				["at0068"] = <
+					text = <"Arthrofibrosis">
+					description = <"Arthrofibrosis">
+				>
+				["at0069"] = <
+					text = <"Loosening femoral component (knee)">
+					description = <"Loosening femoral component (knee)">
+				>
+				["at0070"] = <
+					text = <"Loosening tibia component">
+					description = <"Loosening tibia component">
+				>
+				["at0071"] = <
+					text = <"Loosening of patellar component">
+					description = <"Loosening of patellar component">
+				>
+				["at0072"] = <
+					text = <"Progression of osteoarthritis (partial knee prosthesis)">
+					description = <"Progression of osteoarthritis (partial knee prosthesis)">
+				>
+				["at0073"] = <
+					text = <"Status after removal of knee prosthesis">
+					description = <"Status after removal of knee prosthesis">
+				>
+				["at0074"] = <
+					text = <"Pain">
+					description = <"Pain">
+				>
+				["at0075"] = <
+					text = <"Other reason revision (knee)">
+					description = <"Other reason revision (knee)">
+				>
+				["at0076"] = <
+					text = <"Infection">
+					description = <"Infection">
+				>
+				["at0077"] = <
+					text = <"Dislocation/instability">
+					description = <"Dislocation/instability">
+				>
+				["at0078"] = <
+					text = <"Periprosthetic fracture">
+					description = <"Periprosthetic fracture">
+				>
+				["at0079"] = <
+					text = <"Other reason reoperation">
+					description = <"Other reason reoperation">
+				>
+				["at0080"] = <
+					text = <"Partial revision (hip)">
+					description = <"Partial revision (hip)">
+				>
+				["at0081"] = <
+					text = <"Total system revision (hip)">
+					description = <"Total system revision (hip)">
+				>
+				["at0082"] = <
+					text = <"Removal of prosthesis (with potential placement spacer)">
+					description = <"Removal of prosthesis (with potential placement spacer)">
+				>
+				["at0083"] = <
+					text = <"Other revision type, specify (hip)">
+					description = <"Other revision type, specify (hip)">
+				>
+				["at0084"] = <
+					text = <"Partial revision (knee)">
+					description = <"Partial revision (knee)">
+				>
+				["at0085"] = <
+					text = <"Total system revision (knee)">
+					description = <"Total system revision (knee)">
+				>
+				["at0086"] = <
+					text = <"Removal of prosthesis (with possibly placement spacer)">
+					description = <"Removal of prosthesis (with possibly placement spacer)">
+				>
+				["at0087"] = <
+					text = <"Other revision type, specify (knee)">
+					description = <"Other revision type, specify (knee)">
+				>
+				["at0088"] = <
+					text = <"Acetabular component revised">
+					description = <"Acetabular component revised">
+				>
+				["at0089"] = <
+					text = <"Inlay/bearing revised">
+					description = <"Inlay/bearing revised">
+				>
+				["at0090"] = <
+					text = <"Femoral head component revised">
+					description = <"Femoral head component revised">
+				>
+				["at0091"] = <
+					text = <"Femoral component revised (hip)">
+					description = <"Femoral component revised (hip)">
+				>
+				["at0092"] = <
+					text = <"Femoral component revised (knee)">
+					description = <"Femoral component revised (knee)">
+				>
+				["at0093"] = <
+					text = <"Tibial component revised">
+					description = <"Tibial component revised">
+				>
+				["at0094"] = <
+					text = <"Inlay component revised">
+					description = <"Inlay component revised">
+				>
+				["at0095"] = <
+					text = <"Patellar component revised">
+					description = <"Patellar component revised">
+				>
+				["at0096"] = <
+					text = <"Straight lateral">
+					description = <"Straight lateral">
+				>
+				["at0097"] = <
+					text = <"Posterolateral">
+					description = <"Posterolateral">
+				>
+				["at0098"] = <
+					text = <"Anterolateral">
+					description = <"Anterolateral">
+				>
+				["at0099"] = <
+					text = <"Anterior">
+					description = <"Anterior">
+				>
+				["at0100"] = <
+					text = <"Direct superior">
+					description = <"Direct superior">
+				>
+				["at0101"] = <
+					text = <"Superpath">
+					description = <"Superpath">
+				>
+				["at0102"] = <
+					text = <"Other approach, specify">
+					description = <"Other approach, specify">
+				>
+				["at0103"] = <
+					text = <"(Corrective) osteotomy performed">
+					description = <"(Corrective) osteotomy performed">
+				>
+				["at0104"] = <
+					text = <"Osteosynthesis performed">
+					description = <"Osteosynthesis performed">
+				>
+				["at0105"] = <
+					text = <"Patellectomy performed">
+					description = <"Patellectomy performed">
+				>
+				["at0106"] = <
+					text = <"Arthrodesis performed">
+					description = <"Arthrodesis performed">
+				>
+				["at0107"] = <
+					text = <"Patient Specific Instrumentation (PSI) (hip)">
+					description = <"Patient Specific Instrumentation (PSI) (hip)">
+				>
+				["at0108"] = <
+					text = <"Navigation (hip)">
+					description = <"Navigation (hip)">
+				>
+				["at0109"] = <
+					text = <"Screening">
+					description = <"Screening">
+				>
+				["at0110"] = <
+					text = <"Robot assistance (hip)">
+					description = <"Robot assistance (hip)">
+				>
+				["at0111"] = <
+					text = <"Patient Specific Instrumentation (PSI) (knee)">
+					description = <"Patient Specific Instrumentation (PSI) (knee)">
+				>
+				["at0112"] = <
+					text = <"Navigation (knee)">
+					description = <"Navigation (knee)">
+				>
+				["at0113"] = <
+					text = <"Robot assistance (knee)">
+					description = <"Robot assistance (knee)">
+				>
+				["at0114"] = <
+					text = <"Image based">
+					description = <"Image based">
+				>
+				["at0115"] = <
+					text = <"Non-image based">
+					description = <"Non-image based">
+				>
+				["at0116"] = <
+					text = <"No">
+					description = <"No">
+				>
+				["at0117"] = <
+					text = <"Yes, autograft">
+					description = <"Yes, autograft">
+				>
+				["at0118"] = <
+					text = <"Yes, allograft">
+					description = <"Yes, allograft">
+				>
+				["at0119"] = <
+					text = <"Yes, combination of auto- and allograft">
+					description = <"Yes, combination of auto- and allograft">
+				>
+				["at0120"] = <
+					text = <"None (hip)">
+					description = <"None (hip)">
+				>
+				["at0121"] = <
+					text = <"Osteosynthesis (hip)">
+					description = <"Osteosynthesis (hip)">
+				>
+				["at0122"] = <
+					text = <"Osteotomy (hip)">
+					description = <"Osteotomy (hip)">
+				>
+				["at0123"] = <
+					text = <"Arthrodesis">
+					description = <"Arthrodesis">
+				>
+				["at0124"] = <
+					text = <"Girdlestone">
+					description = <"Girdlestone">
+				>
+				["at0125"] = <
+					text = <"Arthroscopy">
+					description = <"Arthroscopy">
+				>
+				["at0126"] = <
+					text = <"Other previous operations (hip)">
+					description = <"Other previous operations (hip)">
+				>
+				["at0127"] = <
+					text = <"None (knee)">
+					description = <"None (knee)">
+				>
+				["at0128"] = <
+					text = <"Open Meniscectomy">
+					description = <"Open Meniscectomy">
+				>
+				["at0129"] = <
+					text = <"Osteotomy (knee)">
+					description = <"Osteotomy (knee)">
+				>
+				["at0130"] = <
+					text = <"ACL-Reconstruction">
+					description = <"ACL-Reconstruction">
+				>
+				["at0131"] = <
+					text = <"Osteosynthesis (knee)">
+					description = <"Osteosynthesis (knee)">
+				>
+				["at0132"] = <
+					text = <"Artroscopic meniscectomy/scopic synovectomy/arthroscopy">
+					description = <"Artroscopic meniscectomy/scopic synovectomy/arthroscopy">
+				>
+				["at0133"] = <
+					text = <"Patella realignment procedure">
+					description = <"Patella realignment procedure">
+				>
+				["at0134"] = <
+					text = <"Knee distraction">
+					description = <"Knee distraction">
+				>
+				["at0135"] = <
+					text = <"Other previous operations (knee)">
+					description = <"Other previous operations (knee)">
+				>
+				["at0136"] = <
+					text = <"Cementless">
+					description = <"Cementless">
+				>
+				["at0137"] = <
+					text = <"Hybrid">
+					description = <"Hybrid">
+				>
+				["at0138"] = <
+					text = <"Cemented">
+					description = <"Cemented">
+				>
+				["at0139"] = <
+					text = <"Lavage">
+					description = <"Lavage">
+				>
+				["at0140"] = <
+					text = <"Vacuum (mix)">
+					description = <"Vacuum (mix)">
+				>
+				["at0141"] = <
+					text = <"Pressurising">
+					description = <"Pressurising">
+				>
+				["at0142"] = <
+					text = <"Cement-in-cement">
+					description = <"Cement-in-cement">
+				>
+				["at0143"] = <
+					text = <"Acetabular component cemented">
+					description = <"Acetabular component cemented">
+				>
+				["at0144"] = <
+					text = <"Femoral component cemented (hip)">
+					description = <"Femoral component cemented (hip)">
+				>
+				["at0145"] = <
+					text = <"Femoral component cemented (knee)">
+					description = <"Femoral component cemented (knee)">
+				>
+				["at0146"] = <
+					text = <"Tibial component cemented">
+					description = <"Tibial component cemented">
+				>
+				["at0147"] = <
+					text = <"Femoral stem cemented">
+					description = <"Femoral stem cemented">
+				>
+				["at0148"] = <
+					text = <"Tibial stem cemented">
+					description = <"Tibial stem cemented">
+				>
+				["at0149"] = <
+					text = <"Patella component cemented">
+					description = <"Patella component cemented">
+				>
+				["at0150"] = <
+					text = <"Ligament reconstruction">
+					description = <"Whether a ligament reconstruction was performed, anatomical or non-anatomical (ankle).">
+				>
+				["at0151"] = <
+					text = <"Soft tissue normal">
+					description = <"Whether the soft tissue is normal (ankle).">
+				>
+				["at0152"] = <
+					text = <"Arthrodesis performed">
+					description = <"Whether an arthrodesis was performed in the revision (ankle).">
+				>
+				["at0153"] = <
+					text = <"Lavage performed">
+					description = <"Whether lavage was used when cementing (ankle).">
+				>
+				["at0154"] = <
+					text = <"Use of blood thinners">
+					description = <"Whether the patient uses blood thinners and whether they were continued (shoulder).">
+				>
+				["at0155"] = <
+					text = <"Handedness">
+					description = <"The handedness of the patient (shoulder and elbow).">
+				>
+				["at0156"] = <
+					text = <"Walch classification">
+					description = <"The Walch classification of the glenoid (shoulder).">
+				>
+				["at0157"] = <
+					text = <"Measured anteversion">
+					description = <"The measured anteversion (version by the Friedman method).">
+				>
+				["at0158"] = <
+					text = <"Measured retroversion">
+					description = <"The measured retroversion (version by the Friedman method).">
+				>
+				["at0159"] = <
+					text = <"Measured superior inclination">
+					description = <"The measured superior inclination (β angle).">
+				>
+				["at0160"] = <
+					text = <"Measured inferior inclination">
+					description = <"The measured inferior inclination (β angle).">
+				>
+				["at0161"] = <
+					text = <"Imaging for version">
+					description = <"The imaging used to measure the version.">
+				>
+				["at0162"] = <
+					text = <"Imaging for inclination">
+					description = <"The imaging used to measure the inclination.">
+				>
+				["at0163"] = <
+					text = <"Tissue cultures obtained">
+					description = <"Whether tissue cultures were obtained (shoulder).">
+				>
+				["at0164"] = <
+					text = <"Revised prosthesis">
+					description = <"The type of prosthesis that was revised (shoulder).">
+				>
+				["at0165"] = <
+					text = <"Conversion from hemi to total prosthesis">
+					description = <"Conversion from a hemi to a total shoulder prosthesis.">
+				>
+				["at0166"] = <
+					text = <"Conversion from total to hemi prosthesis">
+					description = <"Conversion from a total to a hemi shoulder prosthesis.">
+				>
+				["at0167"] = <
+					text = <"Skin preparation">
+					description = <"The skin preparation (shoulder).">
+				>
+				["at0168"] = <
+					text = <"Type of bone graft">
+					description = <"With bone graft: the type of bone graft (shoulder).">
+				>
+				["at0169"] = <
+					text = <"Joint approach">
+					description = <"The approach to the joint itself (shoulder).">
+				>
+				["at0170"] = <
+					text = <"Reconstruction">
+					description = <"The reconstruction of the rotator cuff or tendon transfer (shoulder).">
+				>
+				["at0171"] = <
+					text = <"Humeral component retroversion">
+					description = <"The positioning (retroversion) of the humeral component.">
+				>
+				["at0172"] = <
+					text = <"Glenoid treatment">
+					description = <"The treatment of the glenoid.">
+				>
+				["at0173"] = <
+					text = <"Additional findings">
+					description = <"Additional findings in the revision (shoulder).">
+				>
+				["at0174"] = <
+					text = <"Seebauer classification">
+					description = <"The Seebauer classification of bone loss (shoulder).">
+				>
+				["at0175"] = <
+					text = <"Bone graft glenoid">
+					description = <"With a bone defect of the glenoid: the type of bone graft.">
+				>
+				["at0176"] = <
+					text = <"Bone graft humerus">
+					description = <"With a bone defect of the humerus: the type of bone graft.">
+				>
+				["at0177"] = <
+					text = <"Soft tissue insufficiency">
+					description = <"With soft tissue insufficiency: which muscles (shoulder).">
+				>
+				["at0178"] = <
+					text = <"Radial head component placed">
+					description = <"Whether a radial head component was placed (elbow).">
+				>
+				["at0179"] = <
+					text = <"Prosthesis linked">
+					description = <"Whether the elbow prosthesis is linked.">
+				>
+				["at0180"] = <
+					text = <"Radial head resection">
+					description = <"Whether the radial head was resected in the revision (elbow).">
+				>
+				["at0181"] = <
+					text = <"Polyethylene exchanged">
+					description = <"Whether the polyethylene was exchanged in the revision (elbow).">
+				>
+				["at0182"] = <
+					text = <"New linking">
+					description = <"Whether a new linking was placed in the revision (elbow).">
+				>
+				["at0183"] = <
+					text = <"Anterior flange used">
+					description = <"Whether the anterior flange was used (elbow).">
+				>
+				["at0184"] = <
+					text = <"Ankle">
+					description = <"Ankle">
+				>
+				["at0185"] = <
+					text = <"Shoulder">
+					description = <"Shoulder">
+				>
+				["at0186"] = <
+					text = <"Elbow">
+					description = <"Elbow">
+				>
+				["at0187"] = <
+					text = <"Total ankle prosthesis">
+					description = <"Total ankle prosthesis">
+				>
+				["at0188"] = <
+					text = <"Other prosthesis type, specify (ankle)">
+					description = <"Other prosthesis type, specify (ankle)">
+				>
+				["at0189"] = <
+					text = <"Total shoulder prosthesis">
+					description = <"Total shoulder prosthesis">
+				>
+				["at0190"] = <
+					text = <"Reversed prosthesis">
+					description = <"Reversed prosthesis">
+				>
+				["at0191"] = <
+					text = <"Hemi-prosthesis">
+					description = <"Hemi-prosthesis">
+				>
+				["at0192"] = <
+					text = <"Other prosthesis type, specify (shoulder)">
+					description = <"Other prosthesis type, specify (shoulder)">
+				>
+				["at0193"] = <
+					text = <"Total elbow prosthesis">
+					description = <"Total elbow prosthesis">
+				>
+				["at0194"] = <
+					text = <"Radiocapitellar prosthesis">
+					description = <"Radiocapitellar prosthesis">
+				>
+				["at0195"] = <
+					text = <"Radial head prosthesis">
+					description = <"Radial head prosthesis">
+				>
+				["at0196"] = <
+					text = <"Distal hemi-humeral prosthesis">
+					description = <"Distal hemi-humeral prosthesis">
+				>
+				["at0197"] = <
+					text = <"Other prosthesis type, specify (elbow)">
+					description = <"Other prosthesis type, specify (elbow)">
+				>
+				["at0198"] = <
+					text = <"Infection (ankle)">
+					description = <"Infection (ankle)">
+				>
+				["at0199"] = <
+					text = <"Wear inlay">
+					description = <"Wear inlay">
+				>
+				["at0200"] = <
+					text = <"Periprosthetic fracture (ankle)">
+					description = <"Periprosthetic fracture (ankle)">
+				>
+				["at0201"] = <
+					text = <"Malalignment">
+					description = <"Malalignment">
+				>
+				["at0202"] = <
+					text = <"Malposition (ankle)">
+					description = <"Malposition (ankle)">
+				>
+				["at0203"] = <
+					text = <"Instability">
+					description = <"Instability">
+				>
+				["at0204"] = <
+					text = <"Loosening tibial component (ankle)">
+					description = <"Loosening tibial component (ankle)">
+				>
+				["at0205"] = <
+					text = <"Loosening talus component">
+					description = <"Loosening talus component">
+				>
+				["at0206"] = <
+					text = <"Arthrofibrosis (ankle)">
+					description = <"Arthrofibrosis (ankle)">
+				>
+				["at0207"] = <
+					text = <"Cyste formation">
+					description = <"Cyste formation">
+				>
+				["at0208"] = <
+					text = <"Status after removal of ankle prosthesis">
+					description = <"Status after removal of ankle prosthesis">
+				>
+				["at0209"] = <
+					text = <"Other reason for revision (ankle)">
+					description = <"Other reason for revision (ankle)">
+				>
+				["at0210"] = <
+					text = <"Infection (shoulder)">
+					description = <"Infection (shoulder)">
+				>
+				["at0211"] = <
+					text = <"Periprosthetic fracture (shoulder)">
+					description = <"Periprosthetic fracture (shoulder)">
+				>
+				["at0212"] = <
+					text = <"Malposition (shoulder)">
+					description = <"Malposition (shoulder)">
+				>
+				["at0213"] = <
+					text = <"Dislocation">
+					description = <"Dislocation">
+				>
+				["at0214"] = <
+					text = <"Subscapulatis failure">
+					description = <"Subscapulatis failure">
+				>
+				["at0215"] = <
+					text = <"Posterosuperior rotator cuff failure">
+					description = <"Posterosuperior rotator cuff failure">
+				>
+				["at0216"] = <
+					text = <"Loosening humeral component (shoulder)">
+					description = <"Loosening humeral component (shoulder)">
+				>
+				["at0217"] = <
+					text = <"Loosening glenoid component">
+					description = <"Loosening glenoid component">
+				>
+				["at0218"] = <
+					text = <"Progression of glenoid osteoarthritis">
+					description = <"Progression of glenoid osteoarthritis">
+				>
+				["at0219"] = <
+					text = <"Status after removal of shoulder prosthesis">
+					description = <"Status after removal of shoulder prosthesis">
+				>
+				["at0220"] = <
+					text = <"Other reason for revision (shoulder)">
+					description = <"Other reason for revision (shoulder)">
+				>
+				["at0221"] = <
+					text = <"Infection (elbow)">
+					description = <"Infection (elbow)">
+				>
+				["at0222"] = <
+					text = <"Wear polyethylene">
+					description = <"Wear polyethylene">
+				>
+				["at0223"] = <
+					text = <"Periprosthetic fracture humerus">
+					description = <"Periprosthetic fracture humerus">
+				>
+				["at0224"] = <
+					text = <"Periprosthetic fracture ulna">
+					description = <"Periprosthetic fracture ulna">
+				>
+				["at0225"] = <
+					text = <"Periprosthetic fracture radius">
+					description = <"Periprosthetic fracture radius">
+				>
+				["at0226"] = <
+					text = <"Malposition or malalignment humerus">
+					description = <"Malposition or malalignment humerus">
+				>
+				["at0227"] = <
+					text = <"Malposition or malalignment ulna">
+					description = <"Malposition or malalignment ulna">
+				>
+				["at0228"] = <
+					text = <"Malposition or malalignment radius">
+					description = <"Malposition or malalignment radius">
+				>
+				["at0229"] = <
+					text = <"Instability or displacement (elbow)">
+					description = <"Instability or displacement (elbow)">
+				>
+				["at0230"] = <
+					text = <"Metallosis">
+					description = <"Metallosis">
+				>
+				["at0231"] = <
+					text = <"Loosening humeral component (elbow)">
+					description = <"Loosening humeral component (elbow)">
+				>
+				["at0232"] = <
+					text = <"Loosening ulnar component">
+					description = <"Loosening ulnar component">
+				>
+				["at0233"] = <
+					text = <"Loosening radial component">
+					description = <"Loosening radial component">
+				>
+				["at0234"] = <
+					text = <"Dissociation prosthesis">
+					description = <"Dissociation prosthesis">
+				>
+				["at0235"] = <
+					text = <"Mechanical complication radial head prosthesis">
+					description = <"Mechanical complication radial head prosthesis">
+				>
+				["at0236"] = <
+					text = <"Progression osteoarthritis after previous partial arthroplasty">
+					description = <"Progression osteoarthritis after previous partial arthroplasty">
+				>
+				["at0237"] = <
+					text = <"Status after removal of Elbow prosthesis">
+					description = <"Status after removal of Elbow prosthesis">
+				>
+				["at0238"] = <
+					text = <"Other reason for revision (elbow)">
+					description = <"Other reason for revision (elbow)">
+				>
+				["at0239"] = <
+					text = <"Partial revision (ankle)">
+					description = <"Partial revision (ankle)">
+				>
+				["at0240"] = <
+					text = <"Total system revision (ankle)">
+					description = <"Total system revision (ankle)">
+				>
+				["at0241"] = <
+					text = <"Removal of prosthesis (with possibly placement spacer) (ankle)">
+					description = <"Removal of prosthesis (with possibly placement spacer) (ankle)">
+				>
+				["at0242"] = <
+					text = <"Other revision type, specify (ankle)">
+					description = <"Other revision type, specify (ankle)">
+				>
+				["at0243"] = <
+					text = <"Partial revision (shoulder)">
+					description = <"Partial revision (shoulder)">
+				>
+				["at0244"] = <
+					text = <"Total system revision (shoulder)">
+					description = <"Total system revision (shoulder)">
+				>
+				["at0245"] = <
+					text = <"Removal of prosthesis (with potential placement spacer) (shoulder)">
+					description = <"Removal of prosthesis (with potential placement spacer) (shoulder)">
+				>
+				["at0246"] = <
+					text = <"Other revision type, specify (shoulder)">
+					description = <"Other revision type, specify (shoulder)">
+				>
+				["at0247"] = <
+					text = <"Tibial component revised (ankle)">
+					description = <"Tibial component revised (ankle)">
+				>
+				["at0248"] = <
+					text = <"Talar component revised">
+					description = <"Talar component revised">
+				>
+				["at0249"] = <
+					text = <"Inlay revised (ankle)">
+					description = <"Inlay revised (ankle)">
+				>
+				["at0250"] = <
+					text = <"Humeral component revised (shoulder)">
+					description = <"Humeral component revised (shoulder)">
+				>
+				["at0251"] = <
+					text = <"Humeral head/humeral liner revised">
+					description = <"Humeral head/humeral liner revised">
+				>
+				["at0252"] = <
+					text = <"Glenoid cup/glenosphere revised">
+					description = <"Glenoid cup/glenosphere revised">
+				>
+				["at0253"] = <
+					text = <"Metaphysis/taper revised">
+					description = <"Metaphysis/taper revised">
+				>
+				["at0254"] = <
+					text = <"Glenoid liner/baseplate revised">
+					description = <"Glenoid liner/baseplate revised">
+				>
+				["at0255"] = <
+					text = <"Humeral component revised (elbow)">
+					description = <"Humeral component revised (elbow)">
+				>
+				["at0256"] = <
+					text = <"Ulnar component revised">
+					description = <"Ulnar component revised">
+				>
+				["at0257"] = <
+					text = <"Radial component revised">
+					description = <"Radial component revised">
+				>
+				["at0258"] = <
+					text = <"Anterior (ankle)">
+					description = <"Anterior (ankle)">
+				>
+				["at0259"] = <
+					text = <"Lateral">
+					description = <"Lateral">
+				>
+				["at0260"] = <
+					text = <"Other approach, specify (ankle)">
+					description = <"Other approach, specify (ankle)">
+				>
+				["at0261"] = <
+					text = <"Deltopectoral">
+					description = <"Deltopectoral">
+				>
+				["at0262"] = <
+					text = <"Anterosuperior / superolateral">
+					description = <"Anterosuperior / superolateral">
+				>
+				["at0263"] = <
+					text = <"Extended deltopectoral">
+					description = <"Extended deltopectoral">
+				>
+				["at0264"] = <
+					text = <"Other approach, specify (shoulder)">
+					description = <"Other approach, specify (shoulder)">
+				>
+				["at0265"] = <
+					text = <"Posterior, Triceps-on">
+					description = <"Posterior, Triceps-on">
+				>
+				["at0266"] = <
+					text = <"Posterior, Triceps-split">
+					description = <"Posterior, Triceps-split">
+				>
+				["at0267"] = <
+					text = <"Posterior, Triceps-flap">
+					description = <"Posterior, Triceps-flap">
+				>
+				["at0268"] = <
+					text = <"Posterior, Osteotomy olecranon">
+					description = <"Posterior, Osteotomy olecranon">
+				>
+				["at0269"] = <
+					text = <"Posterolateral (Kocher)">
+					description = <"Posterolateral (Kocher)">
+				>
+				["at0270"] = <
+					text = <"Extensor split (Kaplan)">
+					description = <"Extensor split (Kaplan)">
+				>
+				["at0271"] = <
+					text = <"Posterior (Diamond pop-up)">
+					description = <"Posterior (Diamond pop-up)">
+				>
+				["at0272"] = <
+					text = <"Other approach, specify (elbow)">
+					description = <"Other approach, specify (elbow)">
+				>
+				["at0273"] = <
+					text = <"Medial malleolar osteotomy performed">
+					description = <"Medial malleolar osteotomy performed">
+				>
+				["at0274"] = <
+					text = <"Achilles tendon lengthening performed">
+					description = <"Achilles tendon lengthening performed">
+				>
+				["at0275"] = <
+					text = <"LCL refixation">
+					description = <"LCL refixation">
+				>
+				["at0276"] = <
+					text = <"MCL refixation">
+					description = <"MCL refixation">
+				>
+				["at0277"] = <
+					text = <"Ulnar nerve release">
+					description = <"Ulnar nerve release">
+				>
+				["at0278"] = <
+					text = <"Ulnar nerve transposition">
+					description = <"Ulnar nerve transposition">
+				>
+				["at0279"] = <
+					text = <"Osteotomy humerus performed">
+					description = <"Osteotomy humerus performed">
+				>
+				["at0280"] = <
+					text = <"Osteotomy ulna performed">
+					description = <"Osteotomy ulna performed">
+				>
+				["at0281"] = <
+					text = <"Osteotomy radius performed">
+					description = <"Osteotomy radius performed">
+				>
+				["at0282"] = <
+					text = <"No (elbow)">
+					description = <"No (elbow)">
+				>
+				["at0283"] = <
+					text = <"Yes, autograft (elbow)">
+					description = <"Yes, autograft (elbow)">
+				>
+				["at0284"] = <
+					text = <"Yes, allograft (elbow)">
+					description = <"Yes, allograft (elbow)">
+				>
+				["at0285"] = <
+					text = <"Yes, combination of auto- and allograft (elbow)">
+					description = <"Yes, combination of auto- and allograft (elbow)">
+				>
+				["at0286"] = <
+					text = <"Yes, anterior flange">
+					description = <"Yes, anterior flange">
+				>
+				["at0287"] = <
+					text = <"Yes, bone impaction humeral revision">
+					description = <"Yes, bone impaction humeral revision">
+				>
+				["at0288"] = <
+					text = <"Yes, bone impaction ulnar revision">
+					description = <"Yes, bone impaction ulnar revision">
+				>
+				["at0289"] = <
+					text = <"None (ankle)">
+					description = <"None (ankle)">
+				>
+				["at0290"] = <
+					text = <"Osteosynthesis (ankle)">
+					description = <"Osteosynthesis (ankle)">
+				>
+				["at0291"] = <
+					text = <"Osteotomy (ankle)">
+					description = <"Osteotomy (ankle)">
+				>
+				["at0292"] = <
+					text = <"Synovectomy">
+					description = <"Synovectomy">
+				>
+				["at0293"] = <
+					text = <"Arthroscopy (ankle)">
+					description = <"Arthroscopy (ankle)">
+				>
+				["at0294"] = <
+					text = <"OCD treatment">
+					description = <"OCD treatment">
+				>
+				["at0295"] = <
+					text = <"Ligament Reconstruction">
+					description = <"Ligament Reconstruction">
+				>
+				["at0296"] = <
+					text = <"Hindfoot surgery">
+					description = <"Hindfoot surgery">
+				>
+				["at0297"] = <
+					text = <"Forefoot surgery">
+					description = <"Forefoot surgery">
+				>
+				["at0298"] = <
+					text = <"Arthrodesis (ankle)">
+					description = <"Arthrodesis (ankle)">
+				>
+				["at0299"] = <
+					text = <"Other previous operations (ankle)">
+					description = <"Other previous operations (ankle)">
+				>
+				["at0300"] = <
+					text = <"None (shoulder)">
+					description = <"None (shoulder)">
+				>
+				["at0301"] = <
+					text = <"Osteosynthesis (shoulder)">
+					description = <"Osteosynthesis (shoulder)">
+				>
+				["at0302"] = <
+					text = <"Acromioplasty">
+					description = <"Acromioplasty">
+				>
+				["at0303"] = <
+					text = <"Rotator cuff repair">
+					description = <"Rotator cuff repair">
+				>
+				["at0304"] = <
+					text = <"Distal clavicle resection">
+					description = <"Distal clavicle resection">
+				>
+				["at0305"] = <
+					text = <"Stabilisation procedure">
+					description = <"Stabilisation procedure">
+				>
+				["at0306"] = <
+					text = <"Tenotomy biceps tendon">
+					description = <"Tenotomy biceps tendon">
+				>
+				["at0307"] = <
+					text = <"Tenodesis biceps tendon">
+					description = <"Tenodesis biceps tendon">
+				>
+				["at0308"] = <
+					text = <"Tendon transfer">
+					description = <"Tendon transfer">
+				>
+				["at0309"] = <
+					text = <"Superior Capsular Reconstruction">
+					description = <"Superior Capsular Reconstruction">
+				>
+				["at0310"] = <
+					text = <"Other previous operations (shoulder)">
+					description = <"Other previous operations (shoulder)">
+				>
+				["at0311"] = <
+					text = <"None (elbow)">
+					description = <"None (elbow)">
+				>
+				["at0312"] = <
+					text = <"Osteosynthesis (elbow)">
+					description = <"Osteosynthesis (elbow)">
+				>
+				["at0313"] = <
+					text = <"Arthrotomy lateral">
+					description = <"Arthrotomy lateral">
+				>
+				["at0314"] = <
+					text = <"Arthrotomy medial">
+					description = <"Arthrotomy medial">
+				>
+				["at0315"] = <
+					text = <"Arthrotomy posterior">
+					description = <"Arthrotomy posterior">
+				>
+				["at0316"] = <
+					text = <"Arthroscopy (elbow)">
+					description = <"Arthroscopy (elbow)">
+				>
+				["at0317"] = <
+					text = <"Decompression ulnar nerve">
+					description = <"Decompression ulnar nerve">
+				>
+				["at0318"] = <
+					text = <"Transpositie ulnar nerve">
+					description = <"Transpositie ulnar nerve">
+				>
+				["at0319"] = <
+					text = <"Radial head resection">
+					description = <"Radial head resection">
+				>
+				["at0320"] = <
+					text = <"Plate or screw removal">
+					description = <"Plate or screw removal">
+				>
+				["at0321"] = <
+					text = <"Osteotomy humerus">
+					description = <"Osteotomy humerus">
+				>
+				["at0322"] = <
+					text = <"Osteotomy ulna">
+					description = <"Osteotomy ulna">
+				>
+				["at0323"] = <
+					text = <"Osteotomy radius">
+					description = <"Osteotomy radius">
+				>
+				["at0324"] = <
+					text = <"Other previous operations (elbow)">
+					description = <"Other previous operations (elbow)">
+				>
+				["at0325"] = <
+					text = <"Cementless (ankle)">
+					description = <"Cementless (ankle)">
+				>
+				["at0326"] = <
+					text = <"Cemented (ankle)">
+					description = <"Cemented (ankle)">
+				>
+				["at0327"] = <
+					text = <"Lavage (shoulder)">
+					description = <"Lavage (shoulder)">
+				>
+				["at0328"] = <
+					text = <"Vacuum (mix) (shoulder)">
+					description = <"Vacuum (mix) (shoulder)">
+				>
+				["at0329"] = <
+					text = <"Pressurising (shoulder)">
+					description = <"Pressurising (shoulder)">
+				>
+				["at0330"] = <
+					text = <"Lavage (elbow)">
+					description = <"Lavage (elbow)">
+				>
+				["at0331"] = <
+					text = <"Vacuum (mix) (elbow)">
+					description = <"Vacuum (mix) (elbow)">
+				>
+				["at0332"] = <
+					text = <"Pressurising (elbow)">
+					description = <"Pressurising (elbow)">
+				>
+				["at0333"] = <
+					text = <"Cement restrictor humeral">
+					description = <"Cement restrictor humeral">
+				>
+				["at0334"] = <
+					text = <"Cement restrictor ulnar">
+					description = <"Cement restrictor ulnar">
+				>
+				["at0335"] = <
+					text = <"Cement restrictor radial">
+					description = <"Cement restrictor radial">
+				>
+				["at0336"] = <
+					text = <"Humeral component cemented (shoulder)">
+					description = <"Humeral component cemented (shoulder)">
+				>
+				["at0337"] = <
+					text = <"Glenoid component cemented">
+					description = <"Glenoid component cemented">
+				>
+				["at0338"] = <
+					text = <"Humeral component cemented (elbow)">
+					description = <"Humeral component cemented (elbow)">
+				>
+				["at0339"] = <
+					text = <"Ulnar component cemented">
+					description = <"Ulnar component cemented">
+				>
+				["at0340"] = <
+					text = <"Radial component cemented">
+					description = <"Radial component cemented">
+				>
+				["at0341"] = <
+					text = <"No">
+					description = <"No">
+				>
+				["at0342"] = <
+					text = <"Yes, anatomic">
+					description = <"Yes, anatomic">
+				>
+				["at0343"] = <
+					text = <"Yes, non-anatomic">
+					description = <"Yes, non-anatomic">
+				>
+				["at0344"] = <
+					text = <"No">
+					description = <"No">
+				>
+				["at0345"] = <
+					text = <"Yes, continued">
+					description = <"Yes, continued">
+				>
+				["at0346"] = <
+					text = <"Yes, not continued">
+					description = <"Yes, not continued">
+				>
+				["at0347"] = <
+					text = <"Right">
+					description = <"Right">
+				>
+				["at0348"] = <
+					text = <"Left">
+					description = <"Left">
+				>
+				["at0349"] = <
+					text = <"Ambidexter">
+					description = <"Ambidexter">
+				>
+				["at0350"] = <
+					text = <"A1 Humeral head centered, minimal glenoid erosion">
+					description = <"A1 Humeral head centered, minimal glenoid erosion">
+				>
+				["at0351"] = <
+					text = <"A2 Humeral head centered, central, evident glenoid erosion">
+					description = <"A2 Humeral head centered, central, evident glenoid erosion">
+				>
+				["at0352"] = <
+					text = <"B1 Posterior subluxation of the humeral head, narrowing of the posterior joint space, but without glenoid erosion">
+					description = <"B1 Posterior subluxation of the humeral head, narrowing of the posterior joint space, but without glenoid erosion">
+				>
+				["at0353"] = <
+					text = <"B2 Posterior subluxation of the humeral head with biconcave glenoid">
+					description = <"B2 Posterior subluxation of the humeral head with biconcave glenoid">
+				>
+				["at0354"] = <
+					text = <"B3 Uniconcave, medialised glenoid (>15 degrees retroversion) and/or posterior (>70%) subluxation">
+					description = <"B3 Uniconcave, medialised glenoid (>15 degrees retroversion) and/or posterior (>70%) subluxation">
+				>
+				["at0355"] = <
+					text = <"C Glenoid retroversion > 25 degrees, regardless of erosion">
+					description = <"C Glenoid retroversion > 25 degrees, regardless of erosion">
+				>
+				["at0356"] = <
+					text = <"D Glenoid anteversion (≥ 5 degrees)">
+					description = <"D Glenoid anteversion (≥ 5 degrees)">
+				>
+				["at0357"] = <
+					text = <"Not applicable, no osteoarthritis present">
+					description = <"Not applicable, no osteoarthritis present">
+				>
+				["at0358"] = <
+					text = <"1-5 degrees">
+					description = <"1-5 degrees">
+				>
+				["at0359"] = <
+					text = <"6-10 degrees">
+					description = <"6-10 degrees">
+				>
+				["at0360"] = <
+					text = <"0-5 degrees">
+					description = <"0-5 degrees">
+				>
+				["at0361"] = <
+					text = <"6-10 degrees">
+					description = <"6-10 degrees">
+				>
+				["at0362"] = <
+					text = <"11-15 degrees">
+					description = <"11-15 degrees">
+				>
+				["at0363"] = <
+					text = <"16-20 degrees">
+					description = <"16-20 degrees">
+				>
+				["at0364"] = <
+					text = <"> 20 degrees">
+					description = <"> 20 degrees">
+				>
+				["at0365"] = <
+					text = <"1-5 degrees">
+					description = <"1-5 degrees">
+				>
+				["at0366"] = <
+					text = <"6-10 degrees">
+					description = <"6-10 degrees">
+				>
+				["at0367"] = <
+					text = <"11-15 degrees">
+					description = <"11-15 degrees">
+				>
+				["at0368"] = <
+					text = <"> 15 degrees">
+					description = <"> 15 degrees">
+				>
+				["at0369"] = <
+					text = <"0-5 degrees">
+					description = <"0-5 degrees">
+				>
+				["at0370"] = <
+					text = <"6-10 degrees">
+					description = <"6-10 degrees">
+				>
+				["at0371"] = <
+					text = <"11-15 degrees">
+					description = <"11-15 degrees">
+				>
+				["at0372"] = <
+					text = <"CT">
+					description = <"CT">
+				>
+				["at0373"] = <
+					text = <"MRI">
+					description = <"MRI">
+				>
+				["at0374"] = <
+					text = <"No CT or MRI available">
+					description = <"No CT or MRI available">
+				>
+				["at0375"] = <
+					text = <"CT">
+					description = <"CT">
+				>
+				["at0376"] = <
+					text = <"MRI">
+					description = <"MRI">
+				>
+				["at0377"] = <
+					text = <"No CT or MRI available">
+					description = <"No CT or MRI available">
+				>
+				["at0378"] = <
+					text = <"Total shoulder prosthesis">
+					description = <"Total shoulder prosthesis">
+				>
+				["at0379"] = <
+					text = <"Reversed prosthesis">
+					description = <"Reversed prosthesis">
+				>
+				["at0380"] = <
+					text = <"Hemi-prosthesis">
+					description = <"Hemi-prosthesis">
+				>
+				["at0381"] = <
+					text = <"Hydrogen peroxide">
+					description = <"Hydrogen peroxide">
+				>
+				["at0382"] = <
+					text = <"Chlorhexidine">
+					description = <"Chlorhexidine">
+				>
+				["at0383"] = <
+					text = <"Povidone-iodine">
+					description = <"Povidone-iodine">
+				>
+				["at0384"] = <
+					text = <"Other skinpreparation">
+					description = <"Other skinpreparation">
+				>
+				["at0385"] = <
+					text = <"Allograft">
+					description = <"Allograft">
+				>
+				["at0386"] = <
+					text = <"Autograft">
+					description = <"Autograft">
+				>
+				["at0387"] = <
+					text = <"Centric">
+					description = <"Centric">
+				>
+				["at0388"] = <
+					text = <"Wedge">
+					description = <"Wedge">
+				>
+				["at0389"] = <
+					text = <"Management with prosthesis">
+					description = <"Management with prosthesis">
+				>
+				["at0390"] = <
+					text = <"Other type bonegraft">
+					description = <"Other type bonegraft">
+				>
+				["at0391"] = <
+					text = <"Osteotomy lesser tuberosity">
+					description = <"Osteotomy lesser tuberosity">
+				>
+				["at0392"] = <
+					text = <"Peel off">
+					description = <"Peel off">
+				>
+				["at0393"] = <
+					text = <"Subscapularis tenotomy">
+					description = <"Subscapularis tenotomy">
+				>
+				["at0394"] = <
+					text = <"Osteotomy greater tuberosity">
+					description = <"Osteotomy greater tuberosity">
+				>
+				["at0395"] = <
+					text = <"Osteotomy of the humeral shaft tubercle">
+					description = <"Osteotomy of the humeral shaft tubercle">
+				>
+				["at0396"] = <
+					text = <"Other approach joint">
+					description = <"Other approach joint">
+				>
+				["at0397"] = <
+					text = <"Subscapularis repair">
+					description = <"Subscapularis repair">
+				>
+				["at0398"] = <
+					text = <"Posterosuperior cuff repair">
+					description = <"Posterosuperior cuff repair">
+				>
+				["at0399"] = <
+					text = <"Tendon transfer">
+					description = <"Tendon transfer">
+				>
+				["at0400"] = <
+					text = <"0">
+					description = <"0">
+				>
+				["at0401"] = <
+					text = <"10">
+					description = <"10">
+				>
+				["at0402"] = <
+					text = <"20">
+					description = <"20">
+				>
+				["at0403"] = <
+					text = <"30">
+					description = <"30">
+				>
+				["at0404"] = <
+					text = <"> 30 degrees">
+					description = <"> 30 degrees">
+				>
+				["at0405"] = <
+					text = <"Asymmetric ream">
+					description = <"Asymmetric ream">
+				>
+				["at0406"] = <
+					text = <"Ream and run">
+					description = <"Ream and run">
+				>
+				["at0407"] = <
+					text = <"None">
+					description = <"None">
+				>
+				["at0408"] = <
+					text = <"Bone defect glenoid">
+					description = <"Bone defect glenoid">
+				>
+				["at0409"] = <
+					text = <"Bone defect humerus">
+					description = <"Bone defect humerus">
+				>
+				["at0410"] = <
+					text = <"Soft tissue insufficiency">
+					description = <"Soft tissue insufficiency">
+				>
+				["at0411"] = <
+					text = <"C1 Shallow">
+					description = <"C1 Shallow">
+				>
+				["at0412"] = <
+					text = <"C2 Deep">
+					description = <"C2 Deep">
+				>
+				["at0413"] = <
+					text = <"C3 Cavitary">
+					description = <"C3 Cavitary">
+				>
+				["at0414"] = <
+					text = <"C4 Destructive">
+					description = <"C4 Destructive">
+				>
+				["at0415"] = <
+					text = <"E1 Small or shallow">
+					description = <"E1 Small or shallow">
+				>
+				["at0416"] = <
+					text = <"E2 Medium">
+					description = <"E2 Medium">
+				>
+				["at0417"] = <
+					text = <"E3 Large">
+					description = <"E3 Large">
+				>
+				["at0418"] = <
+					text = <"E4 Massive">
+					description = <"E4 Massive">
+				>
+				["at0419"] = <
+					text = <"Allograft">
+					description = <"Allograft">
+				>
+				["at0420"] = <
+					text = <"Autograft">
+					description = <"Autograft">
+				>
+				["at0421"] = <
+					text = <"Centric">
+					description = <"Centric">
+				>
+				["at0422"] = <
+					text = <"Wedge">
+					description = <"Wedge">
+				>
+				["at0423"] = <
+					text = <"Management with prosthesis">
+					description = <"Management with prosthesis">
+				>
+				["at0424"] = <
+					text = <"Other type bonegraft">
+					description = <"Other type bonegraft">
+				>
+				["at0425"] = <
+					text = <"Allograft">
+					description = <"Allograft">
+				>
+				["at0426"] = <
+					text = <"Autograft">
+					description = <"Autograft">
+				>
+				["at0427"] = <
+					text = <"Management with prosthesis">
+					description = <"Management with prosthesis">
+				>
+				["at0428"] = <
+					text = <"Other type bonegraft">
+					description = <"Other type bonegraft">
+				>
+				["at0429"] = <
+					text = <"Deltoideus">
+					description = <"Deltoideus">
+				>
+				["at0430"] = <
+					text = <"Teres major">
+					description = <"Teres major">
+				>
+				["at0431"] = <
+					text = <"Teres minor">
+					description = <"Teres minor">
+				>
+				["at0432"] = <
+					text = <"Pect major">
+					description = <"Pect major">
+				>
+				["at0433"] = <
+					text = <"Latissimus dorsi">
+					description = <"Latissimus dorsi">
+				>
+				["at0434"] = <
+					text = <"Linked">
+					description = <"Linked">
+				>
+				["at0435"] = <
+					text = <"Unlinked">
+					description = <"Unlinked">
+				>
+				["at0436"] = <
+					text = <"Removal of prosthesis">
+					description = <"With removal of the prosthesis: removal only, a spacer or interposition arthroplasty (wrist).">
+				>
+				["at0437"] = <
+					text = <"Soft tissue stabilisation">
+					description = <"The stabilisation of the soft tissue (wrist, thumb/finger).">
+				>
+				["at0438"] = <
+					text = <"Location of prosthesis">
+					description = <"The joint of the thumb or finger (CMC, MCP, PIP, DIP).">
+				>
+				["at0439"] = <
+					text = <"Position of prosthesis">
+					description = <"The ray: thumb (1) to little finger (5).">
+				>
+				["at0440"] = <
+					text = <"Wrist">
+					description = <"Wrist">
+				>
+				["at0441"] = <
+					text = <"Finger">
+					description = <"Finger">
+				>
+				["at0442"] = <
+					text = <"total wrist prosthesis">
+					description = <"total wrist prosthesis">
+				>
+				["at0443"] = <
+					text = <"Hemi-prosthesis">
+					description = <"Hemi-prosthesis">
+				>
+				["at0444"] = <
+					text = <"Ulna head prosthesis">
+					description = <"Ulna head prosthesis">
+				>
+				["at0445"] = <
+					text = <"DRU-prosthesis">
+					description = <"DRU-prosthesis">
+				>
+				["at0446"] = <
+					text = <"Other prosthesis type, specify (wrist)">
+					description = <"Other prosthesis type, specify (wrist)">
+				>
+				["at0447"] = <
+					text = <"Infection (wrist)">
+					description = <"Infection (wrist)">
+				>
+				["at0448"] = <
+					text = <"Periprosthetic fracture (wrist)">
+					description = <"Periprosthetic fracture (wrist)">
+				>
+				["at0449"] = <
+					text = <"Instability or displacement (wrist)">
+					description = <"Instability or displacement (wrist)">
+				>
+				["at0450"] = <
+					text = <"Dislocation (wrist)">
+					description = <"Dislocation (wrist)">
+				>
+				["at0451"] = <
+					text = <"Malposition or malalignment (wrist)">
+					description = <"Malposition or malalignment (wrist)">
+				>
+				["at0452"] = <
+					text = <"Implant breakage (wrist)">
+					description = <"Implant breakage (wrist)">
+				>
+				["at0453"] = <
+					text = <"Loosening radius component">
+					description = <"Loosening radius component">
+				>
+				["at0454"] = <
+					text = <"Loosening ulnar component (wrist)">
+					description = <"Loosening ulnar component (wrist)">
+				>
+				["at0455"] = <
+					text = <"Loosening carpal component">
+					description = <"Loosening carpal component">
+				>
+				["at0456"] = <
+					text = <"Bone resorption around radius component">
+					description = <"Bone resorption around radius component">
+				>
+				["at0457"] = <
+					text = <"Bone resorption around ulna component">
+					description = <"Bone resorption around ulna component">
+				>
+				["at0458"] = <
+					text = <"Bone resorption around carpal component">
+					description = <"Bone resorption around carpal component">
+				>
+				["at0459"] = <
+					text = <"Status after removal of wrist prosthesis">
+					description = <"Status after removal of wrist prosthesis">
+				>
+				["at0460"] = <
+					text = <"Wear polyethylene (wrist)">
+					description = <"Wear polyethylene (wrist)">
+				>
+				["at0461"] = <
+					text = <"Other reason for revision (wrist)">
+					description = <"Other reason for revision (wrist)">
+				>
+				["at0462"] = <
+					text = <"Infection (finger)">
+					description = <"Infection (finger)">
+				>
+				["at0463"] = <
+					text = <"Malposition or malalignment (finger)">
+					description = <"Malposition or malalignment (finger)">
+				>
+				["at0464"] = <
+					text = <"Instability or displacement (finger)">
+					description = <"Instability or displacement (finger)">
+				>
+				["at0465"] = <
+					text = <"Dislocation (finger)">
+					description = <"Dislocation (finger)">
+				>
+				["at0466"] = <
+					text = <"Implant breakage (finger)">
+					description = <"Implant breakage (finger)">
+				>
+				["at0467"] = <
+					text = <"Loosening proximal component">
+					description = <"Loosening proximal component">
+				>
+				["at0468"] = <
+					text = <"Loosening distal component">
+					description = <"Loosening distal component">
+				>
+				["at0469"] = <
+					text = <"Bone resorption around proximal component">
+					description = <"Bone resorption around proximal component">
+				>
+				["at0470"] = <
+					text = <"Bone resorption around distal component">
+					description = <"Bone resorption around distal component">
+				>
+				["at0471"] = <
+					text = <"Status after removal of finger prosthesis">
+					description = <"Status after removal of finger prosthesis">
+				>
+				["at0472"] = <
+					text = <"Other reason for revision (finger)">
+					description = <"Other reason for revision (finger)">
+				>
+				["at0473"] = <
+					text = <"Radial component revised (wrist)">
+					description = <"Radial component revised (wrist)">
+				>
+				["at0474"] = <
+					text = <"Ulnar component revised (wrist)">
+					description = <"Ulnar component revised (wrist)">
+				>
+				["at0475"] = <
+					text = <"Inlay revised (wrist)">
+					description = <"Inlay revised (wrist)">
+				>
+				["at0476"] = <
+					text = <"Carpal component revised">
+					description = <"Carpal component revised">
+				>
+				["at0477"] = <
+					text = <"Proximal component revised">
+					description = <"Proximal component revised">
+				>
+				["at0478"] = <
+					text = <"Distal component revised">
+					description = <"Distal component revised">
+				>
+				["at0479"] = <
+					text = <"Dorsal (wrist)">
+					description = <"Dorsal (wrist)">
+				>
+				["at0480"] = <
+					text = <"Ulnar">
+					description = <"Ulnar">
+				>
+				["at0481"] = <
+					text = <"Combined (multiple incisions)">
+					description = <"Combined (multiple incisions)">
+				>
+				["at0482"] = <
+					text = <"Other approach, specify (wrist)">
+					description = <"Other approach, specify (wrist)">
+				>
+				["at0483"] = <
+					text = <"Dorsal (finger)">
+					description = <"Dorsal (finger)">
+				>
+				["at0484"] = <
+					text = <"Volar">
+					description = <"Volar">
+				>
+				["at0485"] = <
+					text = <"Lateral (finger)">
+					description = <"Lateral (finger)">
+				>
+				["at0486"] = <
+					text = <"Other approach, specify (finger)">
+					description = <"Other approach, specify (finger)">
+				>
+				["at0487"] = <
+					text = <"Darrach procedure performed">
+					description = <"Darrach procedure performed">
+				>
+				["at0488"] = <
+					text = <"Ulna osteotomy performed">
+					description = <"Ulna osteotomy performed">
+				>
+				["at0489"] = <
+					text = <"Proximal row resection performed">
+					description = <"Proximal row resection performed">
+				>
+				["at0490"] = <
+					text = <"Other bone procedure">
+					description = <"Other bone procedure">
+				>
+				["at0491"] = <
+					text = <"Osteosynthesis radius">
+					description = <"Osteosynthesis radius">
+				>
+				["at0492"] = <
+					text = <"Osteosynthesis ulna">
+					description = <"Osteosynthesis ulna">
+				>
+				["at0493"] = <
+					text = <"Osteosynthesis carpus">
+					description = <"Osteosynthesis carpus">
+				>
+				["at0494"] = <
+					text = <"Correction osteotomy radius">
+					description = <"Correction osteotomy radius">
+				>
+				["at0495"] = <
+					text = <"Correction osteotomy ulna">
+					description = <"Correction osteotomy ulna">
+				>
+				["at0496"] = <
+					text = <"Proximal row resection">
+					description = <"Proximal row resection">
+				>
+				["at0497"] = <
+					text = <"Total arthrodesis">
+					description = <"Total arthrodesis">
+				>
+				["at0498"] = <
+					text = <"Partial arthrodesis">
+					description = <"Partial arthrodesis">
+				>
+				["at0499"] = <
+					text = <"Sauve-Kapanji">
+					description = <"Sauve-Kapanji">
+				>
+				["at0500"] = <
+					text = <"Ligamentary reconstruction">
+					description = <"Ligamentary reconstruction">
+				>
+				["at0501"] = <
+					text = <"Other previous operations (wrist)">
+					description = <"Other previous operations (wrist)">
+				>
+				["at0502"] = <
+					text = <"Ligament Reconstruction (finger)">
+					description = <"Ligament Reconstruction (finger)">
+				>
+				["at0503"] = <
+					text = <"Arthrodesis (finger)">
+					description = <"Arthrodesis (finger)">
+				>
+				["at0504"] = <
+					text = <"Interposition arthroplasty">
+					description = <"Interposition arthroplasty">
+				>
+				["at0505"] = <
+					text = <"Osteosynthesis intra-articular fracture">
+					description = <"Osteosynthesis intra-articular fracture">
+				>
+				["at0506"] = <
+					text = <"Placement spacer">
+					description = <"Placement spacer">
+				>
+				["at0507"] = <
+					text = <"Other Previous Operations (finger)">
+					description = <"Other Previous Operations (finger)">
+				>
+				["at0508"] = <
+					text = <"Radial component cemented (wrist)">
+					description = <"Radial component cemented (wrist)">
+				>
+				["at0509"] = <
+					text = <"Ulnar component cemented (wrist)">
+					description = <"Ulnar component cemented (wrist)">
+				>
+				["at0510"] = <
+					text = <"Carpal component cemented">
+					description = <"Carpal component cemented">
+				>
+				["at0511"] = <
+					text = <"Proximal component cemented">
+					description = <"Proximal component cemented">
+				>
+				["at0512"] = <
+					text = <"Distal component cemented">
+					description = <"Distal component cemented">
+				>
+				["at0513"] = <
+					text = <"Only removal">
+					description = <"Only removal">
+				>
+				["at0514"] = <
+					text = <"With spacer">
+					description = <"With spacer">
+				>
+				["at0515"] = <
+					text = <"With interposition arthroplasty">
+					description = <"With interposition arthroplasty">
+				>
+				["at0516"] = <
+					text = <"capsule/ligament reconstruction">
+					description = <"capsule/ligament reconstruction">
+				>
+				["at0517"] = <
+					text = <"tendon reconstruction or transposition">
+					description = <"tendon reconstruction or transposition">
+				>
+				["at0518"] = <
+					text = <"Other stabilisation, specify (wrist)">
+					description = <"Other stabilisation, specify (wrist)">
+				>
+				["at0519"] = <
+					text = <"Collateral ligaments">
+					description = <"Collateral ligaments">
+				>
+				["at0520"] = <
+					text = <"Transposition intrinsic musculature">
+					description = <"Transposition intrinsic musculature">
+				>
+				["at0521"] = <
+					text = <"Joint capsule arthroplasty">
+					description = <"Joint capsule arthroplasty">
+				>
+				["at0522"] = <
+					text = <"Reinsertion own tendon">
+					description = <"Reinsertion own tendon">
+				>
+				["at0523"] = <
+					text = <"Volar plate">
+					description = <"Volar plate">
+				>
+				["at0524"] = <
+					text = <"Other stabilisation, specify (finger)">
+					description = <"Other stabilisation, specify (finger)">
+				>
+				["at0525"] = <
+					text = <"CMC">
+					description = <"CMC">
+				>
+				["at0526"] = <
+					text = <"MCP">
+					description = <"MCP">
+				>
+				["at0527"] = <
+					text = <"PIP">
+					description = <"PIP">
+				>
+				["at0528"] = <
+					text = <"DIP">
+					description = <"DIP">
+				>
+				["at0529"] = <
+					text = <"1">
+					description = <"1">
+				>
+				["at0530"] = <
+					text = <"2">
+					description = <"2">
+				>
+				["at0531"] = <
+					text = <"3">
+					description = <"3">
+				>
+				["at0532"] = <
+					text = <"4">
+					description = <"4">
+				>
+				["at0533"] = <
+					text = <"5">
+					description = <"5">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Gewrichtsprothese-ingreep">
+					description = <"Vastleggen van de kenmerken van het plaatsen of reviseren van een heup-, knie-, enkel-, schouder-, elleboog-, pols- of vingerprothese, zoals de LROI ze vraagt.">
+				>
+				["at0001"] = <
+					text = <"Event Series">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Meting">
+					description = <"Het moment van de vastlegging.">
+				>
+				["at0003"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Gewricht">
+					description = <"Het gewricht van de prothese.">
+				>
+				["at0005"] = <
+					text = <"Soort verrichting">
+					description = <"Primaire plaatsing, of revisie of heroperatie.">
+				>
+				["at0006"] = <
+					text = <"Soort heroperatie">
+					description = <"Revisie (wissel van componenten) of heroperatie zonder componentwissel.">
+				>
+				["at0007"] = <
+					text = <"Soort prothese">
+					description = <"Het type prothese bij een primaire ingreep.">
+				>
+				["at0008"] = <
+					text = <"Zijde unicondylair">
+					description = <"Bij een unicondylaire knieprothese: mediaal of lateraal.">
+				>
+				["at0009"] = <
+					text = <"Patellacomponent">
+					description = <"Of er een patellacomponent is (bij)geplaatst.">
+				>
+				["at0010"] = <
+					text = <"Locatie artrose">
+					description = <"Waar in de knie de artrose zit.">
+				>
+				["at0011"] = <
+					text = <"Reden revisie">
+					description = <"De reden(en) voor de revisie.">
+				>
+				["at0012"] = <
+					text = <"Reden heroperatie">
+					description = <"De reden(en) voor de heroperatie zonder wisselen van componenten.">
+				>
+				["at0013"] = <
+					text = <"Soort revisie">
+					description = <"Totale of partiële revisie, verwijdering (Girdlestone of spacer) of anders.">
+				>
+				["at0014"] = <
+					text = <"Totaal in plaats van partieel">
+					description = <"Totale in plaats van partiële revisie omdat componenten niet beschikbaar waren.">
+				>
+				["at0015"] = <
+					text = <"Conversie naar totale prothese">
+					description = <"Conversie naar een totale heup-, knie- of elleboogprothese.">
+				>
+				["at0016"] = <
+					text = <"Gereviseerde componenten">
+					description = <"Bij een partiële revisie: de gereviseerde componenten.">
+				>
+				["at0017"] = <
+					text = <"Amputatie">
+					description = <"Verwijdering van de prothese door een amputatie.">
+				>
+				["at0018"] = <
+					text = <"Unicompartimentele prothese bijgeplaatst">
+					description = <"Een extra unicompartimentele prothese bijgeplaatst.">
+				>
+				["at0019"] = <
+					text = <"Benadering">
+					description = <"De chirurgische benadering van het gewricht.">
+				>
+				["at0020"] = <
+					text = <"Nevenverrichtingen">
+					description = <"Verrichtingen tijdens dezelfde ingreep.">
+				>
+				["at0021"] = <
+					text = <"Bloedleegte">
+					description = <"Of de ingreep op enig moment in bloedleegte plaatsvond.">
+				>
+				["at0022"] = <
+					text = <"Technologie">
+					description = <"De gebruikte technologie (PSI, navigatie, doorlichting, robot).">
+				>
+				["at0023"] = <
+					text = <"Soort robot">
+					description = <"Bij robotassistentie: image based of non-image based.">
+				>
+				["at0024"] = <
+					text = <"Botgraft">
+					description = <"Of er botgraft is gebruikt, en welke.">
+				>
+				["at0025"] = <
+					text = <"Voorgaande operaties">
+					description = <"Eerdere operaties aan hetzelfde gewricht.">
+				>
+				["at0026"] = <
+					text = <"Fixatie">
+					description = <"Ongecementeerd, hybride of gecementeerd.">
+				>
+				["at0027"] = <
+					text = <"Cementeertechniek">
+					description = <"De gebruikte cementeertechnieken.">
+				>
+				["at0028"] = <
+					text = <"Gecementeerde componenten">
+					description = <"Bij hybride fixatie: de gecementeerde componenten.">
+				>
+				["at0029"] = <
+					text = <"Toelichting">
+					description = <"Een toelichting, bijvoorbeeld bij een antwoord \"anders, specificeer\".">
+				>
+				["at0030"] = <
+					text = <"Heup">
+					description = <"Heup">
+				>
+				["at0031"] = <
+					text = <"Knie">
+					description = <"Knie">
+				>
+				["at0032"] = <
+					text = <"Primair">
+					description = <"Primair">
+				>
+				["at0033"] = <
+					text = <"Revisie of heroperatie">
+					description = <"Revisie of heroperatie">
+				>
+				["at0034"] = <
+					text = <"Revisie operatie">
+					description = <"Revisie operatie">
+				>
+				["at0035"] = <
+					text = <"Heroperatie zonder componentwissel (open of scopische procedure)">
+					description = <"Heroperatie zonder componentwissel (open of scopische procedure)">
+				>
+				["at0036"] = <
+					text = <"Totale heupprothese">
+					description = <"Totale heupprothese">
+				>
+				["at0037"] = <
+					text = <"Kophalsprothese">
+					description = <"Kophalsprothese">
+				>
+				["at0038"] = <
+					text = <"Resurfacing prothese">
+					description = <"Resurfacing prothese">
+				>
+				["at0039"] = <
+					text = <"Ander type prothese, specificeer (heup)">
+					description = <"Ander type prothese, specificeer (heup)">
+				>
+				["at0040"] = <
+					text = <"Unicondylaire knieprothese">
+					description = <"Unicondylaire knieprothese">
+				>
+				["at0041"] = <
+					text = <"Totale knieprothese">
+					description = <"Totale knieprothese">
+				>
+				["at0042"] = <
+					text = <"Patellofemorale knieprothese">
+					description = <"Patellofemorale knieprothese">
+				>
+				["at0043"] = <
+					text = <"Ander type prothese, specificeer (knie)">
+					description = <"Ander type prothese, specificeer (knie)">
+				>
+				["at0044"] = <
+					text = <"Mediaal">
+					description = <"Mediaal">
+				>
+				["at0045"] = <
+					text = <"Lateraal">
+					description = <"Lateraal">
+				>
+				["at0046"] = <
+					text = <"Locatie artrose mediaal">
+					description = <"Locatie artrose mediaal">
+				>
+				["at0047"] = <
+					text = <"Locatie artrose lateraal">
+					description = <"Locatie artrose lateraal">
+				>
+				["at0048"] = <
+					text = <"Locatie artrose patellofemoraal">
+					description = <"Locatie artrose patellofemoraal">
+				>
+				["at0049"] = <
+					text = <"Locatie artrose diffuus">
+					description = <"Locatie artrose diffuus">
+				>
+				["at0050"] = <
+					text = <"Infectie (heup)">
+					description = <"Infectie (heup)">
+				>
+				["at0051"] = <
+					text = <"Slijtage cup/lager">
+					description = <"Slijtage cup/lager">
+				>
+				["at0052"] = <
+					text = <"Periprothetische fractuur (heup)">
+					description = <"Periprothetische fractuur (heup)">
+				>
+				["at0053"] = <
+					text = <"Malpositie of malalignment (heup)">
+					description = <"Malpositie of malalignment (heup)">
+				>
+				["at0054"] = <
+					text = <"Luxatie">
+					description = <"Luxatie">
+				>
+				["at0055"] = <
+					text = <"Peri-articulaire ossificatie">
+					description = <"Peri-articulaire ossificatie">
+				>
+				["at0056"] = <
+					text = <"Loslating acetabulumcomponent">
+					description = <"Loslating acetabulumcomponent">
+				>
+				["at0057"] = <
+					text = <"Loslating femurcomponent (heup)">
+					description = <"Loslating femurcomponent (heup)">
+				>
+				["at0058"] = <
+					text = <"Symptomatische MoM articulatie">
+					description = <"Symptomatische MoM articulatie">
+				>
+				["at0059"] = <
+					text = <"Status na heupprothese-verwijdering (Girdlestone)">
+					description = <"Status na heupprothese-verwijdering (Girdlestone)">
+				>
+				["at0060"] = <
+					text = <"Andere reden voor revisie (heup)">
+					description = <"Andere reden voor revisie (heup)">
+				>
+				["at0061"] = <
+					text = <"Infectie (knie)">
+					description = <"Infectie (knie)">
+				>
+				["at0062"] = <
+					text = <"Luxatie patella">
+					description = <"Luxatie patella">
+				>
+				["at0063"] = <
+					text = <"Luxatie bearing">
+					description = <"Luxatie bearing">
+				>
+				["at0064"] = <
+					text = <"Slijtage van insert">
+					description = <"Slijtage van insert">
+				>
+				["at0065"] = <
+					text = <"Periprothetische fractuur (knie)">
+					description = <"Periprothetische fractuur (knie)">
+				>
+				["at0066"] = <
+					text = <"Malpositie of malalignment (knie)">
+					description = <"Malpositie of malalignment (knie)">
+				>
+				["at0067"] = <
+					text = <"Instabiliteit of dislocatie">
+					description = <"Instabiliteit of dislocatie">
+				>
+				["at0068"] = <
+					text = <"Artrofibrose">
+					description = <"Artrofibrose">
+				>
+				["at0069"] = <
+					text = <"Loslating femurcomponent (knie)">
+					description = <"Loslating femurcomponent (knie)">
+				>
+				["at0070"] = <
+					text = <"Loslating tibiacomponent">
+					description = <"Loslating tibiacomponent">
+				>
+				["at0071"] = <
+					text = <"Loslating patellacomponent">
+					description = <"Loslating patellacomponent">
+				>
+				["at0072"] = <
+					text = <"Progressie van artrose (partiële knieprothese)">
+					description = <"Progressie van artrose (partiële knieprothese)">
+				>
+				["at0073"] = <
+					text = <"Status na knieprotheseverwijdering">
+					description = <"Status na knieprotheseverwijdering">
+				>
+				["at0074"] = <
+					text = <"Pijn">
+					description = <"Pijn">
+				>
+				["at0075"] = <
+					text = <"Andere reden voor revisie (knie)">
+					description = <"Andere reden voor revisie (knie)">
+				>
+				["at0076"] = <
+					text = <"Infectie">
+					description = <"Infectie">
+				>
+				["at0077"] = <
+					text = <"Luxatie/instabiliteit">
+					description = <"Luxatie/instabiliteit">
+				>
+				["at0078"] = <
+					text = <"Periprothetische fractuur">
+					description = <"Periprothetische fractuur">
+				>
+				["at0079"] = <
+					text = <"Andere reden voor heroperatie">
+					description = <"Andere reden voor heroperatie">
+				>
+				["at0080"] = <
+					text = <"Partiële revisie (heup)">
+					description = <"Partiële revisie (heup)">
+				>
+				["at0081"] = <
+					text = <"Totale revisie (heup)">
+					description = <"Totale revisie (heup)">
+				>
+				["at0082"] = <
+					text = <"Girdlestone situatie (met evt. plaatsing spacer)">
+					description = <"Girdlestone situatie (met evt. plaatsing spacer)">
+				>
+				["at0083"] = <
+					text = <"Ander type revisie, specificeer (heup)">
+					description = <"Ander type revisie, specificeer (heup)">
+				>
+				["at0084"] = <
+					text = <"Partiële revisie (knie)">
+					description = <"Partiële revisie (knie)">
+				>
+				["at0085"] = <
+					text = <"Totale revisie (knie)">
+					description = <"Totale revisie (knie)">
+				>
+				["at0086"] = <
+					text = <"Verwijdering van prothese (met evt. plaatsing spacer)">
+					description = <"Verwijdering van prothese (met evt. plaatsing spacer)">
+				>
+				["at0087"] = <
+					text = <"Ander type revisie, specificeer (knie)">
+					description = <"Ander type revisie, specificeer (knie)">
+				>
+				["at0088"] = <
+					text = <"Acetabulumcomponent gereviseerd">
+					description = <"Acetabulumcomponent gereviseerd">
+				>
+				["at0089"] = <
+					text = <"Inlay/lager gereviseerd">
+					description = <"Inlay/lager gereviseerd">
+				>
+				["at0090"] = <
+					text = <"Femurkopcomponent gereviseerd">
+					description = <"Femurkopcomponent gereviseerd">
+				>
+				["at0091"] = <
+					text = <"Femurcomponent gereviseerd (heup)">
+					description = <"Femurcomponent gereviseerd (heup)">
+				>
+				["at0092"] = <
+					text = <"Femurcomponent gereviseerd (knie)">
+					description = <"Femurcomponent gereviseerd (knie)">
+				>
+				["at0093"] = <
+					text = <"Tibiacomponent gereviseerd">
+					description = <"Tibiacomponent gereviseerd">
+				>
+				["at0094"] = <
+					text = <"Inlay gereviseerd">
+					description = <"Inlay gereviseerd">
+				>
+				["at0095"] = <
+					text = <"Patellacomponent gereviseerd">
+					description = <"Patellacomponent gereviseerd">
+				>
+				["at0096"] = <
+					text = <"Direct lateraal">
+					description = <"Direct lateraal">
+				>
+				["at0097"] = <
+					text = <"Posterolateraal">
+					description = <"Posterolateraal">
+				>
+				["at0098"] = <
+					text = <"Anterolateraal">
+					description = <"Anterolateraal">
+				>
+				["at0099"] = <
+					text = <"Anterieur">
+					description = <"Anterieur">
+				>
+				["at0100"] = <
+					text = <"Direct superieur">
+					description = <"Direct superieur">
+				>
+				["at0101"] = <
+					text = <"Superpath">
+					description = <"Superpath">
+				>
+				["at0102"] = <
+					text = <"Andere benadering, specificeer">
+					description = <"Andere benadering, specificeer">
+				>
+				["at0103"] = <
+					text = <"(Correctie) osteotomie uitgevoerd">
+					description = <"(Correctie) osteotomie uitgevoerd">
+				>
+				["at0104"] = <
+					text = <"Osteosynthese uitgevoerd">
+					description = <"Osteosynthese uitgevoerd">
+				>
+				["at0105"] = <
+					text = <"Patellectomie uitgevoerd">
+					description = <"Patellectomie uitgevoerd">
+				>
+				["at0106"] = <
+					text = <"Artrodese uitgevoerd">
+					description = <"Artrodese uitgevoerd">
+				>
+				["at0107"] = <
+					text = <"Patient Specific Instrumentation (PSI) (heup)">
+					description = <"Patient Specific Instrumentation (PSI) (heup)">
+				>
+				["at0108"] = <
+					text = <"Navigatie (heup)">
+					description = <"Navigatie (heup)">
+				>
+				["at0109"] = <
+					text = <"Doorlichting">
+					description = <"Doorlichting">
+				>
+				["at0110"] = <
+					text = <"Robotassistentie (heup)">
+					description = <"Robotassistentie (heup)">
+				>
+				["at0111"] = <
+					text = <"Patient Specific Instrumentation (PSI) (knie)">
+					description = <"Patient Specific Instrumentation (PSI) (knie)">
+				>
+				["at0112"] = <
+					text = <"Navigatie (knie)">
+					description = <"Navigatie (knie)">
+				>
+				["at0113"] = <
+					text = <"Robotassistentie (knie)">
+					description = <"Robotassistentie (knie)">
+				>
+				["at0114"] = <
+					text = <"Image based">
+					description = <"Image based">
+				>
+				["at0115"] = <
+					text = <"Non-image based">
+					description = <"Non-image based">
+				>
+				["at0116"] = <
+					text = <"Nee">
+					description = <"Nee">
+				>
+				["at0117"] = <
+					text = <"Ja, autograft">
+					description = <"Ja, autograft">
+				>
+				["at0118"] = <
+					text = <"Ja, allograft">
+					description = <"Ja, allograft">
+				>
+				["at0119"] = <
+					text = <"Ja, combinatie van auto- en allograft">
+					description = <"Ja, combinatie van auto- en allograft">
+				>
+				["at0120"] = <
+					text = <"Geen (heup)">
+					description = <"Geen (heup)">
+				>
+				["at0121"] = <
+					text = <"Osteosynthese (heup)">
+					description = <"Osteosynthese (heup)">
+				>
+				["at0122"] = <
+					text = <"Osteotomie (heup)">
+					description = <"Osteotomie (heup)">
+				>
+				["at0123"] = <
+					text = <"Artrodese">
+					description = <"Artrodese">
+				>
+				["at0124"] = <
+					text = <"Girdlestone">
+					description = <"Girdlestone">
+				>
+				["at0125"] = <
+					text = <"Artroscopie">
+					description = <"Artroscopie">
+				>
+				["at0126"] = <
+					text = <"Andere voorgaande operaties (heup)">
+					description = <"Andere voorgaande operaties (heup)">
+				>
+				["at0127"] = <
+					text = <"Geen (knie)">
+					description = <"Geen (knie)">
+				>
+				["at0128"] = <
+					text = <"Open meniscectomie">
+					description = <"Open meniscectomie">
+				>
+				["at0129"] = <
+					text = <"Osteotomie (knie)">
+					description = <"Osteotomie (knie)">
+				>
+				["at0130"] = <
+					text = <"Voorste kruisband reconstructie">
+					description = <"Voorste kruisband reconstructie">
+				>
+				["at0131"] = <
+					text = <"Osteosynthese (knie)">
+					description = <"Osteosynthese (knie)">
+				>
+				["at0132"] = <
+					text = <"Artroscopische meniscectomie/scopische synovectomie/arthroscopie">
+					description = <"Artroscopische meniscectomie/scopische synovectomie/arthroscopie">
+				>
+				["at0133"] = <
+					text = <"Patella realignment procedure">
+					description = <"Patella realignment procedure">
+				>
+				["at0134"] = <
+					text = <"Knie distractie">
+					description = <"Knie distractie">
+				>
+				["at0135"] = <
+					text = <"Andere voorgaande operaties (knie)">
+					description = <"Andere voorgaande operaties (knie)">
+				>
+				["at0136"] = <
+					text = <"Ongecementeerd">
+					description = <"Ongecementeerd">
+				>
+				["at0137"] = <
+					text = <"Hybride">
+					description = <"Hybride">
+				>
+				["at0138"] = <
+					text = <"Gecementeerd">
+					description = <"Gecementeerd">
+				>
+				["at0139"] = <
+					text = <"Lavage">
+					description = <"Lavage">
+				>
+				["at0140"] = <
+					text = <"Vacuum (mix)">
+					description = <"Vacuum (mix)">
+				>
+				["at0141"] = <
+					text = <"Pressurising">
+					description = <"Pressurising">
+				>
+				["at0142"] = <
+					text = <"Cement-in-cement">
+					description = <"Cement-in-cement">
+				>
+				["at0143"] = <
+					text = <"Acetabulumcomponent gecementeerd">
+					description = <"Acetabulumcomponent gecementeerd">
+				>
+				["at0144"] = <
+					text = <"Femurcomponent gecementeerd (heup)">
+					description = <"Femurcomponent gecementeerd (heup)">
+				>
+				["at0145"] = <
+					text = <"Femurcomponent gecementeerd (knie)">
+					description = <"Femurcomponent gecementeerd (knie)">
+				>
+				["at0146"] = <
+					text = <"Tibiacomponent gecementeerd">
+					description = <"Tibiacomponent gecementeerd">
+				>
+				["at0147"] = <
+					text = <"Femursteel gecementeerd">
+					description = <"Femursteel gecementeerd">
+				>
+				["at0148"] = <
+					text = <"Tibiasteel gecementeerd">
+					description = <"Tibiasteel gecementeerd">
+				>
+				["at0149"] = <
+					text = <"Patellacomponent gecementeerd">
+					description = <"Patellacomponent gecementeerd">
+				>
+				["at0150"] = <
+					text = <"Ligamentreconstructie">
+					description = <"Of er een ligamentreconstructie is uitgevoerd, anatomisch of niet-anatomisch (enkel).">
+				>
+				["at0151"] = <
+					text = <"Weke delen normaal">
+					description = <"Of de weke delen normaal zijn (enkel).">
+				>
+				["at0152"] = <
+					text = <"Artrodese uitgevoerd">
+					description = <"Of bij de revisie een artrodese is uitgevoerd (enkel).">
+				>
+				["at0153"] = <
+					text = <"Lavage uitgevoerd">
+					description = <"Of lavage is gebruikt bij het cementeren (enkel).">
+				>
+				["at0154"] = <
+					text = <"Bloedverdunners">
+					description = <"Of de patiënt bloedverdunners gebruikt en of die zijn gecontinueerd (schouder).">
+				>
+				["at0155"] = <
+					text = <"Voorkeurshand">
+					description = <"De voorkeurshand van de patiënt (schouder en elleboog).">
+				>
+				["at0156"] = <
+					text = <"Walch">
+					description = <"De Walch-classificatie van het glenoïd (schouder).">
+				>
+				["at0157"] = <
+					text = <"Anteversie">
+					description = <"De gemeten anteversie (versie volgens Friedman).">
+				>
+				["at0158"] = <
+					text = <"Retroversie">
+					description = <"De gemeten retroversie (versie volgens Friedman).">
+				>
+				["at0159"] = <
+					text = <"Gemeten superieure inclinatie">
+					description = <"De gemeten superieure inclinatie (β-hoek).">
+				>
+				["at0160"] = <
+					text = <"Gemeten inferieure inclinatie">
+					description = <"De gemeten inferieure inclinatie (β-hoek).">
+				>
+				["at0161"] = <
+					text = <"Beeldvorming voor versie">
+					description = <"De beeldvorming waarmee de versie is gemeten.">
+				>
+				["at0162"] = <
+					text = <"Beeldvorming voor inclinatie">
+					description = <"De beeldvorming waarmee de inclinatie is gemeten.">
+				>
+				["at0163"] = <
+					text = <"Weefselkweken">
+					description = <"Of er weefselkweken zijn afgenomen (schouder).">
+				>
+				["at0164"] = <
+					text = <"Gereviseerde prothese">
+					description = <"Het type prothese dat is gereviseerd (schouder).">
+				>
+				["at0165"] = <
+					text = <"Conversie van hemi- naar totale prothese">
+					description = <"Conversie van een hemi- naar een totale schouderprothese.">
+				>
+				["at0166"] = <
+					text = <"Conversie van totale naar hemiprothese">
+					description = <"Conversie van een totale naar een hemischouderprothese.">
+				>
+				["at0167"] = <
+					text = <"Huidvoorbereiding">
+					description = <"De huidvoorbereiding (schouder).">
+				>
+				["at0168"] = <
+					text = <"Soort botgraft">
+					description = <"Bij botgraft: het soort botgraft (schouder).">
+				>
+				["at0169"] = <
+					text = <"Benadering gewricht">
+					description = <"De benadering van het gewricht zelf (schouder).">
+				>
+				["at0170"] = <
+					text = <"Reconstructie">
+					description = <"De reconstructie van de rotator cuff of peestranspositie (schouder).">
+				>
+				["at0171"] = <
+					text = <"Retroversie humeruscomponent">
+					description = <"De positionering (retroversie) van de humeruscomponent.">
+				>
+				["at0172"] = <
+					text = <"Behandeling glenoïd">
+					description = <"De behandeling van het glenoïd.">
+				>
+				["at0173"] = <
+					text = <"Aanvullende bevindingen">
+					description = <"Additionele bevindingen bij de revisie (schouder).">
+				>
+				["at0174"] = <
+					text = <"Seebauer">
+					description = <"De Seebauer-classificatie van het botverlies (schouder).">
+				>
+				["at0175"] = <
+					text = <"Botgraft glenoïd">
+					description = <"Bij een botdefect van het glenoïd: het soort botgraft.">
+				>
+				["at0176"] = <
+					text = <"Botgraft humerus">
+					description = <"Bij een botdefect van de humerus: het soort botgraft.">
+				>
+				["at0177"] = <
+					text = <"Insufficiëntie weke delen">
+					description = <"Bij insufficiëntie van de weke delen: welke spieren (schouder).">
+				>
+				["at0178"] = <
+					text = <"Radiuskopcomponent geplaatst">
+					description = <"Of er een radiuskopcomponent is geplaatst (elleboog).">
+				>
+				["at0179"] = <
+					text = <"Prothese gekoppeld">
+					description = <"Of de elleboogprothese gelinkt is.">
+				>
+				["at0180"] = <
+					text = <"Radiuskopresectie">
+					description = <"Of bij de revisie de radiuskop is verwijderd (elleboog).">
+				>
+				["at0181"] = <
+					text = <"Polyethyleen gewisseld">
+					description = <"Of bij de revisie het polyethyleen is gewisseld (elleboog).">
+				>
+				["at0182"] = <
+					text = <"Nieuwe koppeling">
+					description = <"Of bij de revisie een nieuwe linking is geplaatst (elleboog).">
+				>
+				["at0183"] = <
+					text = <"Anterieure flens gebruikt">
+					description = <"Of de anterieure flange is benut (elleboog).">
+				>
+				["at0184"] = <
+					text = <"Enkel">
+					description = <"Enkel">
+				>
+				["at0185"] = <
+					text = <"Schouder">
+					description = <"Schouder">
+				>
+				["at0186"] = <
+					text = <"Elleboog">
+					description = <"Elleboog">
+				>
+				["at0187"] = <
+					text = <"Totale enkelprothese">
+					description = <"Totale enkelprothese">
+				>
+				["at0188"] = <
+					text = <"Ander type prothese, specificeer (enkel)">
+					description = <"Ander type prothese, specificeer (enkel)">
+				>
+				["at0189"] = <
+					text = <"Totale anatomische schouderprothese">
+					description = <"Totale anatomische schouderprothese">
+				>
+				["at0190"] = <
+					text = <"Reversed schouderprothese">
+					description = <"Reversed schouderprothese">
+				>
+				["at0191"] = <
+					text = <"Hemischouderprothese">
+					description = <"Hemischouderprothese">
+				>
+				["at0192"] = <
+					text = <"Ander type prothese, specificeer (schouder)">
+					description = <"Ander type prothese, specificeer (schouder)">
+				>
+				["at0193"] = <
+					text = <"Totale elleboogprothese">
+					description = <"Totale elleboogprothese">
+				>
+				["at0194"] = <
+					text = <"Radiocapitellaire prothese">
+					description = <"Radiocapitellaire prothese">
+				>
+				["at0195"] = <
+					text = <"Radiuskopprothese">
+					description = <"Radiuskopprothese">
+				>
+				["at0196"] = <
+					text = <"Distale hemi-humerale prosthese">
+					description = <"Distale hemi-humerale prosthese">
+				>
+				["at0197"] = <
+					text = <"Ander type prothese, specificeer (elleboog)">
+					description = <"Ander type prothese, specificeer (elleboog)">
+				>
+				["at0198"] = <
+					text = <"Infectie (enkel)">
+					description = <"Infectie (enkel)">
+				>
+				["at0199"] = <
+					text = <"Slijtage inlay">
+					description = <"Slijtage inlay">
+				>
+				["at0200"] = <
+					text = <"Periprothetische fractuur (enkel)">
+					description = <"Periprothetische fractuur (enkel)">
+				>
+				["at0201"] = <
+					text = <"Malalignment">
+					description = <"Malalignment">
+				>
+				["at0202"] = <
+					text = <"Malpositie (enkel)">
+					description = <"Malpositie (enkel)">
+				>
+				["at0203"] = <
+					text = <"Instabiliteit">
+					description = <"Instabiliteit">
+				>
+				["at0204"] = <
+					text = <"Loslating tibiacomponent (enkel)">
+					description = <"Loslating tibiacomponent (enkel)">
+				>
+				["at0205"] = <
+					text = <"Loslating taluscomponent">
+					description = <"Loslating taluscomponent">
+				>
+				["at0206"] = <
+					text = <"Artrofibrose (enkel)">
+					description = <"Artrofibrose (enkel)">
+				>
+				["at0207"] = <
+					text = <"Cystevorming">
+					description = <"Cystevorming">
+				>
+				["at0208"] = <
+					text = <"Status na enkelprotheseverwijdering">
+					description = <"Status na enkelprotheseverwijdering">
+				>
+				["at0209"] = <
+					text = <"Andere reden voor revisie (enkel)">
+					description = <"Andere reden voor revisie (enkel)">
+				>
+				["at0210"] = <
+					text = <"Infectie (schouder)">
+					description = <"Infectie (schouder)">
+				>
+				["at0211"] = <
+					text = <"Periprothetische fractuur (schouder)">
+					description = <"Periprothetische fractuur (schouder)">
+				>
+				["at0212"] = <
+					text = <"Malpositie (schouder)">
+					description = <"Malpositie (schouder)">
+				>
+				["at0213"] = <
+					text = <"(Sub) luxatie">
+					description = <"(Sub) luxatie">
+				>
+				["at0214"] = <
+					text = <"Falen subscapularis">
+					description = <"Falen subscapularis">
+				>
+				["at0215"] = <
+					text = <"Falen postero superieure rotator cuff">
+					description = <"Falen postero superieure rotator cuff">
+				>
+				["at0216"] = <
+					text = <"Loslating humeruscomponent (schouder)">
+					description = <"Loslating humeruscomponent (schouder)">
+				>
+				["at0217"] = <
+					text = <"Loslating glenoïdcomponent">
+					description = <"Loslating glenoïdcomponent">
+				>
+				["at0218"] = <
+					text = <"Progressie van glenoïd artrose">
+					description = <"Progressie van glenoïd artrose">
+				>
+				["at0219"] = <
+					text = <"Status na schouderprotheseverwijdering">
+					description = <"Status na schouderprotheseverwijdering">
+				>
+				["at0220"] = <
+					text = <"Andere reden voor revisie (schouder)">
+					description = <"Andere reden voor revisie (schouder)">
+				>
+				["at0221"] = <
+					text = <"Infectie (elleboog)">
+					description = <"Infectie (elleboog)">
+				>
+				["at0222"] = <
+					text = <"Slijtage van polyethyleen">
+					description = <"Slijtage van polyethyleen">
+				>
+				["at0223"] = <
+					text = <"Periprothetische fractuur humerus">
+					description = <"Periprothetische fractuur humerus">
+				>
+				["at0224"] = <
+					text = <"Periprothetische fractuur ulna">
+					description = <"Periprothetische fractuur ulna">
+				>
+				["at0225"] = <
+					text = <"Periprothetische fractuur radius">
+					description = <"Periprothetische fractuur radius">
+				>
+				["at0226"] = <
+					text = <"Malpositie of malalignment humerus">
+					description = <"Malpositie of malalignment humerus">
+				>
+				["at0227"] = <
+					text = <"Malpositie of malalignment ulna">
+					description = <"Malpositie of malalignment ulna">
+				>
+				["at0228"] = <
+					text = <"Malpositie of malalignment radius">
+					description = <"Malpositie of malalignment radius">
+				>
+				["at0229"] = <
+					text = <"Instabiliteit of dislocatie (elleboog)">
+					description = <"Instabiliteit of dislocatie (elleboog)">
+				>
+				["at0230"] = <
+					text = <"Metallose">
+					description = <"Metallose">
+				>
+				["at0231"] = <
+					text = <"Loslating humeruscomponent (elleboog)">
+					description = <"Loslating humeruscomponent (elleboog)">
+				>
+				["at0232"] = <
+					text = <"Loslating ulnacomponent">
+					description = <"Loslating ulnacomponent">
+				>
+				["at0233"] = <
+					text = <"Loslating radialcomponent">
+					description = <"Loslating radialcomponent">
+				>
+				["at0234"] = <
+					text = <"Prothesedissociatie">
+					description = <"Prothesedissociatie">
+				>
+				["at0235"] = <
+					text = <"Mechanische complicatie radiuskopprothese">
+					description = <"Mechanische complicatie radiuskopprothese">
+				>
+				["at0236"] = <
+					text = <"Progressie artrose na eerdere partiële artroplastiek">
+					description = <"Progressie artrose na eerdere partiële artroplastiek">
+				>
+				["at0237"] = <
+					text = <"Status na elleboogprotheseverwijdering">
+					description = <"Status na elleboogprotheseverwijdering">
+				>
+				["at0238"] = <
+					text = <"Andere reden voor revisie (elleboog)">
+					description = <"Andere reden voor revisie (elleboog)">
+				>
+				["at0239"] = <
+					text = <"Partiële revisie (enkel)">
+					description = <"Partiële revisie (enkel)">
+				>
+				["at0240"] = <
+					text = <"Totale revisie (enkel)">
+					description = <"Totale revisie (enkel)">
+				>
+				["at0241"] = <
+					text = <"Verwijdering van prothese (met evt. plaatsing spacer) (enkel)">
+					description = <"Verwijdering van prothese (met evt. plaatsing spacer) (enkel)">
+				>
+				["at0242"] = <
+					text = <"Ander type revisie, specificeer (enkel)">
+					description = <"Ander type revisie, specificeer (enkel)">
+				>
+				["at0243"] = <
+					text = <"Partiële revisie (schouder)">
+					description = <"Partiële revisie (schouder)">
+				>
+				["at0244"] = <
+					text = <"Totale revisie (schouder)">
+					description = <"Totale revisie (schouder)">
+				>
+				["at0245"] = <
+					text = <"Verwijdering van prothese (met evt. plaatsing spacer) (schouder)">
+					description = <"Verwijdering van prothese (met evt. plaatsing spacer) (schouder)">
+				>
+				["at0246"] = <
+					text = <"Ander type revisie, specificeer (schouder)">
+					description = <"Ander type revisie, specificeer (schouder)">
+				>
+				["at0247"] = <
+					text = <"Tibiacomponent gereviseerd (enkel)">
+					description = <"Tibiacomponent gereviseerd (enkel)">
+				>
+				["at0248"] = <
+					text = <"Taluscomponent gereviseerd">
+					description = <"Taluscomponent gereviseerd">
+				>
+				["at0249"] = <
+					text = <"Inlay gereviseerd (enkel)">
+					description = <"Inlay gereviseerd (enkel)">
+				>
+				["at0250"] = <
+					text = <"Humeruscomponent gereviseerd (schouder)">
+					description = <"Humeruscomponent gereviseerd (schouder)">
+				>
+				["at0251"] = <
+					text = <"Humeruskop/humerale liner gereviseerd">
+					description = <"Humeruskop/humerale liner gereviseerd">
+				>
+				["at0252"] = <
+					text = <"Glenoïdcup/glenosfeer gereviseerd">
+					description = <"Glenoïdcup/glenosfeer gereviseerd">
+				>
+				["at0253"] = <
+					text = <"Metafyse/taper gereviseerd">
+					description = <"Metafyse/taper gereviseerd">
+				>
+				["at0254"] = <
+					text = <"Glenoïd liner/baseplate gereviseerd">
+					description = <"Glenoïd liner/baseplate gereviseerd">
+				>
+				["at0255"] = <
+					text = <"Humeruscomponent gereviseerd (elleboog)">
+					description = <"Humeruscomponent gereviseerd (elleboog)">
+				>
+				["at0256"] = <
+					text = <"Ulnacomponent gereviseerd">
+					description = <"Ulnacomponent gereviseerd">
+				>
+				["at0257"] = <
+					text = <"Radiuscomponent gereviseerd">
+					description = <"Radiuscomponent gereviseerd">
+				>
+				["at0258"] = <
+					text = <"Anterieur (enkel)">
+					description = <"Anterieur (enkel)">
+				>
+				["at0259"] = <
+					text = <"Lateraal">
+					description = <"Lateraal">
+				>
+				["at0260"] = <
+					text = <"Andere benadering, specificeer (enkel)">
+					description = <"Andere benadering, specificeer (enkel)">
+				>
+				["at0261"] = <
+					text = <"Deltopectoraal">
+					description = <"Deltopectoraal">
+				>
+				["at0262"] = <
+					text = <"Anterosuperieur/ superolateraal">
+					description = <"Anterosuperieur/ superolateraal">
+				>
+				["at0263"] = <
+					text = <"Extended deltopectoraal">
+					description = <"Extended deltopectoraal">
+				>
+				["at0264"] = <
+					text = <"Andere benadering, specificeer (schouder)">
+					description = <"Andere benadering, specificeer (schouder)">
+				>
+				["at0265"] = <
+					text = <"Posterieur, Triceps-on">
+					description = <"Posterieur, Triceps-on">
+				>
+				["at0266"] = <
+					text = <"Posterieur, Tricepes-split">
+					description = <"Posterieur, Tricepes-split">
+				>
+				["at0267"] = <
+					text = <"Posterieur, Triceps-flap">
+					description = <"Posterieur, Triceps-flap">
+				>
+				["at0268"] = <
+					text = <"Posterieur, Osteotomie van het olecranon">
+					description = <"Posterieur, Osteotomie van het olecranon">
+				>
+				["at0269"] = <
+					text = <"Posterolateraal (Kocher)">
+					description = <"Posterolateraal (Kocher)">
+				>
+				["at0270"] = <
+					text = <"Extensor split (Kaplan)">
+					description = <"Extensor split (Kaplan)">
+				>
+				["at0271"] = <
+					text = <"Posterieur (Diamond pop-up)">
+					description = <"Posterieur (Diamond pop-up)">
+				>
+				["at0272"] = <
+					text = <"Andere benadering, specificeer (elleboog)">
+					description = <"Andere benadering, specificeer (elleboog)">
+				>
+				["at0273"] = <
+					text = <"Mediale malleolus osteotomie uitgevoerd">
+					description = <"Mediale malleolus osteotomie uitgevoerd">
+				>
+				["at0274"] = <
+					text = <"Achillespeesverlenging uitgevoerd">
+					description = <"Achillespeesverlenging uitgevoerd">
+				>
+				["at0275"] = <
+					text = <"LCL refixatie">
+					description = <"LCL refixatie">
+				>
+				["at0276"] = <
+					text = <"MCL refixatie">
+					description = <"MCL refixatie">
+				>
+				["at0277"] = <
+					text = <"Decompressie ulnaire zenuw">
+					description = <"Decompressie ulnaire zenuw">
+				>
+				["at0278"] = <
+					text = <"Transpositie ulnaire zenuw">
+					description = <"Transpositie ulnaire zenuw">
+				>
+				["at0279"] = <
+					text = <"Osteotomie humerus uitgevoerd">
+					description = <"Osteotomie humerus uitgevoerd">
+				>
+				["at0280"] = <
+					text = <"Osteotomie ulna uitgevoerd">
+					description = <"Osteotomie ulna uitgevoerd">
+				>
+				["at0281"] = <
+					text = <"Osteotomie radius uitgevoerd">
+					description = <"Osteotomie radius uitgevoerd">
+				>
+				["at0282"] = <
+					text = <"Nee (elleboog)">
+					description = <"Nee (elleboog)">
+				>
+				["at0283"] = <
+					text = <"Ja, autograft (elleboog)">
+					description = <"Ja, autograft (elleboog)">
+				>
+				["at0284"] = <
+					text = <"Ja, allograft (elleboog)">
+					description = <"Ja, allograft (elleboog)">
+				>
+				["at0285"] = <
+					text = <"Ja, combinatie van auto- en allograft (elleboog)">
+					description = <"Ja, combinatie van auto- en allograft (elleboog)">
+				>
+				["at0286"] = <
+					text = <"Ja, anterieure flange">
+					description = <"Ja, anterieure flange">
+				>
+				["at0287"] = <
+					text = <"Ja, botimpactie bij humerale revisie">
+					description = <"Ja, botimpactie bij humerale revisie">
+				>
+				["at0288"] = <
+					text = <"Ja, botimpactie bij ulnaire revisie">
+					description = <"Ja, botimpactie bij ulnaire revisie">
+				>
+				["at0289"] = <
+					text = <"Geen (enkel)">
+					description = <"Geen (enkel)">
+				>
+				["at0290"] = <
+					text = <"Osteosynthese (enkel)">
+					description = <"Osteosynthese (enkel)">
+				>
+				["at0291"] = <
+					text = <"Osteotomie (enkel)">
+					description = <"Osteotomie (enkel)">
+				>
+				["at0292"] = <
+					text = <"Synovectomie">
+					description = <"Synovectomie">
+				>
+				["at0293"] = <
+					text = <"Artroscopie (enkel)">
+					description = <"Artroscopie (enkel)">
+				>
+				["at0294"] = <
+					text = <"Behandeling osteochondraal botdefect">
+					description = <"Behandeling osteochondraal botdefect">
+				>
+				["at0295"] = <
+					text = <"Ligament reconstructie">
+					description = <"Ligament reconstructie">
+				>
+				["at0296"] = <
+					text = <"Achtervoetchirurgie">
+					description = <"Achtervoetchirurgie">
+				>
+				["at0297"] = <
+					text = <"Voorvoetchirurgie">
+					description = <"Voorvoetchirurgie">
+				>
+				["at0298"] = <
+					text = <"Artrodese (enkel)">
+					description = <"Artrodese (enkel)">
+				>
+				["at0299"] = <
+					text = <"Andere voorgaande operaties (enkel)">
+					description = <"Andere voorgaande operaties (enkel)">
+				>
+				["at0300"] = <
+					text = <"Geen (schouder)">
+					description = <"Geen (schouder)">
+				>
+				["at0301"] = <
+					text = <"Osteosynthese (schouder)">
+					description = <"Osteosynthese (schouder)">
+				>
+				["at0302"] = <
+					text = <"Acromioplastiek">
+					description = <"Acromioplastiek">
+				>
+				["at0303"] = <
+					text = <"Herstellen van de rotator cuff">
+					description = <"Herstellen van de rotator cuff">
+				>
+				["at0304"] = <
+					text = <"Distale clavicula resectie">
+					description = <"Distale clavicula resectie">
+				>
+				["at0305"] = <
+					text = <"Stabilisatieprocedure">
+					description = <"Stabilisatieprocedure">
+				>
+				["at0306"] = <
+					text = <"Tenotomie bicepspees">
+					description = <"Tenotomie bicepspees">
+				>
+				["at0307"] = <
+					text = <"Tenodesis bicepspees">
+					description = <"Tenodesis bicepspees">
+				>
+				["at0308"] = <
+					text = <"Peestranspositie">
+					description = <"Peestranspositie">
+				>
+				["at0309"] = <
+					text = <"Superior Capsular Reconstruction">
+					description = <"Superior Capsular Reconstruction">
+				>
+				["at0310"] = <
+					text = <"Andere voorgaande operaties (schouder)">
+					description = <"Andere voorgaande operaties (schouder)">
+				>
+				["at0311"] = <
+					text = <"Geen (elleboog)">
+					description = <"Geen (elleboog)">
+				>
+				["at0312"] = <
+					text = <"Osteosynthese (elleboog)">
+					description = <"Osteosynthese (elleboog)">
+				>
+				["at0313"] = <
+					text = <"Laterale artrotomie">
+					description = <"Laterale artrotomie">
+				>
+				["at0314"] = <
+					text = <"Mediale artrotomie">
+					description = <"Mediale artrotomie">
+				>
+				["at0315"] = <
+					text = <"Posterieure artrotomie">
+					description = <"Posterieure artrotomie">
+				>
+				["at0316"] = <
+					text = <"Artroscopie (elleboog)">
+					description = <"Artroscopie (elleboog)">
+				>
+				["at0317"] = <
+					text = <"Decompressie ulnaire zenuw">
+					description = <"Decompressie ulnaire zenuw">
+				>
+				["at0318"] = <
+					text = <"Transpositie ulnaire zenuw">
+					description = <"Transpositie ulnaire zenuw">
+				>
+				["at0319"] = <
+					text = <"Radiuskopresectie">
+					description = <"Radiuskopresectie">
+				>
+				["at0320"] = <
+					text = <"Plaat- of schroefverwijdering">
+					description = <"Plaat- of schroefverwijdering">
+				>
+				["at0321"] = <
+					text = <"Osteotomie humerus">
+					description = <"Osteotomie humerus">
+				>
+				["at0322"] = <
+					text = <"Osteotomie ulna">
+					description = <"Osteotomie ulna">
+				>
+				["at0323"] = <
+					text = <"Osteotomie radius">
+					description = <"Osteotomie radius">
+				>
+				["at0324"] = <
+					text = <"Andere voorgaande operaties (elleboog)">
+					description = <"Andere voorgaande operaties (elleboog)">
+				>
+				["at0325"] = <
+					text = <"Ongecementeerd (enkel)">
+					description = <"Ongecementeerd (enkel)">
+				>
+				["at0326"] = <
+					text = <"Gecementeerd (enkel)">
+					description = <"Gecementeerd (enkel)">
+				>
+				["at0327"] = <
+					text = <"Lavage (schouder)">
+					description = <"Lavage (schouder)">
+				>
+				["at0328"] = <
+					text = <"Vacuum (mix) (schouder)">
+					description = <"Vacuum (mix) (schouder)">
+				>
+				["at0329"] = <
+					text = <"Pressurising (schouder)">
+					description = <"Pressurising (schouder)">
+				>
+				["at0330"] = <
+					text = <"Lavage (elleboog)">
+					description = <"Lavage (elleboog)">
+				>
+				["at0331"] = <
+					text = <"Vacuum (mix) (elleboog)">
+					description = <"Vacuum (mix) (elleboog)">
+				>
+				["at0332"] = <
+					text = <"Pressurising (elleboog)">
+					description = <"Pressurising (elleboog)">
+				>
+				["at0333"] = <
+					text = <"Cement restrictor humerus">
+					description = <"Cement restrictor humerus">
+				>
+				["at0334"] = <
+					text = <"Cement restrictor ulna">
+					description = <"Cement restrictor ulna">
+				>
+				["at0335"] = <
+					text = <"Cement restrictor radius">
+					description = <"Cement restrictor radius">
+				>
+				["at0336"] = <
+					text = <"Humeruscomponent gecementeerd (schouder)">
+					description = <"Humeruscomponent gecementeerd (schouder)">
+				>
+				["at0337"] = <
+					text = <"Glenoïdcomponent gecementeerd">
+					description = <"Glenoïdcomponent gecementeerd">
+				>
+				["at0338"] = <
+					text = <"Humeruscomponent gecementeerd (elleboog)">
+					description = <"Humeruscomponent gecementeerd (elleboog)">
+				>
+				["at0339"] = <
+					text = <"Ulnacomponent gecementeerd">
+					description = <"Ulnacomponent gecementeerd">
+				>
+				["at0340"] = <
+					text = <"Radiuscomponent gecementeerd">
+					description = <"Radiuscomponent gecementeerd">
+				>
+				["at0341"] = <
+					text = <"Nee">
+					description = <"Nee">
+				>
+				["at0342"] = <
+					text = <"Ja, anatomisch">
+					description = <"Ja, anatomisch">
+				>
+				["at0343"] = <
+					text = <"Ja, niet-anatomisch">
+					description = <"Ja, niet-anatomisch">
+				>
+				["at0344"] = <
+					text = <"Nee">
+					description = <"Nee">
+				>
+				["at0345"] = <
+					text = <"Ja, gecontinueerd">
+					description = <"Ja, gecontinueerd">
+				>
+				["at0346"] = <
+					text = <"Ja, niet gecontinueerd">
+					description = <"Ja, niet gecontinueerd">
+				>
+				["at0347"] = <
+					text = <"Rechts">
+					description = <"Rechts">
+				>
+				["at0348"] = <
+					text = <"Links">
+					description = <"Links">
+				>
+				["at0349"] = <
+					text = <"Ambidexter">
+					description = <"Ambidexter">
+				>
+				["at0350"] = <
+					text = <"A1 Humeruskop gecentreerd, minimale erosie glenoïd">
+					description = <"A1 Humeruskop gecentreerd, minimale erosie glenoïd">
+				>
+				["at0351"] = <
+					text = <"A2 Humeruskop gecentreerd, centrale, evidente erosie glenoïd">
+					description = <"A2 Humeruskop gecentreerd, centrale, evidente erosie glenoïd">
+				>
+				["at0352"] = <
+					text = <"B1 Posterieure subluxatie humeruskop, versmalling posterieure gewrichtsspleet, maar zonder erosie glenoïd">
+					description = <"B1 Posterieure subluxatie humeruskop, versmalling posterieure gewrichtsspleet, maar zonder erosie glenoïd">
+				>
+				["at0353"] = <
+					text = <"B2 Posterieure subluxatie humeruskop met biconcave glenoïd">
+					description = <"B2 Posterieure subluxatie humeruskop met biconcave glenoïd">
+				>
+				["at0354"] = <
+					text = <"B3 Uniconcave, gemedialiseerde glenoïd (>15 graden retroversie) en/of posterieure (>70%) subluxatie">
+					description = <"B3 Uniconcave, gemedialiseerde glenoïd (>15 graden retroversie) en/of posterieure (>70%) subluxatie">
+				>
+				["at0355"] = <
+					text = <"C Retroversie glenoïd >25 graden ongeacht erosie">
+					description = <"C Retroversie glenoïd >25 graden ongeacht erosie">
+				>
+				["at0356"] = <
+					text = <"D Anteversie van de schouderkom (≥ 5 graden)">
+					description = <"D Anteversie van de schouderkom (≥ 5 graden)">
+				>
+				["at0357"] = <
+					text = <"Niet van toepassing, geen sprake van artrose">
+					description = <"Niet van toepassing, geen sprake van artrose">
+				>
+				["at0358"] = <
+					text = <"1-5 graden">
+					description = <"1-5 graden">
+				>
+				["at0359"] = <
+					text = <"6-10 graden">
+					description = <"6-10 graden">
+				>
+				["at0360"] = <
+					text = <"0-5 graden">
+					description = <"0-5 graden">
+				>
+				["at0361"] = <
+					text = <"6-10 graden">
+					description = <"6-10 graden">
+				>
+				["at0362"] = <
+					text = <"11-15 graden">
+					description = <"11-15 graden">
+				>
+				["at0363"] = <
+					text = <"16-20 graden">
+					description = <"16-20 graden">
+				>
+				["at0364"] = <
+					text = <"> 20 graden">
+					description = <"> 20 graden">
+				>
+				["at0365"] = <
+					text = <"1-5 graden">
+					description = <"1-5 graden">
+				>
+				["at0366"] = <
+					text = <"6-10 graden">
+					description = <"6-10 graden">
+				>
+				["at0367"] = <
+					text = <"11-15 graden">
+					description = <"11-15 graden">
+				>
+				["at0368"] = <
+					text = <"> 15 graden">
+					description = <"> 15 graden">
+				>
+				["at0369"] = <
+					text = <"0-5 graden">
+					description = <"0-5 graden">
+				>
+				["at0370"] = <
+					text = <"6-10 graden">
+					description = <"6-10 graden">
+				>
+				["at0371"] = <
+					text = <"11-15 graden">
+					description = <"11-15 graden">
+				>
+				["at0372"] = <
+					text = <"CT">
+					description = <"CT">
+				>
+				["at0373"] = <
+					text = <"MRI">
+					description = <"MRI">
+				>
+				["at0374"] = <
+					text = <"Geen CT of MRI beschikbaar">
+					description = <"Geen CT of MRI beschikbaar">
+				>
+				["at0375"] = <
+					text = <"CT">
+					description = <"CT">
+				>
+				["at0376"] = <
+					text = <"MRI">
+					description = <"MRI">
+				>
+				["at0377"] = <
+					text = <"Geen CT of MRI beschikbaar">
+					description = <"Geen CT of MRI beschikbaar">
+				>
+				["at0378"] = <
+					text = <"Totale anatomische schouderprothese">
+					description = <"Totale anatomische schouderprothese">
+				>
+				["at0379"] = <
+					text = <"Reversed schouderprothese">
+					description = <"Reversed schouderprothese">
+				>
+				["at0380"] = <
+					text = <"Hemischouderprothese">
+					description = <"Hemischouderprothese">
+				>
+				["at0381"] = <
+					text = <"Waterstofperoxide">
+					description = <"Waterstofperoxide">
+				>
+				["at0382"] = <
+					text = <"Chloorhexidine">
+					description = <"Chloorhexidine">
+				>
+				["at0383"] = <
+					text = <"Povidonjodium">
+					description = <"Povidonjodium">
+				>
+				["at0384"] = <
+					text = <"Andere huidvoorbereiding">
+					description = <"Andere huidvoorbereiding">
+				>
+				["at0385"] = <
+					text = <"Allograft">
+					description = <"Allograft">
+				>
+				["at0386"] = <
+					text = <"Autograft">
+					description = <"Autograft">
+				>
+				["at0387"] = <
+					text = <"Centrisch">
+					description = <"Centrisch">
+				>
+				["at0388"] = <
+					text = <"Wedge">
+					description = <"Wedge">
+				>
+				["at0389"] = <
+					text = <"Management met prothese">
+					description = <"Management met prothese">
+				>
+				["at0390"] = <
+					text = <"Ander type botgraft">
+					description = <"Ander type botgraft">
+				>
+				["at0391"] = <
+					text = <"Osteotomie van het tuberculum minus">
+					description = <"Osteotomie van het tuberculum minus">
+				>
+				["at0392"] = <
+					text = <"Peel off">
+					description = <"Peel off">
+				>
+				["at0393"] = <
+					text = <"Tenotomie subscapularis">
+					description = <"Tenotomie subscapularis">
+				>
+				["at0394"] = <
+					text = <"Osteotomie van het tuberculum majus">
+					description = <"Osteotomie van het tuberculum majus">
+				>
+				["at0395"] = <
+					text = <"Osteotomie tuberculum humerusschacht">
+					description = <"Osteotomie tuberculum humerusschacht">
+				>
+				["at0396"] = <
+					text = <"Andere benadering gewricht">
+					description = <"Andere benadering gewricht">
+				>
+				["at0397"] = <
+					text = <"Hechten subscap">
+					description = <"Hechten subscap">
+				>
+				["at0398"] = <
+					text = <"Hechten posterosuperior cuff">
+					description = <"Hechten posterosuperior cuff">
+				>
+				["at0399"] = <
+					text = <"Peestranspositie">
+					description = <"Peestranspositie">
+				>
+				["at0400"] = <
+					text = <"0">
+					description = <"0">
+				>
+				["at0401"] = <
+					text = <"10">
+					description = <"10">
+				>
+				["at0402"] = <
+					text = <"20">
+					description = <"20">
+				>
+				["at0403"] = <
+					text = <"30">
+					description = <"30">
+				>
+				["at0404"] = <
+					text = <"> 30 graden">
+					description = <"> 30 graden">
+				>
+				["at0405"] = <
+					text = <"Asymmetrisch reamen">
+					description = <"Asymmetrisch reamen">
+				>
+				["at0406"] = <
+					text = <"Ream and run">
+					description = <"Ream and run">
+				>
+				["at0407"] = <
+					text = <"Geen">
+					description = <"Geen">
+				>
+				["at0408"] = <
+					text = <"Botdefect glenoïd">
+					description = <"Botdefect glenoïd">
+				>
+				["at0409"] = <
+					text = <"Botdefect humerus">
+					description = <"Botdefect humerus">
+				>
+				["at0410"] = <
+					text = <"Insufficiëntie weke delen">
+					description = <"Insufficiëntie weke delen">
+				>
+				["at0411"] = <
+					text = <"C1 Gering botverlies (centraal)">
+					description = <"C1 Gering botverlies (centraal)">
+				>
+				["at0412"] = <
+					text = <"C2 Matig botverlies (centraal)">
+					description = <"C2 Matig botverlies (centraal)">
+				>
+				["at0413"] = <
+					text = <"C3 Significant botverlies (centraal)">
+					description = <"C3 Significant botverlies (centraal)">
+				>
+				["at0414"] = <
+					text = <"C4 Ernstig botverlies (centraal)">
+					description = <"C4 Ernstig botverlies (centraal)">
+				>
+				["at0415"] = <
+					text = <"E1 Gering botverlies (excentrisch)">
+					description = <"E1 Gering botverlies (excentrisch)">
+				>
+				["at0416"] = <
+					text = <"E2 Matig botverlies (excentrisch)">
+					description = <"E2 Matig botverlies (excentrisch)">
+				>
+				["at0417"] = <
+					text = <"E3 Significant botverlies (excentrisch)">
+					description = <"E3 Significant botverlies (excentrisch)">
+				>
+				["at0418"] = <
+					text = <"E4 Ernstig botverlies (excentrisch)">
+					description = <"E4 Ernstig botverlies (excentrisch)">
+				>
+				["at0419"] = <
+					text = <"Allograft">
+					description = <"Allograft">
+				>
+				["at0420"] = <
+					text = <"Autograft">
+					description = <"Autograft">
+				>
+				["at0421"] = <
+					text = <"Centrisch">
+					description = <"Centrisch">
+				>
+				["at0422"] = <
+					text = <"Wedge">
+					description = <"Wedge">
+				>
+				["at0423"] = <
+					text = <"Management met prothese">
+					description = <"Management met prothese">
+				>
+				["at0424"] = <
+					text = <"Ander type botgraft">
+					description = <"Ander type botgraft">
+				>
+				["at0425"] = <
+					text = <"Allograft">
+					description = <"Allograft">
+				>
+				["at0426"] = <
+					text = <"Autograft">
+					description = <"Autograft">
+				>
+				["at0427"] = <
+					text = <"Management met prothese">
+					description = <"Management met prothese">
+				>
+				["at0428"] = <
+					text = <"Ander type botgraft">
+					description = <"Ander type botgraft">
+				>
+				["at0429"] = <
+					text = <"Deltoideus">
+					description = <"Deltoideus">
+				>
+				["at0430"] = <
+					text = <"Teres major">
+					description = <"Teres major">
+				>
+				["at0431"] = <
+					text = <"Teres minor">
+					description = <"Teres minor">
+				>
+				["at0432"] = <
+					text = <"Pect major">
+					description = <"Pect major">
+				>
+				["at0433"] = <
+					text = <"Latissimus dorsi">
+					description = <"Latissimus dorsi">
+				>
+				["at0434"] = <
+					text = <"Gelinkt">
+					description = <"Gelinkt">
+				>
+				["at0435"] = <
+					text = <"Niet gelinkt">
+					description = <"Niet gelinkt">
+				>
+				["at0436"] = <
+					text = <"Verwijdering prothese">
+					description = <"Bij verwijdering van de prothese: alleen verwijdering, een spacer of interpositie-artroplastiek (pols).">
+				>
+				["at0437"] = <
+					text = <"Stabilisatie weke delen">
+					description = <"De stabilisatie van de weke delen (pols, duim/vinger).">
+				>
+				["at0438"] = <
+					text = <"Locatie prothese">
+					description = <"Het gewricht van de duim of vinger (CMC, MCP, PIP, DIP).">
+				>
+				["at0439"] = <
+					text = <"Positie prothese">
+					description = <"De straal: duim (1) tot pink (5).">
+				>
+				["at0440"] = <
+					text = <"Pols">
+					description = <"Pols">
+				>
+				["at0441"] = <
+					text = <"Vinger">
+					description = <"Vinger">
+				>
+				["at0442"] = <
+					text = <"Totale polsprothese">
+					description = <"Totale polsprothese">
+				>
+				["at0443"] = <
+					text = <"Hemiprothese">
+					description = <"Hemiprothese">
+				>
+				["at0444"] = <
+					text = <"Ulnakopprothese">
+					description = <"Ulnakopprothese">
+				>
+				["at0445"] = <
+					text = <"DRU-prothese">
+					description = <"DRU-prothese">
+				>
+				["at0446"] = <
+					text = <"Ander type prothese, specificeer (pols)">
+					description = <"Ander type prothese, specificeer (pols)">
+				>
+				["at0447"] = <
+					text = <"Infectie (pols)">
+					description = <"Infectie (pols)">
+				>
+				["at0448"] = <
+					text = <"Periprothetische fractuur (pols)">
+					description = <"Periprothetische fractuur (pols)">
+				>
+				["at0449"] = <
+					text = <"Instabiliteit of dislocatie (pols)">
+					description = <"Instabiliteit of dislocatie (pols)">
+				>
+				["at0450"] = <
+					text = <"Luxatie (pols)">
+					description = <"Luxatie (pols)">
+				>
+				["at0451"] = <
+					text = <"Malpositie of malalignment (pols)">
+					description = <"Malpositie of malalignment (pols)">
+				>
+				["at0452"] = <
+					text = <"Implantaatbreuk (pols)">
+					description = <"Implantaatbreuk (pols)">
+				>
+				["at0453"] = <
+					text = <"Loslating radiuscomponent">
+					description = <"Loslating radiuscomponent">
+				>
+				["at0454"] = <
+					text = <"Loslating ulnacomponent (pols)">
+					description = <"Loslating ulnacomponent (pols)">
+				>
+				["at0455"] = <
+					text = <"Loslating carpaalcomponent">
+					description = <"Loslating carpaalcomponent">
+				>
+				["at0456"] = <
+					text = <"Botresorptie rondom radiuscomponent">
+					description = <"Botresorptie rondom radiuscomponent">
+				>
+				["at0457"] = <
+					text = <"Botresorptie rondom ulnacomponent">
+					description = <"Botresorptie rondom ulnacomponent">
+				>
+				["at0458"] = <
+					text = <"Botresorptie rondom carpaalcomponent">
+					description = <"Botresorptie rondom carpaalcomponent">
+				>
+				["at0459"] = <
+					text = <"Status na polsprotheseverwijdering">
+					description = <"Status na polsprotheseverwijdering">
+				>
+				["at0460"] = <
+					text = <"Slijtage van polyethyleen (pols)">
+					description = <"Slijtage van polyethyleen (pols)">
+				>
+				["at0461"] = <
+					text = <"Andere reden voor revisie (pols)">
+					description = <"Andere reden voor revisie (pols)">
+				>
+				["at0462"] = <
+					text = <"Infectie (vinger)">
+					description = <"Infectie (vinger)">
+				>
+				["at0463"] = <
+					text = <"Malpositie of Malalignment (vinger)">
+					description = <"Malpositie of Malalignment (vinger)">
+				>
+				["at0464"] = <
+					text = <"Instabiliteit of dislocatie (vinger)">
+					description = <"Instabiliteit of dislocatie (vinger)">
+				>
+				["at0465"] = <
+					text = <"Luxatie (vinger)">
+					description = <"Luxatie (vinger)">
+				>
+				["at0466"] = <
+					text = <"Implantaatbreuk (vinger)">
+					description = <"Implantaatbreuk (vinger)">
+				>
+				["at0467"] = <
+					text = <"Loslating proximale component">
+					description = <"Loslating proximale component">
+				>
+				["at0468"] = <
+					text = <"Loslating distale component">
+					description = <"Loslating distale component">
+				>
+				["at0469"] = <
+					text = <"Botresorptie rondom proximale component">
+					description = <"Botresorptie rondom proximale component">
+				>
+				["at0470"] = <
+					text = <"Botresorptie rondom distale component">
+					description = <"Botresorptie rondom distale component">
+				>
+				["at0471"] = <
+					text = <"Status na vingerprotheseverwijdering">
+					description = <"Status na vingerprotheseverwijdering">
+				>
+				["at0472"] = <
+					text = <"Andere reden voor revisie (vinger)">
+					description = <"Andere reden voor revisie (vinger)">
+				>
+				["at0473"] = <
+					text = <"Radiuscomponent gereviseerd (pols)">
+					description = <"Radiuscomponent gereviseerd (pols)">
+				>
+				["at0474"] = <
+					text = <"Ulnacomponent gereviseerd (pols)">
+					description = <"Ulnacomponent gereviseerd (pols)">
+				>
+				["at0475"] = <
+					text = <"Inlay gereviseerd (pols)">
+					description = <"Inlay gereviseerd (pols)">
+				>
+				["at0476"] = <
+					text = <"Carpaalcomponent gereviseerd">
+					description = <"Carpaalcomponent gereviseerd">
+				>
+				["at0477"] = <
+					text = <"Proximale component gereviseerd">
+					description = <"Proximale component gereviseerd">
+				>
+				["at0478"] = <
+					text = <"Distale component gereviseerd">
+					description = <"Distale component gereviseerd">
+				>
+				["at0479"] = <
+					text = <"Dorsaal (pols)">
+					description = <"Dorsaal (pols)">
+				>
+				["at0480"] = <
+					text = <"Ulnair">
+					description = <"Ulnair">
+				>
+				["at0481"] = <
+					text = <"Gecombineerd (meerdere incisies)">
+					description = <"Gecombineerd (meerdere incisies)">
+				>
+				["at0482"] = <
+					text = <"Andere benadering, specificeer (pols)">
+					description = <"Andere benadering, specificeer (pols)">
+				>
+				["at0483"] = <
+					text = <"Dorsaal (vinger)">
+					description = <"Dorsaal (vinger)">
+				>
+				["at0484"] = <
+					text = <"Volair">
+					description = <"Volair">
+				>
+				["at0485"] = <
+					text = <"Lateraal (vinger)">
+					description = <"Lateraal (vinger)">
+				>
+				["at0486"] = <
+					text = <"Andere benadering, specificeer (vinger)">
+					description = <"Andere benadering, specificeer (vinger)">
+				>
+				["at0487"] = <
+					text = <"Darrach procedure uitgevoerd">
+					description = <"Darrach procedure uitgevoerd">
+				>
+				["at0488"] = <
+					text = <"Ulna osteotomie uitgevoerd">
+					description = <"Ulna osteotomie uitgevoerd">
+				>
+				["at0489"] = <
+					text = <"Proximale rij resectie uitgevoerd">
+					description = <"Proximale rij resectie uitgevoerd">
+				>
+				["at0490"] = <
+					text = <"Andere botprocedure">
+					description = <"Andere botprocedure">
+				>
+				["at0491"] = <
+					text = <"Osteosynthese radius">
+					description = <"Osteosynthese radius">
+				>
+				["at0492"] = <
+					text = <"Osteosynthese ulna">
+					description = <"Osteosynthese ulna">
+				>
+				["at0493"] = <
+					text = <"Osteosynthese carpus">
+					description = <"Osteosynthese carpus">
+				>
+				["at0494"] = <
+					text = <"Correctie osteotomie radius">
+					description = <"Correctie osteotomie radius">
+				>
+				["at0495"] = <
+					text = <"Correctie osteotomie ulna">
+					description = <"Correctie osteotomie ulna">
+				>
+				["at0496"] = <
+					text = <"Proximale rij resectie">
+					description = <"Proximale rij resectie">
+				>
+				["at0497"] = <
+					text = <"Totale artrodese">
+					description = <"Totale artrodese">
+				>
+				["at0498"] = <
+					text = <"Partiële artrodese">
+					description = <"Partiële artrodese">
+				>
+				["at0499"] = <
+					text = <"Sauvé-Kapandji">
+					description = <"Sauvé-Kapandji">
+				>
+				["at0500"] = <
+					text = <"Ligamentaire reconstructie">
+					description = <"Ligamentaire reconstructie">
+				>
+				["at0501"] = <
+					text = <"Andere voorgaande operaties (pols)">
+					description = <"Andere voorgaande operaties (pols)">
+				>
+				["at0502"] = <
+					text = <"Ligament reconstructie (vinger)">
+					description = <"Ligament reconstructie (vinger)">
+				>
+				["at0503"] = <
+					text = <"Artrodese (vinger)">
+					description = <"Artrodese (vinger)">
+				>
+				["at0504"] = <
+					text = <"Interpositie plastiek">
+					description = <"Interpositie plastiek">
+				>
+				["at0505"] = <
+					text = <"Osteosynthese intra-articulaire fractuur">
+					description = <"Osteosynthese intra-articulaire fractuur">
+				>
+				["at0506"] = <
+					text = <"Plaatsing spacer">
+					description = <"Plaatsing spacer">
+				>
+				["at0507"] = <
+					text = <"Andere voorgaande operaties (vinger)">
+					description = <"Andere voorgaande operaties (vinger)">
+				>
+				["at0508"] = <
+					text = <"Radiuscomponent gecementeerd (pols)">
+					description = <"Radiuscomponent gecementeerd (pols)">
+				>
+				["at0509"] = <
+					text = <"Ulnacomponent gecementeerd (pols)">
+					description = <"Ulnacomponent gecementeerd (pols)">
+				>
+				["at0510"] = <
+					text = <"Carpaalcomponent gecementeerd">
+					description = <"Carpaalcomponent gecementeerd">
+				>
+				["at0511"] = <
+					text = <"Proximale component gecementeerd">
+					description = <"Proximale component gecementeerd">
+				>
+				["at0512"] = <
+					text = <"Distale component gecementeerd">
+					description = <"Distale component gecementeerd">
+				>
+				["at0513"] = <
+					text = <"Alleen verwijdering">
+					description = <"Alleen verwijdering">
+				>
+				["at0514"] = <
+					text = <"Plaatsing spacer">
+					description = <"Plaatsing spacer">
+				>
+				["at0515"] = <
+					text = <"Met interpositie artroplastiek">
+					description = <"Met interpositie artroplastiek">
+				>
+				["at0516"] = <
+					text = <"Capsule/ligamentreconstructie">
+					description = <"Capsule/ligamentreconstructie">
+				>
+				["at0517"] = <
+					text = <"Peesreconstructie/peesomlegging">
+					description = <"Peesreconstructie/peesomlegging">
+				>
+				["at0518"] = <
+					text = <"Andere stabilisatie, specificeer (pols)">
+					description = <"Andere stabilisatie, specificeer (pols)">
+				>
+				["at0519"] = <
+					text = <"Collaterale ligamenten">
+					description = <"Collaterale ligamenten">
+				>
+				["at0520"] = <
+					text = <"Transpositie intrinsieke musculatuur">
+					description = <"Transpositie intrinsieke musculatuur">
+				>
+				["at0521"] = <
+					text = <"Kapselplastiek">
+					description = <"Kapselplastiek">
+				>
+				["at0522"] = <
+					text = <"Reinsertie/Reving  eigen pees">
+					description = <"Reinsertie/Reving  eigen pees">
+				>
+				["at0523"] = <
+					text = <"Volaire plaat">
+					description = <"Volaire plaat">
+				>
+				["at0524"] = <
+					text = <"Andere stabilisatie, specificeer (vinger)">
+					description = <"Andere stabilisatie, specificeer (vinger)">
+				>
+				["at0525"] = <
+					text = <"CMC">
+					description = <"CMC">
+				>
+				["at0526"] = <
+					text = <"MCP">
+					description = <"MCP">
+				>
+				["at0527"] = <
+					text = <"PIP">
+					description = <"PIP">
+				>
+				["at0528"] = <
+					text = <"DIP">
+					description = <"DIP">
+				>
+				["at0529"] = <
+					text = <"1">
+					description = <"1">
+				>
+				["at0530"] = <
+					text = <"2">
+					description = <"2">
+				>
+				["at0531"] = <
+					text = <"3">
+					description = <"3">
+				>
+				["at0532"] = <
+					text = <"4">
+					description = <"4">
+				>
+				["at0533"] = <
+					text = <"5">
+					description = <"5">
+				>
+			>
+		>
+	>
+	term_bindings = <
+		["LROI"] = <
+			items = <
+				["at0032"] = <[LROI::200-1]>
+				["at0033"] = <[LROI::200-2]>
+				["at0034"] = <[LROI::220-1]>
+				["at0035"] = <[LROI::220-2]>
+				["at0036"] = <[LROI::13-0]>
+				["at0037"] = <[LROI::13-1]>
+				["at0038"] = <[LROI::13-2]>
+				["at0039"] = <[LROI::13-99]>
+				["at0040"] = <[LROI::30-0]>
+				["at0041"] = <[LROI::30-1]>
+				["at0042"] = <[LROI::30-2]>
+				["at0043"] = <[LROI::30-99]>
+				["at0044"] = <[LROI::41-1]>
+				["at0045"] = <[LROI::41-2]>
+				["at0046"] = <[LROI::408-1]>
+				["at0047"] = <[LROI::408-2]>
+				["at0048"] = <[LROI::408-3]>
+				["at0049"] = <[LROI::408-4]>
+				["at0050"] = <[LROI::405-1]>
+				["at0051"] = <[LROI::405-2]>
+				["at0052"] = <[LROI::405-3]>
+				["at0053"] = <[LROI::405-4]>
+				["at0054"] = <[LROI::405-5]>
+				["at0055"] = <[LROI::405-6]>
+				["at0056"] = <[LROI::405-7]>
+				["at0057"] = <[LROI::405-8]>
+				["at0058"] = <[LROI::405-9]>
+				["at0059"] = <[LROI::405-10]>
+				["at0060"] = <[LROI::405-99]>
+				["at0061"] = <[LROI::411-1]>
+				["at0062"] = <[LROI::411-2]>
+				["at0063"] = <[LROI::411-3]>
+				["at0064"] = <[LROI::411-4]>
+				["at0065"] = <[LROI::411-5]>
+				["at0066"] = <[LROI::411-6]>
+				["at0067"] = <[LROI::411-7]>
+				["at0068"] = <[LROI::411-8]>
+				["at0069"] = <[LROI::411-9]>
+				["at0070"] = <[LROI::411-10]>
+				["at0071"] = <[LROI::411-11]>
+				["at0072"] = <[LROI::411-12]>
+				["at0073"] = <[LROI::411-13]>
+				["at0074"] = <[LROI::411-14]>
+				["at0075"] = <[LROI::411-99]>
+				["at0076"] = <[LROI::406-1]>
+				["at0077"] = <[LROI::406-2]>
+				["at0078"] = <[LROI::406-3]>
+				["at0079"] = <[LROI::406-99]>
+				["at0080"] = <[LROI::55-0]>
+				["at0081"] = <[LROI::55-1]>
+				["at0082"] = <[LROI::55-3]>
+				["at0083"] = <[LROI::55-99]>
+				["at0084"] = <[LROI::61-0]>
+				["at0085"] = <[LROI::61-1]>
+				["at0086"] = <[LROI::61-3]>
+				["at0087"] = <[LROI::61-99]>
+				["at0088"] = <[LROI::407-1]>
+				["at0089"] = <[LROI::407-2]>
+				["at0090"] = <[LROI::407-3]>
+				["at0091"] = <[LROI::407-4]>
+				["at0092"] = <[LROI::412-1]>
+				["at0093"] = <[LROI::412-2]>
+				["at0094"] = <[LROI::412-3]>
+				["at0095"] = <[LROI::412-4]>
+				["at0096"] = <[LROI::54-0]>
+				["at0097"] = <[LROI::54-1]>
+				["at0098"] = <[LROI::54-2]>
+				["at0099"] = <[LROI::54-3]>
+				["at0100"] = <[LROI::54-5]>
+				["at0101"] = <[LROI::54-6]>
+				["at0102"] = <[LROI::54-99]>
+				["at0103"] = <[LROI::444-1]>
+				["at0104"] = <[LROI::444-2]>
+				["at0105"] = <[LROI::445-1]>
+				["at0106"] = <[LROI::445-2]>
+				["at0107"] = <[LROI::401-1]>
+				["at0108"] = <[LROI::401-2]>
+				["at0109"] = <[LROI::401-3]>
+				["at0110"] = <[LROI::401-4]>
+				["at0111"] = <[LROI::409-1]>
+				["at0112"] = <[LROI::409-2]>
+				["at0113"] = <[LROI::409-3]>
+				["at0114"] = <[LROI::31-1]>
+				["at0115"] = <[LROI::31-2]>
+				["at0116"] = <[LROI::59-0]>
+				["at0117"] = <[LROI::59-1]>
+				["at0118"] = <[LROI::59-2]>
+				["at0119"] = <[LROI::59-3]>
+				["at0120"] = <[LROI::402-0]>
+				["at0121"] = <[LROI::402-1]>
+				["at0122"] = <[LROI::402-2]>
+				["at0123"] = <[LROI::402-3]>
+				["at0124"] = <[LROI::402-4]>
+				["at0125"] = <[LROI::402-5]>
+				["at0126"] = <[LROI::402-99]>
+				["at0127"] = <[LROI::410-0]>
+				["at0128"] = <[LROI::410-1]>
+				["at0129"] = <[LROI::410-2]>
+				["at0130"] = <[LROI::410-3]>
+				["at0131"] = <[LROI::410-4]>
+				["at0132"] = <[LROI::410-5]>
+				["at0133"] = <[LROI::410-6]>
+				["at0134"] = <[LROI::410-7]>
+				["at0135"] = <[LROI::410-99]>
+				["at0136"] = <[LROI::15-0]>
+				["at0137"] = <[LROI::15-1]>
+				["at0138"] = <[LROI::15-2]>
+				["at0139"] = <[LROI::439-1]>
+				["at0140"] = <[LROI::439-2]>
+				["at0141"] = <[LROI::439-3]>
+				["at0142"] = <[LROI::403-1]>
+				["at0143"] = <[LROI::404-1]>
+				["at0144"] = <[LROI::404-2]>
+				["at0187"] = <[LROI::161-0]>
+				["at0188"] = <[LROI::161-99]>
+				["at0189"] = <[LROI::154-0]>
+				["at0190"] = <[LROI::154-1]>
+				["at0191"] = <[LROI::154-2]>
+				["at0192"] = <[LROI::154-99]>
+				["at0193"] = <[LROI::174-0]>
+				["at0194"] = <[LROI::174-1]>
+				["at0195"] = <[LROI::174-2]>
+				["at0196"] = <[LROI::174-3]>
+				["at0197"] = <[LROI::174-99]>
+				["at0198"] = <[LROI::414-1]>
+				["at0199"] = <[LROI::414-2]>
+				["at0200"] = <[LROI::414-3]>
+				["at0201"] = <[LROI::414-4]>
+				["at0202"] = <[LROI::414-5]>
+				["at0203"] = <[LROI::414-6]>
+				["at0204"] = <[LROI::414-7]>
+				["at0205"] = <[LROI::414-8]>
+				["at0206"] = <[LROI::414-9]>
+				["at0207"] = <[LROI::414-10]>
+				["at0208"] = <[LROI::414-11]>
+				["at0209"] = <[LROI::414-99]>
+				["at0210"] = <[LROI::425-1]>
+				["at0211"] = <[LROI::425-2]>
+				["at0212"] = <[LROI::425-3]>
+				["at0213"] = <[LROI::425-4]>
+				["at0214"] = <[LROI::425-5]>
+				["at0215"] = <[LROI::425-6]>
+				["at0216"] = <[LROI::425-7]>
+				["at0217"] = <[LROI::425-8]>
+				["at0218"] = <[LROI::425-9]>
+				["at0219"] = <[LROI::425-10]>
+				["at0220"] = <[LROI::425-99]>
+				["at0221"] = <[LROI::431-1]>
+				["at0222"] = <[LROI::431-2]>
+				["at0223"] = <[LROI::431-3]>
+				["at0224"] = <[LROI::431-4]>
+				["at0225"] = <[LROI::431-5]>
+				["at0226"] = <[LROI::431-6]>
+				["at0227"] = <[LROI::431-7]>
+				["at0228"] = <[LROI::431-8]>
+				["at0229"] = <[LROI::431-9]>
+				["at0230"] = <[LROI::431-10]>
+				["at0231"] = <[LROI::431-11]>
+				["at0232"] = <[LROI::431-12]>
+				["at0233"] = <[LROI::431-13]>
+				["at0234"] = <[LROI::431-14]>
+				["at0235"] = <[LROI::431-15]>
+				["at0236"] = <[LROI::431-16]>
+				["at0237"] = <[LROI::431-17]>
+				["at0238"] = <[LROI::431-99]>
+				["at0239"] = <[LROI::163-0]>
+				["at0240"] = <[LROI::163-1]>
+				["at0241"] = <[LROI::163-3]>
+				["at0242"] = <[LROI::163-99]>
+				["at0243"] = <[LROI::60-0]>
+				["at0244"] = <[LROI::60-1]>
+				["at0245"] = <[LROI::60-2]>
+				["at0246"] = <[LROI::60-99]>
+				["at0247"] = <[LROI::415-1]>
+				["at0248"] = <[LROI::415-2]>
+				["at0249"] = <[LROI::415-3]>
+				["at0250"] = <[LROI::426-1]>
+				["at0251"] = <[LROI::426-2]>
+				["at0252"] = <[LROI::426-3]>
+				["at0253"] = <[LROI::426-4]>
+				["at0254"] = <[LROI::426-5]>
+				["at0255"] = <[LROI::432-1]>
+				["at0256"] = <[LROI::432-2]>
+				["at0257"] = <[LROI::432-3]>
+				["at0258"] = <[LROI::162-0]>
+				["at0259"] = <[LROI::162-1]>
+				["at0260"] = <[LROI::162-99]>
+				["at0261"] = <[LROI::155-0]>
+				["at0262"] = <[LROI::155-1]>
+				["at0263"] = <[LROI::155-2]>
+				["at0264"] = <[LROI::155-99]>
+				["at0265"] = <[LROI::173-3]>
+				["at0266"] = <[LROI::173-4]>
+				["at0267"] = <[LROI::173-5]>
+				["at0268"] = <[LROI::173-6]>
+				["at0269"] = <[LROI::173-7]>
+				["at0270"] = <[LROI::173-8]>
+				["at0271"] = <[LROI::173-10]>
+				["at0272"] = <[LROI::173-99]>
+				["at0273"] = <[LROI::446-1]>
+				["at0274"] = <[LROI::446-2]>
+				["at0275"] = <[LROI::427-1]>
+				["at0276"] = <[LROI::427-2]>
+				["at0277"] = <[LROI::427-3]>
+				["at0278"] = <[LROI::427-4]>
+				["at0279"] = <[LROI::433-5]>
+				["at0280"] = <[LROI::433-6]>
+				["at0281"] = <[LROI::433-7]>
+				["at0282"] = <[LROI::58-0]>
+				["at0283"] = <[LROI::58-1]>
+				["at0284"] = <[LROI::58-2]>
+				["at0285"] = <[LROI::58-3]>
+				["at0286"] = <[LROI::58-4]>
+				["at0287"] = <[LROI::58-5]>
+				["at0288"] = <[LROI::58-6]>
+				["at0289"] = <[LROI::413-0]>
+				["at0290"] = <[LROI::413-1]>
+				["at0291"] = <[LROI::413-2]>
+				["at0292"] = <[LROI::413-3]>
+				["at0293"] = <[LROI::413-4]>
+				["at0294"] = <[LROI::413-5]>
+				["at0295"] = <[LROI::413-6]>
+				["at0296"] = <[LROI::413-7]>
+				["at0297"] = <[LROI::413-8]>
+				["at0298"] = <[LROI::413-9]>
+				["at0299"] = <[LROI::413-99]>
+				["at0300"] = <[LROI::423-0]>
+				["at0301"] = <[LROI::423-1]>
+				["at0302"] = <[LROI::423-2]>
+				["at0303"] = <[LROI::423-3]>
+				["at0304"] = <[LROI::423-4]>
+				["at0305"] = <[LROI::423-5]>
+				["at0306"] = <[LROI::423-6]>
+				["at0307"] = <[LROI::423-7]>
+				["at0308"] = <[LROI::423-8]>
+				["at0309"] = <[LROI::423-9]>
+				["at0310"] = <[LROI::423-99]>
+				["at0311"] = <[LROI::428-0]>
+				["at0312"] = <[LROI::428-1]>
+				["at0313"] = <[LROI::428-2]>
+				["at0314"] = <[LROI::428-3]>
+				["at0315"] = <[LROI::428-4]>
+				["at0316"] = <[LROI::428-5]>
+				["at0317"] = <[LROI::428-6]>
+				["at0318"] = <[LROI::428-7]>
+				["at0319"] = <[LROI::428-8]>
+				["at0320"] = <[LROI::428-9]>
+				["at0321"] = <[LROI::428-10]>
+				["at0322"] = <[LROI::428-11]>
+				["at0323"] = <[LROI::428-12]>
+				["at0324"] = <[LROI::428-99]>
+				["at0325"] = <[LROI::16-0]>
+				["at0326"] = <[LROI::16-1]>
+				["at0327"] = <[LROI::403-2]>
+				["at0328"] = <[LROI::403-3]>
+				["at0329"] = <[LROI::403-4]>
+				["at0330"] = <[LROI::429-1]>
+				["at0331"] = <[LROI::429-2]>
+				["at0332"] = <[LROI::429-3]>
+				["at0333"] = <[LROI::429-4]>
+				["at0334"] = <[LROI::429-5]>
+				["at0335"] = <[LROI::429-6]>
+				["at0336"] = <[LROI::424-1]>
+				["at0337"] = <[LROI::424-2]>
+				["at0338"] = <[LROI::430-1]>
+				["at0339"] = <[LROI::430-2]>
+				["at0340"] = <[LROI::430-3]>
+				["at0341"] = <[LROI::164-0]>
+				["at0342"] = <[LROI::164-1]>
+				["at0343"] = <[LROI::164-2]>
+				["at0344"] = <[LROI::204-0]>
+				["at0345"] = <[LROI::204-1]>
+				["at0346"] = <[LROI::204-2]>
+				["at0347"] = <[LROI::203-1]>
+				["at0348"] = <[LROI::203-2]>
+				["at0349"] = <[LROI::203-3]>
+				["at0350"] = <[LROI::159-0]>
+				["at0351"] = <[LROI::159-1]>
+				["at0352"] = <[LROI::159-2]>
+				["at0353"] = <[LROI::159-3]>
+				["at0354"] = <[LROI::159-4]>
+				["at0355"] = <[LROI::159-5]>
+				["at0356"] = <[LROI::159-6]>
+				["at0357"] = <[LROI::159-99]>
+				["at0358"] = <[LROI::184-1]>
+				["at0359"] = <[LROI::184-2]>
+				["at0360"] = <[LROI::185-1]>
+				["at0361"] = <[LROI::185-2]>
+				["at0362"] = <[LROI::185-3]>
+				["at0363"] = <[LROI::185-4]>
+				["at0364"] = <[LROI::185-5]>
+				["at0365"] = <[LROI::186-1]>
+				["at0366"] = <[LROI::186-2]>
+				["at0367"] = <[LROI::186-3]>
+				["at0368"] = <[LROI::186-4]>
+				["at0369"] = <[LROI::187-1]>
+				["at0370"] = <[LROI::187-2]>
+				["at0371"] = <[LROI::187-3]>
+				["at0372"] = <[LROI::188-1]>
+				["at0373"] = <[LROI::188-2]>
+				["at0374"] = <[LROI::188-3]>
+				["at0375"] = <[LROI::188-1]>
+				["at0376"] = <[LROI::188-2]>
+				["at0377"] = <[LROI::188-3]>
+				["at0378"] = <[LROI::314-0]>
+				["at0379"] = <[LROI::314-1]>
+				["at0380"] = <[LROI::314-2]>
+				["at0381"] = <[LROI::416-1]>
+				["at0382"] = <[LROI::416-2]>
+				["at0383"] = <[LROI::416-3]>
+				["at0384"] = <[LROI::416-99]>
+				["at0385"] = <[LROI::420-1]>
+				["at0386"] = <[LROI::420-2]>
+				["at0387"] = <[LROI::420-3]>
+				["at0388"] = <[LROI::420-4]>
+				["at0389"] = <[LROI::420-5]>
+				["at0390"] = <[LROI::420-99]>
+				["at0391"] = <[LROI::417-1]>
+				["at0392"] = <[LROI::417-2]>
+				["at0393"] = <[LROI::417-3]>
+				["at0394"] = <[LROI::417-4]>
+				["at0395"] = <[LROI::417-5]>
+				["at0396"] = <[LROI::417-99]>
+				["at0397"] = <[LROI::418-1]>
+				["at0398"] = <[LROI::418-2]>
+				["at0399"] = <[LROI::418-3]>
+				["at0400"] = <[LROI::33-1]>
+				["at0401"] = <[LROI::33-2]>
+				["at0402"] = <[LROI::33-3]>
+				["at0403"] = <[LROI::33-4]>
+				["at0404"] = <[LROI::33-5]>
+				["at0405"] = <[LROI::34-1]>
+				["at0406"] = <[LROI::34-2]>
+				["at0407"] = <[LROI::34-3]>
+				["at0408"] = <[LROI::419-1]>
+				["at0409"] = <[LROI::419-2]>
+				["at0410"] = <[LROI::419-3]>
+				["at0411"] = <[LROI::191-1]>
+				["at0412"] = <[LROI::191-2]>
+				["at0413"] = <[LROI::191-3]>
+				["at0414"] = <[LROI::191-4]>
+				["at0415"] = <[LROI::191-5]>
+				["at0416"] = <[LROI::191-6]>
+				["at0417"] = <[LROI::191-7]>
+				["at0418"] = <[LROI::191-8]>
+				["at0419"] = <[LROI::420-1]>
+				["at0420"] = <[LROI::420-2]>
+				["at0421"] = <[LROI::420-3]>
+				["at0422"] = <[LROI::420-4]>
+				["at0423"] = <[LROI::420-5]>
+				["at0424"] = <[LROI::420-99]>
+				["at0425"] = <[LROI::421-1]>
+				["at0426"] = <[LROI::421-2]>
+				["at0427"] = <[LROI::421-3]>
+				["at0428"] = <[LROI::421-99]>
+				["at0429"] = <[LROI::422-1]>
+				["at0430"] = <[LROI::422-2]>
+				["at0431"] = <[LROI::422-3]>
+				["at0432"] = <[LROI::422-4]>
+				["at0433"] = <[LROI::422-5]>
+				["at0434"] = <[LROI::172-0]>
+				["at0435"] = <[LROI::172-1]>
+				["at0442"] = <[LROI::306-1]>
+				["at0443"] = <[LROI::306-2]>
+				["at0444"] = <[LROI::306-3]>
+				["at0445"] = <[LROI::306-4]>
+				["at0446"] = <[LROI::306-99]>
+				["at0447"] = <[LROI::441-1]>
+				["at0448"] = <[LROI::441-2]>
+				["at0449"] = <[LROI::441-3]>
+				["at0450"] = <[LROI::441-4]>
+				["at0451"] = <[LROI::441-5]>
+				["at0452"] = <[LROI::441-6]>
+				["at0453"] = <[LROI::441-7]>
+				["at0454"] = <[LROI::441-8]>
+				["at0455"] = <[LROI::441-9]>
+				["at0456"] = <[LROI::441-10]>
+				["at0457"] = <[LROI::441-11]>
+				["at0458"] = <[LROI::441-12]>
+				["at0459"] = <[LROI::441-13]>
+				["at0460"] = <[LROI::441-14]>
+				["at0461"] = <[LROI::441-99]>
+				["at0462"] = <[LROI::434-1]>
+				["at0463"] = <[LROI::434-2]>
+				["at0464"] = <[LROI::434-3]>
+				["at0465"] = <[LROI::434-4]>
+				["at0466"] = <[LROI::434-5]>
+				["at0467"] = <[LROI::434-6]>
+				["at0468"] = <[LROI::434-7]>
+				["at0469"] = <[LROI::434-8]>
+				["at0470"] = <[LROI::434-9]>
+				["at0471"] = <[LROI::434-10]>
+				["at0472"] = <[LROI::434-99]>
+				["at0473"] = <[LROI::442-1]>
+				["at0474"] = <[LROI::442-2]>
+				["at0475"] = <[LROI::442-3]>
+				["at0476"] = <[LROI::442-4]>
+				["at0477"] = <[LROI::435-1]>
+				["at0478"] = <[LROI::435-2]>
+				["at0479"] = <[LROI::307-1]>
+				["at0480"] = <[LROI::307-2]>
+				["at0481"] = <[LROI::307-3]>
+				["at0482"] = <[LROI::307-99]>
+				["at0483"] = <[LROI::301-1]>
+				["at0484"] = <[LROI::301-2]>
+				["at0485"] = <[LROI::301-3]>
+				["at0486"] = <[LROI::301-99]>
+				["at0487"] = <[LROI::443-1]>
+				["at0488"] = <[LROI::443-2]>
+				["at0489"] = <[LROI::443-3]>
+				["at0490"] = <[LROI::443-99]>
+				["at0491"] = <[LROI::438-1]>
+				["at0492"] = <[LROI::438-2]>
+				["at0493"] = <[LROI::438-3]>
+				["at0494"] = <[LROI::438-4]>
+				["at0495"] = <[LROI::438-5]>
+				["at0496"] = <[LROI::438-6]>
+				["at0497"] = <[LROI::438-7]>
+				["at0498"] = <[LROI::438-8]>
+				["at0499"] = <[LROI::438-9]>
+				["at0500"] = <[LROI::438-10]>
+				["at0501"] = <[LROI::438-99]>
+				["at0502"] = <[LROI::436-1]>
+				["at0503"] = <[LROI::436-2]>
+				["at0504"] = <[LROI::436-3]>
+				["at0505"] = <[LROI::436-4]>
+				["at0506"] = <[LROI::436-5]>
+				["at0507"] = <[LROI::436-99]>
+				["at0508"] = <[LROI::440-1]>
+				["at0509"] = <[LROI::440-2]>
+				["at0510"] = <[LROI::440-3]>
+				["at0511"] = <[LROI::437-1]>
+				["at0512"] = <[LROI::437-2]>
+				["at0513"] = <[LROI::311-1]>
+				["at0514"] = <[LROI::311-2]>
+				["at0515"] = <[LROI::311-3]>
+				["at0516"] = <[LROI::308-1]>
+				["at0517"] = <[LROI::308-2]>
+				["at0518"] = <[LROI::308-99]>
+				["at0519"] = <[LROI::302-1]>
+				["at0520"] = <[LROI::302-2]>
+				["at0521"] = <[LROI::302-3]>
+				["at0522"] = <[LROI::302-4]>
+				["at0523"] = <[LROI::302-5]>
+				["at0524"] = <[LROI::302-99]>
+				["at0525"] = <[LROI::304-1]>
+				["at0526"] = <[LROI::304-2]>
+				["at0527"] = <[LROI::304-3]>
+				["at0528"] = <[LROI::304-4]>
+				["at0529"] = <[LROI::305-1]>
+				["at0530"] = <[LROI::305-2]>
+				["at0531"] = <[LROI::305-3]>
+				["at0532"] = <[LROI::305-4]>
+				["at0533"] = <[LROI::305-5]>
+			>
+		>
+	>

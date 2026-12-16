@@ -1,0 +1,463 @@
+archetype (adl_version=1.4; uid=6327704c-32bf-5d21-9323-48703a745ba3)
+	openEHR-EHR-OBSERVATION.ses_cd.v0
+
+concept
+	[at0000]	-- Simple Endoscopic Score for Crohn's Disease
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Operationele Data Catalogus (Claude)">
+				["organisation"] = <"ITCAdvies">
+			>
+			accreditation = <"Vastgesteld door Igor Schoonbrood op 2026-11-17">
+		>
+	>
+description
+	original_author = <
+		["name"] = <"Operationele Data Catalogus">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-11-17">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record the Simple Endoscopic Score for Crohn's Disease (SES-CD): the endoscopic severity of Crohn's disease of the ileum and colon.">
+			use = <"Use to record the SES-CD at an ileocolonoscopy of an individual with Crohn's disease. Five segments (ileum, right colon, transverse colon, left colon and rectum) are each scored on four variables: size of ulcers, ulcerated surface, affected surface and presence of narrowing, each from 0 to 3. The total score is the sum over all segments. Each segment that was examined is recorded once.">
+			keywords = <"Crohn's disease", "SES-CD", "endoscopy", "ileocolonoscopy", "inflammatory bowel disease", "IBD", "score">
+			misuse = <"Not to be used for ulcerative colitis: use OBSERVATION.mayo_score. Not to be used for the Rutgeerts score of postoperative recurrence.">
+			copyright = <"© ITCAdvies">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Vastleggen van de Simple Endoscopic Score for Crohn's Disease (SES-CD): de endoscopische ernst van de ziekte van Crohn in ileum en colon.">
+			use = <"Gebruiken om de SES-CD vast te leggen bij een ileocoloscopie van een persoon met de ziekte van Crohn. Vijf segmenten (ileum, rechter colon, colon transversum, linker colon en rectum) krijgen elk een score op vier onderdelen: grootte van de ulcera, ulcererend oppervlak, aangedaan oppervlak en vernauwing, elk van 0 tot en met 3. De totaalscore is de som over alle segmenten. Elk onderzocht segment wordt één keer vastgelegd.">
+			keywords = <"ziekte van Crohn", "SES-CD", "endoscopie", "ileocoloscopie", "inflammatoire darmziekte", "IBD", "score">
+			misuse = <"Niet gebruiken bij colitis ulcerosa: gebruik daarvoor OBSERVATION.mayo_score. Niet gebruiken voor de Rutgeerts-score van postoperatief recidief.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["references"] = <"Daperno M, D'Haens G, Van Assche G, et al. Development and validation of a new, simplified endoscopic activity score for Crohn's disease: the SES-CD. Gastrointest Endosc. 2004;60(4):505-512. Usecase IBD of the Operationele Data Catalogus (plan IBD elements phase 4, 17-11-2026).">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	OBSERVATION[at0000] matches {	-- Simple Endoscopic Score for Crohn's Disease
+		data matches {
+			HISTORY[at0001] matches {	-- Event Series
+				events cardinality matches {1..*; unordered} matches {
+					EVENT[at0002] occurrences matches {0..*} matches {	-- Any event
+						data matches {
+							ITEM_TREE[at0003] matches {	-- Tree
+								items cardinality matches {0..*; unordered} matches {
+									CLUSTER[at0004] occurrences matches {0..5} matches {	-- Segment
+										items cardinality matches {1..*; unordered} matches {
+											ELEMENT[at0005] occurrences matches {1..1} matches {	-- Segment name
+												value matches {
+													DV_CODED_TEXT matches {
+														defining_code matches {
+															[local::
+															at0010, 	-- Ileum
+															at0011, 	-- Right colon
+															at0012, 	-- Transverse colon
+															at0013, 	-- Left colon
+															at0014] 	-- Rectum
+														}
+													}
+												}
+											}
+											ELEMENT[at0006] occurrences matches {0..1} matches {	-- Size of ulcers
+												value matches {
+													0|[local::at0020],	-- None
+													1|[local::at0021],	-- Aphthous ulcers
+													2|[local::at0022],	-- Large ulcers
+													3|[local::at0023]	-- Very large ulcers
+												}
+											}
+											ELEMENT[at0007] occurrences matches {0..1} matches {	-- Ulcerated surface
+												value matches {
+													0|[local::at0024],	-- None
+													1|[local::at0025],	-- Less than 10%
+													2|[local::at0026],	-- 10 to 30%
+													3|[local::at0027]	-- More than 30%
+												}
+											}
+											ELEMENT[at0008] occurrences matches {0..1} matches {	-- Affected surface
+												value matches {
+													0|[local::at0028],	-- Unaffected segment
+													1|[local::at0029],	-- Less than 50%
+													2|[local::at0030],	-- 50 to 75%
+													3|[local::at0031]	-- More than 75%
+												}
+											}
+											ELEMENT[at0009] occurrences matches {0..1} matches {	-- Presence of narrowing
+												value matches {
+													0|[local::at0032],	-- None
+													1|[local::at0033],	-- Single, can be passed
+													2|[local::at0034],	-- Multiple, can be passed
+													3|[local::at0035]	-- Cannot be passed
+												}
+											}
+											ELEMENT[at0015] occurrences matches {0..1} matches {	-- Segment score
+												value matches {
+													DV_COUNT matches {
+														magnitude matches {|0..12|}
+													}
+												}
+											}
+										}
+									}
+									ELEMENT[at0016] occurrences matches {0..1} matches {	-- Total score
+										value matches {
+											DV_COUNT matches {
+												magnitude matches {|0..56|}
+											}
+										}
+									}
+									ELEMENT[at0017] occurrences matches {0..1} matches {	-- Comment
+										value matches {
+											DV_TEXT matches {*}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		protocol matches {
+			ITEM_TREE[at0018] matches {	-- Tree
+				items cardinality matches {0..*; unordered} matches {
+					allow_archetype CLUSTER[at0019] occurrences matches {0..*} matches {	-- Extension
+						include
+							archetype_id/value matches {/.*/}
+					}
+				}
+			}
+		}
+	}
+ontology
+	terminologies_available = <"SNOMED-CT", ...>
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Simple Endoscopic Score for Crohn's Disease">
+					description = <"The endoscopic severity of Crohn's disease of the ileum and colon, scored per segment (SES-CD).">
+				>
+				["at0001"] = <
+					text = <"Event Series">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Any event">
+					description = <"Default, unspecified point in time or interval event which may be explicitly defined in a template or at run-time.">
+				>
+				["at0003"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Segment">
+					description = <"The scores of one bowel segment.">
+				>
+				["at0005"] = <
+					text = <"Segment name">
+					description = <"The bowel segment that is scored.">
+				>
+				["at0006"] = <
+					text = <"Size of ulcers">
+					description = <"The size of the ulcers in the segment (0 to 3).">
+				>
+				["at0007"] = <
+					text = <"Ulcerated surface">
+					description = <"The proportion of the surface of the segment that is ulcerated (0 to 3).">
+				>
+				["at0008"] = <
+					text = <"Affected surface">
+					description = <"The proportion of the surface of the segment that is affected by disease (0 to 3).">
+				>
+				["at0009"] = <
+					text = <"Presence of narrowing">
+					description = <"Narrowing of the lumen in the segment (0 to 3).">
+				>
+				["at0010"] = <
+					text = <"Ileum">
+					description = <"The ileum.">
+				>
+				["at0011"] = <
+					text = <"Right colon">
+					description = <"The caecum and the ascending colon.">
+				>
+				["at0012"] = <
+					text = <"Transverse colon">
+					description = <"The transverse colon.">
+				>
+				["at0013"] = <
+					text = <"Left colon">
+					description = <"The descending colon and the sigmoid.">
+				>
+				["at0014"] = <
+					text = <"Rectum">
+					description = <"The rectum.">
+				>
+				["at0015"] = <
+					text = <"Segment score">
+					description = <"The sum of the four scores of the segment (0 to 12).">
+				>
+				["at0016"] = <
+					text = <"Total score">
+					description = <"The sum of the scores of all segments; the published range is 0 to 56.">
+				>
+				["at0017"] = <
+					text = <"Comment">
+					description = <"Additional narrative about the score not captured in other fields.">
+				>
+				["at0018"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0019"] = <
+					text = <"Extension">
+					description = <"Additional information required to capture local content or to align with other reference models or formalisms.">
+				>
+				["at0020"] = <
+					text = <"None">
+					description = <"No ulcers (0).">
+				>
+				["at0021"] = <
+					text = <"Aphthous ulcers">
+					description = <"Aphthous ulcers with a diameter of 0.1 to 0.5 cm (1).">
+				>
+				["at0022"] = <
+					text = <"Large ulcers">
+					description = <"Large ulcers with a diameter of 0.5 to 2 cm (2).">
+				>
+				["at0023"] = <
+					text = <"Very large ulcers">
+					description = <"Very large ulcers with a diameter of more than 2 cm (3).">
+				>
+				["at0024"] = <
+					text = <"None">
+					description = <"No ulcerated surface (0).">
+				>
+				["at0025"] = <
+					text = <"Less than 10%">
+					description = <"Less than 10% of the surface is ulcerated (1).">
+				>
+				["at0026"] = <
+					text = <"10 to 30%">
+					description = <"10 to 30% of the surface is ulcerated (2).">
+				>
+				["at0027"] = <
+					text = <"More than 30%">
+					description = <"More than 30% of the surface is ulcerated (3).">
+				>
+				["at0028"] = <
+					text = <"Unaffected segment">
+					description = <"The segment is not affected (0).">
+				>
+				["at0029"] = <
+					text = <"Less than 50%">
+					description = <"Less than 50% of the surface is affected (1).">
+				>
+				["at0030"] = <
+					text = <"50 to 75%">
+					description = <"50 to 75% of the surface is affected (2).">
+				>
+				["at0031"] = <
+					text = <"More than 75%">
+					description = <"More than 75% of the surface is affected (3).">
+				>
+				["at0032"] = <
+					text = <"None">
+					description = <"No narrowing (0).">
+				>
+				["at0033"] = <
+					text = <"Single, can be passed">
+					description = <"A single narrowing that can be passed with the endoscope (1).">
+				>
+				["at0034"] = <
+					text = <"Multiple, can be passed">
+					description = <"Multiple narrowings that can be passed with the endoscope (2).">
+				>
+				["at0035"] = <
+					text = <"Cannot be passed">
+					description = <"A narrowing that cannot be passed with the endoscope (3).">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Simple Endoscopic Score for Crohn's Disease">
+					description = <"De endoscopische ernst van de ziekte van Crohn in ileum en colon, gescoord per segment (SES-CD).">
+				>
+				["at0001"] = <
+					text = <"Reeks gebeurtenissen">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Meting">
+					description = <"Standaard, niet nader bepaald moment of interval dat in een template of bij het vastleggen expliciet kan worden gemaakt.">
+				>
+				["at0003"] = <
+					text = <"Boom">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Segment">
+					description = <"De scores van één darmsegment.">
+				>
+				["at0005"] = <
+					text = <"Naam segment">
+					description = <"Het darmsegment dat wordt gescoord.">
+				>
+				["at0006"] = <
+					text = <"Grootte ulcera">
+					description = <"De grootte van de ulcera in het segment (0 tot en met 3).">
+				>
+				["at0007"] = <
+					text = <"Ulcererend oppervlak">
+					description = <"Het deel van het oppervlak van het segment met ulcera (0 tot en met 3).">
+				>
+				["at0008"] = <
+					text = <"Aangedaan oppervlak">
+					description = <"Het deel van het oppervlak van het segment dat is aangedaan (0 tot en met 3).">
+				>
+				["at0009"] = <
+					text = <"Vernauwing">
+					description = <"Vernauwing van het lumen in het segment (0 tot en met 3).">
+				>
+				["at0010"] = <
+					text = <"Ileum">
+					description = <"Het ileum.">
+				>
+				["at0011"] = <
+					text = <"Rechter colon">
+					description = <"Het caecum en het colon ascendens.">
+				>
+				["at0012"] = <
+					text = <"Colon transversum">
+					description = <"Het colon transversum.">
+				>
+				["at0013"] = <
+					text = <"Linker colon">
+					description = <"Het colon descendens en het sigmoïd.">
+				>
+				["at0014"] = <
+					text = <"Rectum">
+					description = <"Het rectum.">
+				>
+				["at0015"] = <
+					text = <"Score segment">
+					description = <"De som van de vier scores van het segment (0 tot en met 12).">
+				>
+				["at0016"] = <
+					text = <"Totaalscore">
+					description = <"De som van de scores van alle segmenten; het gepubliceerde bereik is 0 tot en met 56.">
+				>
+				["at0017"] = <
+					text = <"Toelichting">
+					description = <"Aanvullende toelichting bij de score die niet in andere velden past.">
+				>
+				["at0018"] = <
+					text = <"Boom">
+					description = <"@ internal @">
+				>
+				["at0019"] = <
+					text = <"Uitbreiding">
+					description = <"Aanvullende informatie om lokale inhoud vast te leggen of om aan te sluiten bij andere referentiemodellen of formalismen.">
+				>
+				["at0020"] = <
+					text = <"Geen">
+					description = <"Geen ulcera (0).">
+				>
+				["at0021"] = <
+					text = <"Afteuze ulcera">
+					description = <"Afteuze ulcera met een doorsnede van 0,1 tot 0,5 cm (1).">
+				>
+				["at0022"] = <
+					text = <"Grote ulcera">
+					description = <"Grote ulcera met een doorsnede van 0,5 tot 2 cm (2).">
+				>
+				["at0023"] = <
+					text = <"Zeer grote ulcera">
+					description = <"Zeer grote ulcera met een doorsnede van meer dan 2 cm (3).">
+				>
+				["at0024"] = <
+					text = <"Geen">
+					description = <"Geen ulcererend oppervlak (0).">
+				>
+				["at0025"] = <
+					text = <"Minder dan 10%">
+					description = <"Minder dan 10% van het oppervlak heeft ulcera (1).">
+				>
+				["at0026"] = <
+					text = <"10 tot 30%">
+					description = <"10 tot 30% van het oppervlak heeft ulcera (2).">
+				>
+				["at0027"] = <
+					text = <"Meer dan 30%">
+					description = <"Meer dan 30% van het oppervlak heeft ulcera (3).">
+				>
+				["at0028"] = <
+					text = <"Niet aangedaan">
+					description = <"Het segment is niet aangedaan (0).">
+				>
+				["at0029"] = <
+					text = <"Minder dan 50%">
+					description = <"Minder dan 50% van het oppervlak is aangedaan (1).">
+				>
+				["at0030"] = <
+					text = <"50 tot 75%">
+					description = <"50 tot 75% van het oppervlak is aangedaan (2).">
+				>
+				["at0031"] = <
+					text = <"Meer dan 75%">
+					description = <"Meer dan 75% van het oppervlak is aangedaan (3).">
+				>
+				["at0032"] = <
+					text = <"Geen">
+					description = <"Geen vernauwing (0).">
+				>
+				["at0033"] = <
+					text = <"Eén, passeerbaar">
+					description = <"Eén vernauwing die met de endoscoop te passeren is (1).">
+				>
+				["at0034"] = <
+					text = <"Meerdere, passeerbaar">
+					description = <"Meerdere vernauwingen die met de endoscoop te passeren zijn (2).">
+				>
+				["at0035"] = <
+					text = <"Niet passeerbaar">
+					description = <"Een vernauwing die met de endoscoop niet te passeren is (3).">
+				>
+			>
+		>
+	>
+	term_bindings = <
+		["SNOMED-CT"] = <
+			items = <
+				["at0000"] = <[SNOMED-CT::897114006]>
+				["at0010"] = <[SNOMED-CT::34516001]>
+				["at0011"] = <[SNOMED-CT::51342009]>
+				["at0012"] = <[SNOMED-CT::485005]>
+				["at0013"] = <[SNOMED-CT::55572008]>
+				["at0014"] = <[SNOMED-CT::34402009]>
+				["at0016"] = <[SNOMED-CT::897114006]>
+			>
+		>
+	>

@@ -1,0 +1,908 @@
+archetype (adl_version=1.4; uid=cf3933ad-5e7d-5d2d-84c0-f51487909c05)
+	openEHR-EHR-OBSERVATION.dass.v0
+
+concept
+	[at0000]	-- Depression Anxiety Stress Scale (DASS)
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Igor Schoonbrood EngD MSc">
+				["organisation"] = <"ITCAdvies">
+				["email"] = <"igor.schoonbrood@itcadvies.nl">
+				["date"] = <"2026-10-08">
+			>
+			accreditation = <"De Nederlandse versie van het instrument (vragen en antwoorden uit de vragenlijst van Nictiz of IKNL); het Engels is de officiële formulering van het instrument (zie het gebruik).">
+		>
+	>
+description
+	original_author = <
+		["name"] = <"Igor Schoonbrood EngD MSc">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-10-08">
+	>
+	details = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Vastleggen van de antwoorden op de Depression Anxiety Stress Scale (DASS).">
+			use = <"Gebruiken om de antwoorden op de DASS - Depression Anxiety Stress Scale vast te leggen, zoals de patiënt of zorgverlener ze invult. Ontworpen naar het principe van de internationale CKM voor gevalideerde instrumenten (zoals PHQ-9 en GAD-7): elke vraag is een element met een korte naam en de volledige vraagtekst als omschrijving; de antwoorden zijn ordinaal (met de ordinale waarde uit het instrument) of gecodeerd, met de oorspronkelijke code als binding. de Beurs. Auteursrecht van het instrument: © 1995 Lovibond & Lovibond (1995), Nederlandse vertaling door: E. de Beurs. Het instrument is publiek domein of door de rechthebbende vrijgegeven. Voorwaarden: De schalen mogen niet worden gewijzigd of met winst verkocht. De licentie van dit archetype (CC BY-SA 4.0) geldt alleen voor het informatiemodel, niet voor de inhoud van het instrument (vragen, antwoorden, scoring); die blijft van de rechthebbende.">
+			keywords = <"vragenlijst", "PROM", "DASS">
+			misuse = <"Niet gebruiken voor een andere vragenlijst of voor een afwijkende versie van deze vragenlijst. Niet gebruiken voor losse screeningsvragen: daarvoor zijn de screening-archetypes van de CKM.">
+			copyright = <"© ITCAdvies">
+		>
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record the answers to the Depression Anxiety Stress Scale (DASS).">
+			use = <"Use to record the answers to the DASS - Depression Anxiety Stress Scale, as completed by the patient or clinician. Designed following the principle of the international CKM for validated instruments (such as PHQ-9 and GAD-7): each question is an element with a short name and the full question text as its description; the answers are ordinal (with the ordinal value from the instrument) or coded, with the original code as a binding. de Beurs. English wording: the official DASS-42 (Depression Anxiety Stress Scales) (Lovibond, S.H. & Lovibond, P.F. (1995). Manual for the Depression Anxiety Stress Scales (2nd ed.). Sydney: Psychology Foundation.), source https://www2.psy.unsw.edu.au/dass/Download%20files/Dass42.pdf. Publiek domein volgens de auteurs (https://www2.psy.unsw.edu.au/dass/): \"The DASS questionnaire is in the public domain\". De formulieren mogen zonder beperking worden gekopieerd; de schalen mogen niet worden gewijzigd of met winst verkocht. Copyright of the instrument: © 1995 Lovibond & Lovibond (1995), Nederlandse vertaling door: E. de Beurs. The instrument is in the public domain or has been released for free use by its rights holder. Conditions: The scales may not be modified or sold for profit. The licence of this archetype (CC BY-SA 4.0) covers the information model only, not the content of the instrument (questions, answers, scoring), which remains the property of its rights holder.">
+			keywords = <"questionnaire", "PROM", "DASS">
+			misuse = <"Not to be used for another questionnaire or for a different version of this questionnaire. Not to be used for individual screening questions: use the screening archetypes of the CKM for those.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["current_contact"] = <"Igor Schoonbrood EngD MSc, ITCAdvies<igor.schoonbrood@itcadvies.nl>">
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["references"] = <"Original instrument: Lovibond, P. F., & Lovibond, S. H. (1995). The structure of negative emotional states: Comparison of the Depression Anxiety Stress Scales (DASS) with the Beck Depression and Anxiety Inventories. Behaviour Research and Therapy, 33(3), 335-343. doi:10.1016/0005-7967(94)00075-U Dutch translation or validation: de Beurs, E., Van Dyck, R., Marquenie, L. A., Lange, A., & Blonk, R. W. B. (2001). De DASS: Een vragenlijst voor het meten van depressie, angst en stress. Gedragstherapie, 34(1), 35-53. Dutch questionnaire this archetype is based on: DASS - Depression Anxiety Stress Scale (Nictiz), http://decor.nictiz.nl/fhir/Questionnaire/Q_dass__depression_anxiety_stress_scale">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	OBSERVATION[at0000] matches {	-- Depression Anxiety Stress Scale (DASS)
+		data matches {
+			HISTORY[at0001] matches {	-- Event Series
+				events cardinality matches {1..*; unordered} matches {
+					EVENT[at0002] occurrences matches {0..*} matches {	-- Any event
+						data matches {
+							ITEM_TREE[at0003] matches {	-- Tree
+								items cardinality matches {0..*; unordered} matches {
+									ELEMENT[at0006] occurrences matches {0..1} matches {	-- Upset by trivial things
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0007] occurrences matches {0..1} matches {	-- Dryness of mouth
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0008] occurrences matches {0..1} matches {	-- No positive feeling
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0009] occurrences matches {0..1} matches {	-- Breathing difficulty
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0010] occurrences matches {0..1} matches {	-- Unable to get going
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0011] occurrences matches {0..1} matches {	-- Over-reacting to situations
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0012] occurrences matches {0..1} matches {	-- Shakiness
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0013] occurrences matches {0..1} matches {	-- Difficulty relaxing
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0014] occurrences matches {0..1} matches {	-- Relief when anxious situations ended
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0015] occurrences matches {0..1} matches {	-- Nothing to look forward to
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0016] occurrences matches {0..1} matches {	-- Easily upset
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0017] occurrences matches {0..1} matches {	-- Using nervous energy
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0018] occurrences matches {0..1} matches {	-- Sad and depressed
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0019] occurrences matches {0..1} matches {	-- Impatient when delayed
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0020] occurrences matches {0..1} matches {	-- Faintness
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0021] occurrences matches {0..1} matches {	-- Loss of interest
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0022] occurrences matches {0..1} matches {	-- Not worth much as a person
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0023] occurrences matches {0..1} matches {	-- Touchy
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0024] occurrences matches {0..1} matches {	-- Perspiring without heat or exertion
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0025] occurrences matches {0..1} matches {	-- Scared without good reason
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0026] occurrences matches {0..1} matches {	-- Life not worthwhile
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0027] occurrences matches {0..1} matches {	-- Hard to wind down
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0028] occurrences matches {0..1} matches {	-- Difficulty swallowing
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0029] occurrences matches {0..1} matches {	-- No enjoyment from activities
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0030] occurrences matches {0..1} matches {	-- Aware of heart without exertion
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0031] occurrences matches {0..1} matches {	-- Down-hearted and blue
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0032] occurrences matches {0..1} matches {	-- Very irritable
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0033] occurrences matches {0..1} matches {	-- Close to panic
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0034] occurrences matches {0..1} matches {	-- Hard to calm down after upset
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0035] occurrences matches {0..1} matches {	-- Fear of being thrown by trivial task
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0036] occurrences matches {0..1} matches {	-- Unable to become enthusiastic
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0037] occurrences matches {0..1} matches {	-- Difficulty tolerating interruptions
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0038] occurrences matches {0..1} matches {	-- Nervous tension
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0039] occurrences matches {0..1} matches {	-- Pretty worthless
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0040] occurrences matches {0..1} matches {	-- Intolerant of hindrances
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0041] occurrences matches {0..1} matches {	-- Terrified
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0042] occurrences matches {0..1} matches {	-- Nothing hopeful in future
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0043] occurrences matches {0..1} matches {	-- Life meaningless
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0044] occurrences matches {0..1} matches {	-- Agitated
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0045] occurrences matches {0..1} matches {	-- Worry about panicking and looking foolish
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0046] occurrences matches {0..1} matches {	-- Trembling
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0047] occurrences matches {0..1} matches {	-- Difficulty working up initiative
+										value matches {
+											0|[local::at0048],
+											1|[local::at0049],
+											2|[local::at0050],
+											3|[local::at0051]
+										}
+									}
+									ELEMENT[at0052] occurrences matches {0..1} matches {	-- Depression
+										value matches {
+											DV_COUNT matches {
+												magnitude matches {|0..42|}
+											}
+										}
+									}
+									ELEMENT[at0053] occurrences matches {0..1} matches {	-- Anxiety
+										value matches {
+											DV_COUNT matches {
+												magnitude matches {|0..42|}
+											}
+										}
+									}
+									ELEMENT[at0054] occurrences matches {0..1} matches {	-- Stress
+										value matches {
+											DV_COUNT matches {
+												magnitude matches {|0..42|}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		protocol matches {
+			ITEM_TREE[at0004] matches {	-- Tree
+				items cardinality matches {0..*; unordered} matches {
+					allow_archetype CLUSTER[at0005] occurrences matches {0..*} matches {	-- Extension
+						include
+							archetype_id/value matches {/.*/}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	term_definitions = <
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Depression Anxiety Stress Scale (DASS)">
+					description = <"Vastleggen van de antwoorden op de Depression Anxiety Stress Scale (DASS).">
+				>
+				["at0001"] = <
+					text = <"Event Series">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Willekeurig moment">
+					description = <"Het moment waarop de vragenlijst is ingevuld.">
+				>
+				["at0003"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0005"] = <
+					text = <"Extensie">
+					description = <"Aanvullende informatie, bijvoorbeeld om aan te sluiten op FHIR.">
+				>
+				["at0006"] = <
+					text = <"Overstuur van onbelangrijke zaken">
+					description = <"DASS: 1 Ik merkte dat ik overstuur raakte van onbelangrijke zaken">
+				>
+				["at0007"] = <
+					text = <"Droge mond">
+					description = <"DASS: 2 Ik merkte dat mijn mond droog aanvoelde">
+				>
+				["at0008"] = <
+					text = <"Geen positief gevoel kunnen ervaren">
+					description = <"DASS: 3 Ik was niet in staat om ook maar enig positief gevoel te ervaren">
+				>
+				["at0009"] = <
+					text = <"Moeite met ademhalen">
+					description = <"DASS: 4 Ik had moeite met ademhalen (bijv. overmatig snel ademen, buiten adem zijn zonder me in te spannen)">
+				>
+				["at0010"] = <
+					text = <"Niet op gang komen">
+					description = <"DASS: 5 Ik kon maar niet op gang komen">
+				>
+				["at0011"] = <
+					text = <"Overdreven reageren op situaties">
+					description = <"DASS: 6 Ik had de neiging om overdreven te reageren op situaties">
+				>
+				["at0012"] = <
+					text = <"Beverig voelen">
+					description = <"DASS: 7 Ik voelde me beverig (bijv. onvast ter been zijn)">
+				>
+				["at0013"] = <
+					text = <"Moeilijk ontspannen">
+					description = <"DASS: 8 Ik vond het moeilijk me te ontspannen">
+				>
+				["at0014"] = <
+					text = <"Opgelucht als angstige situatie ophoudt">
+					description = <"DASS: 9 Er waren situaties die me zo angstig maakten dat ik erg opgelucht was wanneer het ophield">
+				>
+				["at0015"] = <
+					text = <"Niets om naar uit te kijken">
+					description = <"DASS: 10 Ik had het gevoel dat ik niets had om naar uit te kijken">
+				>
+				["at0016"] = <
+					text = <"Gemakkelijk overstuur">
+					description = <"DASS: 11 Ik merkte dat ik gemakkelijk overstuur raakte">
+				>
+				["at0017"] = <
+					text = <"Opgefokt voelen">
+					description = <"DASS: 12 Ik was erg opgefokt">
+				>
+				["at0018"] = <
+					text = <"Verdrietig en depressief voelen">
+					description = <"DASS: 13 Ik voelde me verdrietig en depressief">
+				>
+				["at0019"] = <
+					text = <"Ongeduldig bij oponthoud">
+					description = <"DASS: 14 Ik merkte dat ik erg ongeduldig werd van oponthoud (bijv. wachten op een lift, stoplichten, file)">
+				>
+				["at0020"] = <
+					text = <"Gevoel flauw te vallen">
+					description = <"DASS: 15 Ik had het gevoel flauw te gaan vallen">
+				>
+				["at0021"] = <
+					text = <"Interesse in alles verloren">
+					description = <"DASS: 16 Ik had mijn interesse in zo'n beetje alles verloren">
+				>
+				["at0022"] = <
+					text = <"Als persoon niet veel voorstellen">
+					description = <"DASS: 17 Ik had het gevoel dat ik als persoon niet veel voorstel">
+				>
+				["at0023"] = <
+					text = <"Licht geraakt">
+					description = <"DASS: 18 Ik merkte dat ik nogal licht geraakt was">
+				>
+				["at0024"] = <
+					text = <"Transpireren zonder inspanning">
+					description = <"DASS: 19 Ik transpireerde merkbaar (bijv. zweethanden) terwijl het niet warm was en ik me niet inspande">
+				>
+				["at0025"] = <
+					text = <"Angstig zonder reden">
+					description = <"DASS: 20 Ik was angstig zonder enige reden">
+				>
+				["at0026"] = <
+					text = <"Leven niet de moeite waard">
+					description = <"DASS: 21 Ik had het gevoel dat mijn leven niet de moeite waard is">
+				>
+				["at0027"] = <
+					text = <"Moeilijk op verhaal komen">
+					description = <"DASS: 22 Ik vond het moeilijk op verhaal te komen">
+				>
+				["at0028"] = <
+					text = <"Moeite met slikken">
+					description = <"DASS: 23 Ik had moeite met slikken">
+				>
+				["at0029"] = <
+					text = <"Geen plezier kunnen hebben">
+					description = <"DASS: 24 Ik was niet in staat om enig plezier te hebben bij wat ik deed">
+				>
+				["at0030"] = <
+					text = <"Hartslag voelen zonder inspanning">
+					description = <"DASS: 25 Ik was me bewust van mijn hartslag terwijl ik me niet fysiek inspande (bijv. het gevoel van een versnelde hartslag of het overslaan van het hart)">
+				>
+				["at0031"] = <
+					text = <"Somber en zwaarmoedig voelen">
+					description = <"DASS: 26 Ik voelde me somber en zwaarmoedig">
+				>
+				["at0032"] = <
+					text = <"Snel prikkelbaar">
+					description = <"DASS: 27 Ik merkte dat ik erg snel prikkelbaar was">
+				>
+				["at0033"] = <
+					text = <"Bijna in paniek">
+					description = <"DASS: 28 Ik had het gevoel dat ik bijna in paniek raakte">
+				>
+				["at0034"] = <
+					text = <"Moeilijk tot rust komen na overstuur">
+					description = <"DASS: 29 Ik vond het moeilijk tot rust te komen nadat iets me overstuur had gemaakt">
+				>
+				["at0035"] = <
+					text = <"Bang voor eenvoudige nieuwe taak">
+					description = <"DASS: 30 Ik was bang dat ik van mijn stuk zou raken bij een eenvoudige nieuwe bezigheid of taak">
+				>
+				["at0036"] = <
+					text = <"Niet enthousiast kunnen worden">
+					description = <"DASS: 31 Ik was niet in staat om over ook maar iets enthousiast te worden">
+				>
+				["at0037"] = <
+					text = <"Moeite met gestoord worden">
+					description = <"DASS: 32 Ik vond het moeilijk om te dulden dat ik gestoord werd bij wat ik aan het doen was">
+				>
+				["at0038"] = <
+					text = <"Erg nerveus">
+					description = <"DASS: 33 Ik was erg nerveus">
+				>
+				["at0039"] = <
+					text = <"Waardeloos voelen">
+					description = <"DASS: 34 Ik had het gevoel niets waard te zijn">
+				>
+				["at0040"] = <
+					text = <"Geen geduld met hindernissen">
+					description = <"DASS: 35 Ik had volstrekt geen geduld met dingen die me hinderden bij iets dat ik wilde doen">
+				>
+				["at0041"] = <
+					text = <"Ontzettend angstig">
+					description = <"DASS: 36 Ik voelde me ontzettend angstig">
+				>
+				["at0042"] = <
+					text = <"Niets in de toekomst om naar uit te zien">
+					description = <"DASS: 37 Ik kon niets in de toekomst zien om me op te verheugen">
+				>
+				["at0043"] = <
+					text = <"Leven heeft geen zin">
+					description = <"DASS: 38 Ik had het gevoel dat mijn leven geen zin had">
+				>
+				["at0044"] = <
+					text = <"Erg onrustig">
+					description = <"DASS: 39 Ik merkte dat ik erg onrustig was">
+				>
+				["at0045"] = <
+					text = <"Zorgen over paniek en belachelijk maken">
+					description = <"DASS: 40 Ik maakte me zorgen over situaties waarin ik in paniek zou raken en mezelf belachelijk zou maken">
+				>
+				["at0046"] = <
+					text = <"Beven">
+					description = <"DASS: 41 Ik merkte dat ik beefde (bijv. met de handen)">
+				>
+				["at0047"] = <
+					text = <"Moeilijk initiatief nemen">
+					description = <"DASS: 42 Ik vond het moeilijk om het initiatief te nemen om iets te gaan doen">
+				>
+				["at0048"] = <
+					text = <"0 nooit">
+					description = <"0 nooit">
+				>
+				["at0049"] = <
+					text = <"1 soms">
+					description = <"1 soms">
+				>
+				["at0050"] = <
+					text = <"2 vaak">
+					description = <"2 vaak">
+				>
+				["at0051"] = <
+					text = <"3 meestal">
+					description = <"3 meestal">
+				>
+				["at0052"] = <
+					text = <"Depressie">
+					description = <"Som van de punten van vraag 3, 5, 10, 13, 16, 17, 21, 24, 26, 31, 34, 37, 38, 42. Punten per antwoord: de ordinale waarde (0-3). Bereik 0–42. Normaal 0-9, licht 10-13, matig 14-20, ernstig 21-27, zeer ernstig 28 of hoger. Bron: handleiding DASS, Lovibond & Lovibond 1995.">
+				>
+				["at0053"] = <
+					text = <"Angst">
+					description = <"Som van de punten van vraag 2, 4, 7, 9, 15, 19, 20, 23, 25, 28, 30, 36, 40, 41. Punten per antwoord: de ordinale waarde (0-3). Bereik 0–42. Normaal 0-7, licht 8-9, matig 10-14, ernstig 15-19, zeer ernstig 20 of hoger. Bron: handleiding DASS, Lovibond & Lovibond 1995.">
+				>
+				["at0054"] = <
+					text = <"Stress">
+					description = <"Som van de punten van vraag 1, 6, 8, 11, 12, 14, 18, 22, 27, 29, 32, 33, 35, 39. Punten per antwoord: de ordinale waarde (0-3). Bereik 0–42. Normaal 0-14, licht 15-18, matig 19-25, ernstig 26-33, zeer ernstig 34 of hoger. Bron: handleiding DASS, Lovibond & Lovibond 1995.">
+				>
+			>
+		>
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Depression Anxiety Stress Scale (DASS)">
+					description = <"To record the answers to the Depression Anxiety Stress Scale (DASS).">
+				>
+				["at0001"] = <
+					text = <"Event Series">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Any event">
+					description = <"The moment the questionnaire was completed.">
+				>
+				["at0003"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0005"] = <
+					text = <"Extension">
+					description = <"Additional information, for example to align with FHIR.">
+				>
+				["at0006"] = <
+					text = <"Upset by trivial things">
+					description = <"I found myself getting upset by quite trivial things">
+				>
+				["at0007"] = <
+					text = <"Dryness of mouth">
+					description = <"I was aware of dryness of my mouth">
+				>
+				["at0008"] = <
+					text = <"No positive feeling">
+					description = <"I couldn't seem to experience any positive feeling at all">
+				>
+				["at0009"] = <
+					text = <"Breathing difficulty">
+					description = <"I experienced breathing difficulty (eg, excessively rapid breathing, breathlessness in the absence of physical exertion)">
+				>
+				["at0010"] = <
+					text = <"Unable to get going">
+					description = <"I just couldn't seem to get going">
+				>
+				["at0011"] = <
+					text = <"Over-reacting to situations">
+					description = <"I tended to over-react to situations">
+				>
+				["at0012"] = <
+					text = <"Shakiness">
+					description = <"I had a feeling of shakiness (eg, legs going to give way)">
+				>
+				["at0013"] = <
+					text = <"Difficulty relaxing">
+					description = <"I found it difficult to relax">
+				>
+				["at0014"] = <
+					text = <"Relief when anxious situations ended">
+					description = <"I found myself in situations that made me so anxious I was most relieved when they ended">
+				>
+				["at0015"] = <
+					text = <"Nothing to look forward to">
+					description = <"I felt that I had nothing to look forward to">
+				>
+				["at0016"] = <
+					text = <"Easily upset">
+					description = <"I found myself getting upset rather easily">
+				>
+				["at0017"] = <
+					text = <"Using nervous energy">
+					description = <"I felt that I was using a lot of nervous energy">
+				>
+				["at0018"] = <
+					text = <"Sad and depressed">
+					description = <"I felt sad and depressed">
+				>
+				["at0019"] = <
+					text = <"Impatient when delayed">
+					description = <"I found myself getting impatient when I was delayed in any way (eg, elevators, traffic lights, being kept waiting)">
+				>
+				["at0020"] = <
+					text = <"Faintness">
+					description = <"I had a feeling of faintness">
+				>
+				["at0021"] = <
+					text = <"Loss of interest">
+					description = <"I felt that I had lost interest in just about everything">
+				>
+				["at0022"] = <
+					text = <"Not worth much as a person">
+					description = <"I felt I wasn't worth much as a person">
+				>
+				["at0023"] = <
+					text = <"Touchy">
+					description = <"I felt that I was rather touchy">
+				>
+				["at0024"] = <
+					text = <"Perspiring without heat or exertion">
+					description = <"I perspired noticeably (eg, hands sweaty) in the absence of high temperatures or physical exertion">
+				>
+				["at0025"] = <
+					text = <"Scared without good reason">
+					description = <"I felt scared without any good reason">
+				>
+				["at0026"] = <
+					text = <"Life not worthwhile">
+					description = <"I felt that life wasn't worthwhile">
+				>
+				["at0027"] = <
+					text = <"Hard to wind down">
+					description = <"I found it hard to wind down">
+				>
+				["at0028"] = <
+					text = <"Difficulty swallowing">
+					description = <"I had difficulty in swallowing">
+				>
+				["at0029"] = <
+					text = <"No enjoyment from activities">
+					description = <"I couldn't seem to get any enjoyment out of the things I did">
+				>
+				["at0030"] = <
+					text = <"Aware of heart without exertion">
+					description = <"I was aware of the action of my heart in the absence of physical exertion (eg, sense of heart rate increase, heart missing a beat)">
+				>
+				["at0031"] = <
+					text = <"Down-hearted and blue">
+					description = <"I felt down-hearted and blue">
+				>
+				["at0032"] = <
+					text = <"Very irritable">
+					description = <"I found that I was very irritable">
+				>
+				["at0033"] = <
+					text = <"Close to panic">
+					description = <"I felt I was close to panic">
+				>
+				["at0034"] = <
+					text = <"Hard to calm down after upset">
+					description = <"I found it hard to calm down after something upset me">
+				>
+				["at0035"] = <
+					text = <"Fear of being thrown by trivial task">
+					description = <"I feared that I would be \"thrown\" by some trivial but unfamiliar task">
+				>
+				["at0036"] = <
+					text = <"Unable to become enthusiastic">
+					description = <"I was unable to become enthusiastic about anything">
+				>
+				["at0037"] = <
+					text = <"Difficulty tolerating interruptions">
+					description = <"I found it difficult to tolerate interruptions to what I was doing">
+				>
+				["at0038"] = <
+					text = <"Nervous tension">
+					description = <"I was in a state of nervous tension">
+				>
+				["at0039"] = <
+					text = <"Pretty worthless">
+					description = <"I felt I was pretty worthless">
+				>
+				["at0040"] = <
+					text = <"Intolerant of hindrances">
+					description = <"I was intolerant of anything that kept me from getting on with what I was doing">
+				>
+				["at0041"] = <
+					text = <"Terrified">
+					description = <"I felt terrified">
+				>
+				["at0042"] = <
+					text = <"Nothing hopeful in future">
+					description = <"I could see nothing in the future to be hopeful about">
+				>
+				["at0043"] = <
+					text = <"Life meaningless">
+					description = <"I felt that life was meaningless">
+				>
+				["at0044"] = <
+					text = <"Agitated">
+					description = <"I found myself getting agitated">
+				>
+				["at0045"] = <
+					text = <"Worry about panicking and looking foolish">
+					description = <"I was worried about situations in which I might panic and make a fool of myself">
+				>
+				["at0046"] = <
+					text = <"Trembling">
+					description = <"I experienced trembling (eg, in the hands)">
+				>
+				["at0047"] = <
+					text = <"Difficulty working up initiative">
+					description = <"I found it difficult to work up the initiative to do things">
+				>
+				["at0048"] = <
+					text = <"Did not apply to me at all">
+					description = <"Did not apply to me at all">
+				>
+				["at0049"] = <
+					text = <"Applied to me to some degree, or some of the time">
+					description = <"Applied to me to some degree, or some of the time">
+				>
+				["at0050"] = <
+					text = <"Applied to me to a considerable degree, or a good part of time">
+					description = <"Applied to me to a considerable degree, or a good part of time">
+				>
+				["at0051"] = <
+					text = <"Applied to me very much, or most of the time">
+					description = <"Applied to me very much, or most of the time">
+				>
+				["at0052"] = <
+					text = <"Depression">
+					description = <"Sum of the item scores of items 3, 5, 10, 13, 16, 17, 21, 24, 26, 31, 34, 37, 38, 42. Item score: the ordinal value (0-3). Range 0–42. Normal 0-9, mild 10-13, moderate 14-20, severe 21-27, extremely severe 28 or higher. Source: DASS manual, Lovibond & Lovibond 1995.">
+				>
+				["at0053"] = <
+					text = <"Anxiety">
+					description = <"Sum of the item scores of items 2, 4, 7, 9, 15, 19, 20, 23, 25, 28, 30, 36, 40, 41. Item score: the ordinal value (0-3). Range 0–42. Normal 0-7, mild 8-9, moderate 10-14, severe 15-19, extremely severe 20 or higher. Source: DASS manual, Lovibond & Lovibond 1995.">
+				>
+				["at0054"] = <
+					text = <"Stress">
+					description = <"Sum of the item scores of items 1, 6, 8, 11, 12, 14, 18, 22, 27, 29, 32, 33, 35, 39. Item score: the ordinal value (0-3). Range 0–42. Normal 0-14, mild 15-18, moderate 19-25, severe 26-33, extremely severe 34 or higher. Source: DASS manual, Lovibond & Lovibond 1995.">
+				>
+			>
+		>
+	>
+	term_bindings = <
+		["OID-2.16.840.1.113883.2.4.3.11.60.114.5.1"] = <
+			items = <
+				["at0048"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::DASS.01.01]>
+				["at0049"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::DASS.01.02]>
+				["at0050"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::DASS.01.03]>
+				["at0051"] = <[OID-2.16.840.1.113883.2.4.3.11.60.114.5.1::DASS.01.04]>
+			>
+		>
+		["SNOMED-CT"] = <
+			items = <
+				["at0050"] = <[SNOMED-CT::70232002]>
+			>
+		>
+	>

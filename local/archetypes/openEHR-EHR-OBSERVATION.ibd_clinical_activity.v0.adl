@@ -1,0 +1,675 @@
+archetype (adl_version=1.4; uid=9d2a7e41-3c5b-5f08-b6e1-7a4c2d9f1e83)
+	openEHR-EHR-OBSERVATION.ibd_clinical_activity.v0
+
+concept
+	[at0000]	-- IBD clinical disease activity
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Operationele Data Catalogus (Claude)">
+				["organisation"] = <"ITCAdvies">
+			>
+			accreditation = <"Vastgesteld door Igor Schoonbrood op 2026-11-24">
+		>
+	>
+description
+	original_author = <
+		["name"] = <"Operationele Data Catalogus">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-11-24">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record the clinical assessment of disease activity in an individual with inflammatory bowel disease at a visit: the items reported by the patient and found at examination, and the scores derived from them, the Harvey-Bradshaw Index for Crohn's disease and the Simple Clinical Colitis Activity Index (SCCAI) for ulcerative colitis.">
+			use = <"Use at each outpatient visit of a patient with inflammatory bowel disease. The clinician records the items once; the Harvey-Bradshaw Index and the SCCAI are calculated from them. The complications (HBI) and extra-intestinal manifestations (SCCAI) are counted from the record (problems, perianal findings) and stored as numbers. Record the score for the type of disease of the patient (HBI for Crohn's disease, SCCAI for ulcerative colitis); both may be recorded for IBD unclassified. The endoscopic activity is recorded with OBSERVATION.mayo_score or the SES-CD.">
+			keywords = <"inflammatory bowel disease", "Crohn's disease", "ulcerative colitis", "disease activity", "Harvey-Bradshaw Index", "SCCAI", "Walmsley">
+			misuse = <"Not to be used for the patient-reported versions of these indices (use a questionnaire), nor for the Crohn's Disease Activity Index (CDAI), which uses a seven-day diary and laboratory values.">
+			copyright = <"© ITCAdvies">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Vastleggen van de klinische beoordeling van de ziekteactiviteit bij een persoon met een inflammatoire darmziekte tijdens een bezoek: de items die de patiënt aangeeft en die bij onderzoek worden gevonden, en de daaruit afgeleide scores, de Harvey-Bradshaw Index voor de ziekte van Crohn en de Simple Clinical Colitis Activity Index (SCCAI) voor colitis ulcerosa.">
+			use = <"Gebruiken bij elk poliklinisch bezoek van een patiënt met een inflammatoire darmziekte. De arts legt de items één keer vast; de Harvey-Bradshaw Index en de SCCAI worden eruit berekend. De complicaties (HBI) en extra-intestinale manifestaties (SCCAI) worden uit het dossier geteld (problemen, perianale bevindingen) en als aantal opgeslagen. Leg de score vast die bij het type ziekte past (HBI bij de ziekte van Crohn, SCCAI bij colitis ulcerosa); bij IBD-U mogen beide. De endoscopische activiteit wordt vastgelegd met OBSERVATION.mayo_score of de SES-CD.">
+			keywords = <"inflammatoire darmziekte", "ziekte van Crohn", "colitis ulcerosa", "ziekteactiviteit", "Harvey-Bradshaw Index", "SCCAI", "Walmsley">
+			misuse = <"Niet gebruiken voor de patiëntversies van deze indices (gebruik een vragenlijst), en niet voor de Crohn's Disease Activity Index (CDAI), die een dagboek van zeven dagen en laboratoriumwaarden gebruikt.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["references"] = <"Harvey RF, Bradshaw JM. A simple index of Crohn's-disease activity. Lancet. 1980;1(8167):514. Walmsley RS, Ayres RC, Pounder RE, Allan RN. A simple clinical colitis activity index. Gut. 1998;43(1):29-32. Usecase IBD of the Operationele Data Catalogus (final IBD data set 23-11-2026, phase 2, 24-11-2026). The international and Norwegian CKM have no archetype for these indices (searched 24-11-2026).">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	OBSERVATION[at0000] matches {	-- IBD clinical disease activity
+		data matches {
+			HISTORY[at0001] matches {	-- Event Series
+				events cardinality matches {1..*; unordered} matches {
+					EVENT[at0002] occurrences matches {0..*} matches {	-- Any event
+						data matches {
+							ITEM_TREE[at0003] matches {	-- Tree
+								items cardinality matches {0..*; unordered} matches {
+							ELEMENT[at0004] occurrences matches {0..1} matches {	-- Physician global assessment
+								value matches {
+									0|[local::at0040],  	-- No activity
+									1|[local::at0041],  	-- Mild activity
+									2|[local::at0042],  	-- Moderate activity
+									3|[local::at0043]  	-- Severe activity
+								}
+							}
+							ELEMENT[at0005] occurrences matches {0..1} matches {	-- General well-being
+								value matches {
+									0|[local::at0050],  	-- Very well
+									1|[local::at0051],  	-- Slightly below par
+									2|[local::at0052],  	-- Poor
+									3|[local::at0053],  	-- Very poor
+									4|[local::at0054]  	-- Terrible
+								}
+							}
+							ELEMENT[at0006] occurrences matches {0..1} matches {	-- Abdominal pain
+								value matches {
+									0|[local::at0060],  	-- None
+									1|[local::at0061],  	-- Mild
+									2|[local::at0062],  	-- Moderate
+									3|[local::at0063]  	-- Severe
+								}
+							}
+							ELEMENT[at0007] occurrences matches {0..1} matches {	-- Stool frequency
+								value matches {
+									DV_COUNT matches {
+										magnitude matches {|>=0|}
+									}
+								}
+							}
+							ELEMENT[at0008] occurrences matches {0..1} matches {	-- Liquid stools
+								value matches {
+									DV_COUNT matches {
+										magnitude matches {|>=0|}
+									}
+								}
+							}
+							ELEMENT[at0009] occurrences matches {0..1} matches {	-- Nocturnal bowel movements
+								value matches {
+									DV_COUNT matches {
+										magnitude matches {|>=0|}
+									}
+								}
+							}
+							ELEMENT[at0010] occurrences matches {0..1} matches {	-- Urgency of defecation
+								value matches {
+									0|[local::at0070],  	-- None
+									1|[local::at0071],  	-- Hurry
+									2|[local::at0072],  	-- Immediately
+									3|[local::at0073]  	-- Incontinence
+								}
+							}
+							ELEMENT[at0011] occurrences matches {0..1} matches {	-- Blood in stool
+								value matches {
+									0|[local::at0080],  	-- None
+									1|[local::at0081],  	-- Trace
+									2|[local::at0082],  	-- Occasionally frank
+									3|[local::at0083]  	-- Usually frank
+								}
+							}
+							ELEMENT[at0012] occurrences matches {0..1} matches {	-- Mucus in stool
+								value matches {
+									DV_BOOLEAN matches {
+										value matches {True, False}
+									}
+								}
+							}
+							ELEMENT[at0013] occurrences matches {0..1} matches {	-- Abdominal mass
+								value matches {
+									0|[local::at0090],  	-- None
+									1|[local::at0091],  	-- Dubious
+									2|[local::at0092],  	-- Definite
+									3|[local::at0093]  	-- Definite and tender
+								}
+							}
+							ELEMENT[at0014] occurrences matches {0..1} matches {	-- Fatigue
+								value matches {
+									DV_COUNT matches {
+										magnitude matches {|0..10|}
+									}
+								}
+							}
+							ELEMENT[at0015] occurrences matches {0..1} matches {	-- Number of complications
+								value matches {
+									DV_COUNT matches {
+										magnitude matches {|0..8|}
+									}
+								}
+							}
+							ELEMENT[at0016] occurrences matches {0..1} matches {	-- Number of extra-intestinal manifestations
+								value matches {
+									DV_COUNT matches {
+										magnitude matches {|0..4|}
+									}
+								}
+							}
+							ELEMENT[at0017] occurrences matches {0..1} matches {	-- Harvey-Bradshaw Index
+								value matches {
+									DV_COUNT matches {
+										magnitude matches {|>=0|}
+									}
+								}
+							}
+							ELEMENT[at0018] occurrences matches {0..1} matches {	-- Harvey-Bradshaw interpretation
+								value matches {
+									DV_CODED_TEXT matches {
+										defining_code matches {
+											[local::
+											at0100,
+											at0101,
+											at0102,
+											at0103]
+										}
+									}
+								}
+							}
+							ELEMENT[at0019] occurrences matches {0..1} matches {	-- SCCAI
+								value matches {
+									DV_COUNT matches {
+										magnitude matches {|0..19|}
+									}
+								}
+							}
+							ELEMENT[at0020] occurrences matches {0..1} matches {	-- SCCAI interpretation
+								value matches {
+									DV_CODED_TEXT matches {
+										defining_code matches {
+											[local::
+											at0110,
+											at0111,
+											at0112,
+											at0113]
+										}
+									}
+								}
+							}
+							ELEMENT[at0021] occurrences matches {0..1} matches {	-- Comment
+								value matches {
+									DV_TEXT matches {*}
+								}
+							}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	terminologies_available = <"SNOMED-CT", ...>
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"IBD clinical disease activity">
+					description = <"The clinical assessment of disease activity in inflammatory bowel disease at a visit, with the Harvey-Bradshaw Index and the SCCAI.">
+				>
+				["at0001"] = <
+					text = <"Event Series">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Any event">
+					description = <"Default, unspecified point in time or interval event which may be explicitly defined in a template or at run-time.">
+				>
+				["at0003"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Physician global assessment">
+					description = <"The overall assessment of disease activity by the clinician.">
+				>
+				["at0040"] = <
+					text = <"No activity">
+					description = <"No disease activity.">
+				>
+				["at0041"] = <
+					text = <"Mild activity">
+					description = <"Mild disease activity.">
+				>
+				["at0042"] = <
+					text = <"Moderate activity">
+					description = <"Moderate disease activity.">
+				>
+				["at0043"] = <
+					text = <"Severe activity">
+					description = <"Severe disease activity.">
+				>
+				["at0005"] = <
+					text = <"General well-being">
+					description = <"The general well-being of the patient over the past day, as used in the Harvey-Bradshaw Index and the SCCAI.">
+				>
+				["at0050"] = <
+					text = <"Very well">
+					description = <"Very well.">
+				>
+				["at0051"] = <
+					text = <"Slightly below par">
+					description = <"Slightly below par.">
+				>
+				["at0052"] = <
+					text = <"Poor">
+					description = <"Poor.">
+				>
+				["at0053"] = <
+					text = <"Very poor">
+					description = <"Very poor.">
+				>
+				["at0054"] = <
+					text = <"Terrible">
+					description = <"Terrible.">
+				>
+				["at0006"] = <
+					text = <"Abdominal pain">
+					description = <"Abdominal pain over the past day, as used in the Harvey-Bradshaw Index.">
+				>
+				["at0060"] = <
+					text = <"None">
+					description = <"No abdominal pain.">
+				>
+				["at0061"] = <
+					text = <"Mild">
+					description = <"Mild abdominal pain.">
+				>
+				["at0062"] = <
+					text = <"Moderate">
+					description = <"Moderate abdominal pain.">
+				>
+				["at0063"] = <
+					text = <"Severe">
+					description = <"Severe abdominal pain.">
+				>
+				["at0007"] = <
+					text = <"Stool frequency">
+					description = <"The number of bowel movements in the past 24 hours.">
+				>
+				["at0008"] = <
+					text = <"Liquid stools">
+					description = <"The number of liquid or very soft stools in the past 24 hours, as used in the Harvey-Bradshaw Index.">
+				>
+				["at0009"] = <
+					text = <"Nocturnal bowel movements">
+					description = <"The number of bowel movements during the night, as used in the SCCAI.">
+				>
+				["at0010"] = <
+					text = <"Urgency of defecation">
+					description = <"Urgency of defecation, as used in the SCCAI.">
+				>
+				["at0070"] = <
+					text = <"None">
+					description = <"No urgency.">
+				>
+				["at0071"] = <
+					text = <"Hurry">
+					description = <"Has to hurry to the toilet.">
+				>
+				["at0072"] = <
+					text = <"Immediately">
+					description = <"Has to go immediately or stay close to a toilet.">
+				>
+				["at0073"] = <
+					text = <"Incontinence">
+					description = <"Regular incontinence.">
+				>
+				["at0011"] = <
+					text = <"Blood in stool">
+					description = <"Visible blood in the stool, as used in the SCCAI.">
+				>
+				["at0080"] = <
+					text = <"None">
+					description = <"No blood.">
+				>
+				["at0081"] = <
+					text = <"Trace">
+					description = <"A trace of blood.">
+				>
+				["at0082"] = <
+					text = <"Occasionally frank">
+					description = <"Occasionally clearly visible (less than half of the bowel movements).">
+				>
+				["at0083"] = <
+					text = <"Usually frank">
+					description = <"Usually clearly visible (more than half of the bowel movements).">
+				>
+				["at0012"] = <
+					text = <"Mucus in stool">
+					description = <"Mucus is present in the stool.">
+				>
+				["at0013"] = <
+					text = <"Abdominal mass">
+					description = <"A palpable abdominal mass at examination, as used in the Harvey-Bradshaw Index.">
+				>
+				["at0090"] = <
+					text = <"None">
+					description = <"No abdominal mass.">
+				>
+				["at0091"] = <
+					text = <"Dubious">
+					description = <"Dubious abdominal mass.">
+				>
+				["at0092"] = <
+					text = <"Definite">
+					description = <"Definite abdominal mass.">
+				>
+				["at0093"] = <
+					text = <"Definite and tender">
+					description = <"Definite and tender abdominal mass.">
+				>
+				["at0014"] = <
+					text = <"Fatigue">
+					description = <"The severity of fatigue on a scale from 0 (no fatigue) to 10 (worst fatigue).">
+				>
+				["at0015"] = <
+					text = <"Number of complications">
+					description = <"The number of complications counted in the Harvey-Bradshaw Index (arthralgia, uveitis, erythema nodosum, aphthous ulcers, pyoderma gangrenosum, anal fissure, new fistula, abscess), one point each; derived from the record.">
+				>
+				["at0016"] = <
+					text = <"Number of extra-intestinal manifestations">
+					description = <"The number of extra-intestinal manifestations counted in the SCCAI (arthralgia, uveitis, erythema nodosum, pyoderma gangrenosum), one point each; derived from the record.">
+				>
+				["at0017"] = <
+					text = <"Harvey-Bradshaw Index">
+					description = <"The total score of the Harvey-Bradshaw Index for Crohn's disease: well-being, abdominal pain, number of liquid stools, abdominal mass and complications.">
+				>
+				["at0018"] = <
+					text = <"Harvey-Bradshaw interpretation">
+					description = <"The disease activity according to the Harvey-Bradshaw Index.">
+				>
+				["at0100"] = <
+					text = <"Remission">
+					description = <"Score below 5.">
+				>
+				["at0101"] = <
+					text = <"Mild disease">
+					description = <"Score 5 to 7.">
+				>
+				["at0102"] = <
+					text = <"Moderate disease">
+					description = <"Score 8 to 16.">
+				>
+				["at0103"] = <
+					text = <"Severe disease">
+					description = <"Score above 16.">
+				>
+				["at0019"] = <
+					text = <"SCCAI">
+					description = <"The total score of the Simple Clinical Colitis Activity Index for ulcerative colitis: daytime and nocturnal bowel frequency, urgency, blood, well-being and extra-intestinal manifestations.">
+				>
+				["at0020"] = <
+					text = <"SCCAI interpretation">
+					description = <"The disease activity according to the SCCAI.">
+				>
+				["at0110"] = <
+					text = <"Remission">
+					description = <"Score 2 or lower.">
+				>
+				["at0111"] = <
+					text = <"Mild disease">
+					description = <"Score 3 to 4.">
+				>
+				["at0112"] = <
+					text = <"Active disease">
+					description = <"Score 5 to 8.">
+				>
+				["at0113"] = <
+					text = <"Severe disease">
+					description = <"Score 9 or higher.">
+				>
+				["at0021"] = <
+					text = <"Comment">
+					description = <"Additional narrative about the clinical disease activity not captured in other fields.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Klinische ziekteactiviteit IBD">
+					description = <"De klinische beoordeling van de ziekteactiviteit bij een inflammatoire darmziekte tijdens een bezoek, met de Harvey-Bradshaw Index en de SCCAI.">
+				>
+				["at0001"] = <
+					text = <"Reeks gebeurtenissen">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Meting">
+					description = <"Standaard, niet gespecificeerd tijdstip of interval dat in een template of tijdens gebruik nader kan worden bepaald.">
+				>
+				["at0003"] = <
+					text = <"Boom">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Physician global assessment">
+					description = <"Het totaaloordeel van de arts over de ziekteactiviteit.">
+				>
+				["at0040"] = <
+					text = <"Geen activiteit">
+					description = <"Geen ziekteactiviteit.">
+				>
+				["at0041"] = <
+					text = <"Milde activiteit">
+					description = <"Milde ziekteactiviteit.">
+				>
+				["at0042"] = <
+					text = <"Matige activiteit">
+					description = <"Matige ziekteactiviteit.">
+				>
+				["at0043"] = <
+					text = <"Ernstige activiteit">
+					description = <"Ernstige ziekteactiviteit.">
+				>
+				["at0005"] = <
+					text = <"Algeheel welbevinden">
+					description = <"Het algeheel welbevinden van de patiënt over de afgelopen dag, zoals in de Harvey-Bradshaw Index en de SCCAI.">
+				>
+				["at0050"] = <
+					text = <"Zeer goed">
+					description = <"Zeer goed.">
+				>
+				["at0051"] = <
+					text = <"Minder dan normaal">
+					description = <"Minder dan normaal.">
+				>
+				["at0052"] = <
+					text = <"Matig">
+					description = <"Matig.">
+				>
+				["at0053"] = <
+					text = <"Slecht">
+					description = <"Slecht.">
+				>
+				["at0054"] = <
+					text = <"Zeer slecht">
+					description = <"Zeer slecht.">
+				>
+				["at0006"] = <
+					text = <"Buikpijn">
+					description = <"Buikpijn over de afgelopen dag, zoals in de Harvey-Bradshaw Index.">
+				>
+				["at0060"] = <
+					text = <"Geen">
+					description = <"Geen buikpijn.">
+				>
+				["at0061"] = <
+					text = <"Licht">
+					description = <"Lichte buikpijn.">
+				>
+				["at0062"] = <
+					text = <"Matig">
+					description = <"Matige buikpijn.">
+				>
+				["at0063"] = <
+					text = <"Ernstig">
+					description = <"Ernstige buikpijn.">
+				>
+				["at0007"] = <
+					text = <"Ontlastingsfrequentie">
+					description = <"Het aantal keer ontlasting in de afgelopen 24 uur.">
+				>
+				["at0008"] = <
+					text = <"Diarreefrequentie">
+					description = <"Het aantal keer dunne of vloeibare ontlasting in de afgelopen 24 uur, zoals in de Harvey-Bradshaw Index.">
+				>
+				["at0009"] = <
+					text = <"Nachtelijke ontlasting">
+					description = <"Het aantal keer ontlasting in de nacht, zoals in de SCCAI.">
+				>
+				["at0010"] = <
+					text = <"Urgentie">
+					description = <"Aandrang tot ontlasting, zoals in de SCCAI.">
+				>
+				["at0070"] = <
+					text = <"Geen">
+					description = <"Geen urgentieklachten.">
+				>
+				["at0071"] = <
+					text = <"Moet snel naar het toilet">
+					description = <"Moet snel naar het toilet.">
+				>
+				["at0072"] = <
+					text = <"Moet meteen naar het toilet">
+					description = <"Moet meteen naar het toilet of in de buurt van een toilet blijven.">
+				>
+				["at0073"] = <
+					text = <"Regelmatig incontinentie">
+					description = <"Regelmatig incontinentie.">
+				>
+				["at0011"] = <
+					text = <"Bloed bij ontlasting">
+					description = <"Zichtbaar bloed bij de ontlasting, zoals in de SCCAI.">
+				>
+				["at0080"] = <
+					text = <"Geen">
+					description = <"Geen bloed.">
+				>
+				["at0081"] = <
+					text = <"Spoortje">
+					description = <"Een spoortje bloed.">
+				>
+				["at0082"] = <
+					text = <"Af en toe duidelijk zichtbaar">
+					description = <"Af en toe duidelijk zichtbaar (bij minder dan de helft van de defecaties).">
+				>
+				["at0083"] = <
+					text = <"Meestal duidelijk zichtbaar">
+					description = <"Meestal duidelijk zichtbaar (bij meer dan de helft van de defecaties).">
+				>
+				["at0012"] = <
+					text = <"Slijm bij ontlasting">
+					description = <"Er zit slijm bij de ontlasting.">
+				>
+				["at0013"] = <
+					text = <"Abdominale massa">
+					description = <"Een voelbare massa in de buik bij onderzoek, zoals in de Harvey-Bradshaw Index.">
+				>
+				["at0090"] = <
+					text = <"Geen">
+					description = <"Geen abdominale massa.">
+				>
+				["at0091"] = <
+					text = <"Dubieus">
+					description = <"Dubieuze abdominale massa.">
+				>
+				["at0092"] = <
+					text = <"Zeker">
+					description = <"Zekere abdominale massa.">
+				>
+				["at0093"] = <
+					text = <"Zeker en pijnlijk">
+					description = <"Zekere en pijnlijke abdominale massa.">
+				>
+				["at0014"] = <
+					text = <"Vermoeidheid">
+					description = <"De ernst van de vermoeidheid op een schaal van 0 (geen) tot 10 (ergst denkbaar).">
+				>
+				["at0015"] = <
+					text = <"Aantal complicaties">
+					description = <"Het aantal complicaties voor de Harvey-Bradshaw Index (artralgie, uveïtis, erythema nodosum, aften, pyoderma gangrenosum, fissura ani, nieuwe fistel, abces), één punt per stuk; afgeleid uit het dossier.">
+				>
+				["at0016"] = <
+					text = <"Aantal extra-intestinale manifestaties">
+					description = <"Het aantal extra-intestinale manifestaties voor de SCCAI (artralgie, uveïtis, erythema nodosum, pyoderma gangrenosum), één punt per stuk; afgeleid uit het dossier.">
+				>
+				["at0017"] = <
+					text = <"Harvey-Bradshaw Index">
+					description = <"De totaalscore van de Harvey-Bradshaw Index voor de ziekte van Crohn: welbevinden, buikpijn, aantal vloeibare ontlastingen, abdominale massa en complicaties.">
+				>
+				["at0018"] = <
+					text = <"Interpretatie Harvey-Bradshaw">
+					description = <"De ziekteactiviteit volgens de Harvey-Bradshaw Index.">
+				>
+				["at0100"] = <
+					text = <"Remissie">
+					description = <"Score lager dan 5.">
+				>
+				["at0101"] = <
+					text = <"Milde ziekteactiviteit">
+					description = <"Score 5 tot en met 7.">
+				>
+				["at0102"] = <
+					text = <"Matige ziekteactiviteit">
+					description = <"Score 8 tot en met 16.">
+				>
+				["at0103"] = <
+					text = <"Ernstige ziekteactiviteit">
+					description = <"Score hoger dan 16.">
+				>
+				["at0019"] = <
+					text = <"SCCAI">
+					description = <"De totaalscore van de Simple Clinical Colitis Activity Index voor colitis ulcerosa: frequentie overdag en in de nacht, urgentie, bloed, welbevinden en extra-intestinale manifestaties.">
+				>
+				["at0020"] = <
+					text = <"Interpretatie SCCAI">
+					description = <"De ziekteactiviteit volgens de SCCAI.">
+				>
+				["at0110"] = <
+					text = <"Remissie">
+					description = <"Score 2 of lager.">
+				>
+				["at0111"] = <
+					text = <"Milde ziekteactiviteit">
+					description = <"Score 3 tot en met 4.">
+				>
+				["at0112"] = <
+					text = <"Actieve ziekte">
+					description = <"Score 5 tot en met 8.">
+				>
+				["at0113"] = <
+					text = <"Ernstige colitis">
+					description = <"Score 9 of hoger.">
+				>
+				["at0021"] = <
+					text = <"Toelichting">
+					description = <"Aanvullende toelichting bij de klinische ziekteactiviteit die niet in de andere velden past.">
+				>
+			>
+		>
+	>
+	term_bindings = <
+		["SNOMED-CT"] = <
+			items = <
+				["at0012"] = <[SNOMED-CT::271864008]>
+				["at0017"] = <[SNOMED-CT::273508005]>
+			>
+		>
+	>

@@ -1,0 +1,638 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="openEHR/v1/Template">
+	<id>75c8bd0f-5d4d-51dc-96db-debf6f21dada</id>
+	<name>ITCAdvies Geboortezorg - Maternity care.v12</name>
+	<description>
+		<original_author>
+			<item><key>name</key><value>Operationele Data Catalogus</value></item>
+			<item><key>organisation</key><value>ITCAdvies</value></item>
+			<item><key>email</key><value>igor.schoonbrood@itcadvies.nl</value></item>
+		</original_author>
+		<lifecycle_state>Initial</lifecycle_state>
+		<details>
+			<purpose>What the maternity carer records daily: the maternity care, the check of the mother (temperature, pulse, blood pressure, bowel function, wound, and the Barthel index when self-reliance differs from what was expected), care for the child, and for the child feeding, behaviour, temperature and weight (FO 2.5.4: Kraamweek).</purpose>
+			<keywords>
+				<item>Maternity care</item>
+				<item>Geboortezorg</item>
+				<item>Process template</item>
+				<item>Usecase template</item>
+				<item>ITCAdvies</item>
+				<item>Operational Data Catalogue</item>
+			</keywords>
+			<use>Process template of the use case Geboortezorg (Maternity period at home), composed by the Data Catalogue (ITCAdvies) from the templates of the data elements Maternity care, Postnatal check mother, Barthel index, Body temperature, Pulse rate, Blood pressure, Bowel function, Wound, Care for child, Infant feeding pattern, Infant behaviour, Body weight. Each data element is an optional section; within it the paths equal those of the template of the data element. Building blocks (data element templates, taken over unchanged): Maternity care (nl.itcadvies::openEHR-EHR-COMPOSITION.maternity_care.v1.0.0); Postnatal check mother (nl.itcadvies::openEHR-EHR-COMPOSITION.postnatal_check_mother.v2.1.0); Barthel index (nl.itcadvies::openEHR-EHR-COMPOSITION.barthel_index.v1.1.0); Body temperature (nl.itcadvies::openEHR-EHR-COMPOSITION.body_temperature.v2.0.0); Pulse rate (nl.itcadvies::openEHR-EHR-COMPOSITION.pulse_rate.v2.0.0); Blood pressure (nl.itcadvies::openEHR-EHR-COMPOSITION.blood_pressure.v1.1.0); Bowel function (nl.itcadvies::openEHR-EHR-COMPOSITION.bowel_function.v1.0.0); Wound (nl.itcadvies::openEHR-EHR-COMPOSITION.wound.v5.2.0); Care for child (nl.itcadvies::openEHR-EHR-COMPOSITION.care_for_child.v2.1.0); Infant feeding pattern (nl.itcadvies::openEHR-EHR-COMPOSITION.infant_feeding_pattern.v1.0.0); Infant behaviour (nl.itcadvies::openEHR-EHR-COMPOSITION.infant_behaviour.v2.0.0); Body weight (nl.itcadvies::openEHR-EHR-COMPOSITION.body_weight.v2.0.0). This use case does not narrow them.</use>
+			<misuse>Not for data outside this process step; for a single data element use the template of that data element.</misuse>
+			<copyright>© ITCAdvies</copyright>
+		</details>
+		<other_details>
+			<item><key>custodian_organisation</key><value>ITCAdvies</value></item>
+			<item><key>original_namespace</key><value>nl.itcadvies</value></item>
+			<item><key>original_publisher</key><value>ITCAdvies</value></item>
+			<item><key>custodian_namespace</key><value>nl.itcadvies</value></item>
+			<item><key>licence</key><value>This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</value></item>
+			<item><key>references</key><value>Use case Geboortezorg in the Data Catalogue, proof of concept by ITCAdvies; process step: Maternity period at home; building blocks: the templates of the data elements Maternity care, Postnatal check mother, Barthel index, Body temperature, Pulse rate, Blood pressure, Bowel function, Wound, Care for child, Infant feeding pattern, Infant behaviour, Body weight; Regional CDR Standards Framework (ITCAdvies), agreements AF-35 and AF-48.</value></item>
+			<item><key>purpose_nl</key><value>Wat de kraamverzorgende dagelijks vastlegt: de kraamzorg, de kraamcontrole van de moeder (temperatuur, pols, bloeddruk, darmfunctie, wond, en de Barthel-index als de zelfredzaamheid anders is dan verwacht), de zorg voor het kind, en bij het kind de voeding, het gedrag, de temperatuur en het gewicht (FO 2.5.4: Kraamweek).</value></item>
+			<item><key>use_nl</key><value>Procestemplate van de usecase Geboortezorg (Kraamperiode thuis), door de Operationele Data Catalogus (ITCAdvies) samengesteld uit de templates van de data-elementen Kraamzorg, Kraamcontrole moeder, Barthel-index, Lichaamstemperatuur, Polsfrequentie, Bloeddruk, Darmfunctie, Wond, Zorg voor kind, Voedingspatroon zuigeling, Gedrag zuigeling, Lichaamsgewicht. Elk data-element is een optionele sectie; daarbinnen zijn de paden gelijk aan die in de template van het data-element. Bouwstenen (templates van de data-elementen, ongewijzigd overgenomen): Kraamzorg (nl.itcadvies::openEHR-EHR-COMPOSITION.maternity_care.v1.0.0); Kraamcontrole moeder (nl.itcadvies::openEHR-EHR-COMPOSITION.postnatal_check_mother.v2.1.0); Barthel-index (nl.itcadvies::openEHR-EHR-COMPOSITION.barthel_index.v1.1.0); Lichaamstemperatuur (nl.itcadvies::openEHR-EHR-COMPOSITION.body_temperature.v2.0.0); Polsfrequentie (nl.itcadvies::openEHR-EHR-COMPOSITION.pulse_rate.v2.0.0); Bloeddruk (nl.itcadvies::openEHR-EHR-COMPOSITION.blood_pressure.v1.1.0); Darmfunctie (nl.itcadvies::openEHR-EHR-COMPOSITION.bowel_function.v1.0.0); Wond (nl.itcadvies::openEHR-EHR-COMPOSITION.wound.v5.2.0); Zorg voor kind (nl.itcadvies::openEHR-EHR-COMPOSITION.care_for_child.v2.1.0); Voedingspatroon zuigeling (nl.itcadvies::openEHR-EHR-COMPOSITION.infant_feeding_pattern.v1.0.0); Gedrag zuigeling (nl.itcadvies::openEHR-EHR-COMPOSITION.infant_behaviour.v2.0.0); Lichaamsgewicht (nl.itcadvies::openEHR-EHR-COMPOSITION.body_weight.v2.0.0). Deze usecase perkt ze niet in.</value></item>
+			<item><key>misuse_nl</key><value>Niet voor gegevens buiten deze processtap; gebruik voor één data-element de template van dat data-element.</value></item>
+		</other_details>
+	</description>
+	<definition xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Maternity care" max="1">
+			<Item xsi:type="ACTION" archetype_id="openEHR-EHR-ACTION.service.v1" path="/items" min="1" max="1">
+				<Rule path="/description[at0001]/items[at0012]" max="0" />
+				<Rule path="/description[at0001]/items[at0013]" max="0" />
+				<Rule path="/description[at0001]/items[at0014]" max="0" />
+				<Rule path="/description[at0001]/items[at0021]" max="0" />
+				<Rule path="/description[at0001]/items[at0025]" max="0" />
+				<Rule path="/description[at0001]/items[at0032]" max="0" />
+				<Rule path="/protocol[at0015]/items[at0016]" max="0" />
+				<Rule path="/protocol[at0015]/items[at0018]" max="0" />
+				<Rule path="/description[at0001]/items[at0011]">
+					<constraint xsi:type="textConstraint">
+						<includedValues>SNOMED-CT::133906008::Kraamzorg</includedValues>
+					</constraint>
+				</Rule>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.maternity_care_details.v0" path="/description[at0001]/items" max="1">
+					<Rule path="/items[at0004]" max="0" />
+					<Rule path="/items[at0005]" max="0" />
+					<Rule path="/items[at0006]" max="0" />
+				</Items>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Postnatal check mother" max="1">
+			<Item xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.exam.v1" path="/items" min="1" max="1">
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0004]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0006]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0011]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/state[at0009]/items[at0013]" max="0" />
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.exam.v2" path="/data[at0001]/events[at0002]/data[at0003]/items" max="1">
+					<Rule path="/items[at0001]">
+						<constraint xsi:type="textConstraint">
+							<includedValues>SNOMED-CT::364196001::Blaasfunctie (mictie)</includedValues>
+							<includedValues>SNOMED-CT::249211006::Lochia</includedValues>
+							<includedValues>SNOMED-CT::249016007::Fundusstand (vervallen code)</includedValues>
+							<includedValues>SNOMED-CT::364253002::Fundusstand</includedValues>
+							<includedValues>SNOMED-CT::116339002::Borsten</includedValues>
+							<includedValues>SNOMED-CT::116312005::Benen</includedValues>
+							<includedValues>SNOMED-CT::124734007::Perineum</includedValues>
+						</constraint>
+					</Rule>
+					<Rule path="/items[at0006]">
+						<constraint xsi:type="textConstraint" limitToList="false">
+							<includedValues>SNOMED-CT::165234001::Volledig continent (urine) (vervallen code)</includedValues>
+							<includedValues>SNOMED-CT::45850009::Volledig continent (urine)</includedValues>
+							<includedValues>SNOMED-CT::165233007::Soms incontinent (urine)</includedValues>
+							<includedValues>SNOMED-CT::165232002::Incontinent (urine)</includedValues>
+							<includedValues>SNOMED-CT::249275009::Mictiedrang</includedValues>
+							<includedValues>SNOMED-CT::162135003::Lichte urine (vervallen code)</includedValues>
+							<includedValues>SNOMED-CT::167234002::Lichte urine</includedValues>
+							<includedValues>SNOMED-CT::720001001::Donkergele urine</includedValues>
+							<includedValues>SNOMED-CT::167233008::Oranje urine</includedValues>
+							<includedValues>SNOMED-CT::88746009::Zwarte urine</includedValues>
+							<includedValues>SNOMED-CT::718403007::Verminderde urineproductie</includedValues>
+							<includedValues>SNOMED-CT::102834005::Normale mictie</includedValues>
+							<includedValues>SNOMED-CT::718402002::Toegenomen urineproductie</includedValues>
+							<includedValues>SNOMED-CT::289585005::Normale lochia</includedValues>
+							<includedValues>SNOMED-CT::289581001::Weinig lochia</includedValues>
+							<includedValues>SNOMED-CT::289580000::Veel lochia</includedValues>
+							<includedValues>SNOMED-CT::276375002::Stinkende lochia</includedValues>
+							<includedValues>SNOMED-CT::146381000146107::Grote stolsels in lochia</includedValues>
+							<includedValues>SNOMED-CT::137181000146105::Benen normaal</includedValues>
+							<includedValues>SNOMED-CT::128060009::Varices</includedValues>
+							<includedValues>SNOMED-CT::247441003::Erytheem</includedValues>
+							<includedValues>SNOMED-CT::449614009::Zwelling onderbeen</includedValues>
+							<includedValues>SNOMED-CT::289854007::Perineum intact</includedValues>
+							<includedValues>SNOMED-CT::302227002::Ecchymose</includedValues>
+							<includedValues>SNOMED-CT::289863009::Oedemateus perineum</includedValues>
+							<includedValues>SNOMED-CT::225565007::Perineale pijn</includedValues>
+							<includedValues>SNOMED-CT::70153002::Hemorroïden</includedValues>
+							<includedValues>SNOMED-CT::385494008::Hematoom</includedValues>
+						</constraint>
+					</Rule>
+					<Rule path="/items[at0012]">
+						<constraint xsi:type="textConstraint">
+							<includedValues>SNOMED-CT::7771000::Links</includedValues>
+							<includedValues>SNOMED-CT::24028007::Rechts</includedValues>
+							<includedValues>SNOMED-CT::51440002::Beide zijden</includedValues>
+						</constraint>
+					</Rule>
+				</Items>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.device.v1" path="/protocol[at0007]/items" max="1">
+					<Rule path="/items[at0002]" max="0" />
+					<Rule path="/items[at0004]" max="0" />
+					<Rule path="/items[at0005]" max="0" />
+					<Rule path="/items[at0006]" max="0" />
+					<Rule path="/items[at0007]" max="0" />
+					<Rule path="/items[at0008]" max="0" />
+					<Rule path="/items[at0020]" max="0" />
+					<Rule path="/items[at0021]" max="0" />
+					<Rule path="/items[at0022]" max="0" />
+					<Rule path="/items[at0023]" max="0" />
+					<Rule path="/items[at0024]" max="0" />
+					<Rule path="/items[at0025]" max="0" />
+				</Items>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Barthel index" max="1">
+			<Item xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.modified_barthel_index.v0" path="/items" min="1" max="1">
+				<Rule path="/data[at0002]/events[at0003]/data[at0001]/items[at0047]" max="0" />
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Body temperature" max="1">
+			<Item xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.body_temperature.v2" path="/items" min="1" max="1">
+				<Rule path="/data[at0002]/events[at0003]/state[at0029]/items[at0030]" max="0" />
+				<Rule path="/data[at0002]/events[at0003]/state[at0029]/items[at0041]" max="0" />
+				<Rule path="/data[at0002]/events[at0003]/state[at0029]/items[at0065]" max="0" />
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.device.v1" path="/protocol[at0020]/items" max="1">
+					<Rule path="/items[at0002]" max="0" />
+					<Rule path="/items[at0004]" max="0" />
+					<Rule path="/items[at0005]" max="0" />
+					<Rule path="/items[at0006]" max="0" />
+					<Rule path="/items[at0007]" max="0" />
+					<Rule path="/items[at0008]" max="0" />
+					<Rule path="/items[at0022]" max="0" />
+					<Rule path="/items[at0023]" max="0" />
+					<Rule path="/items[at0024]" max="0" />
+					<Rule path="/items[at0025]" max="0" />
+				</Items>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Pulse rate" max="1">
+			<Item xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.pulse.v2" path="/items" min="1" max="1">
+				<Rule path="/data[at0002]/events[at0003]/data[at0001]/items[at1005]" max="0" />
+				<Rule path="/data[at0002]/events[at0003]/data[at0001]/items[at1022]" max="0" />
+				<Rule path="/data[at0002]/events[at0003]/data[at0001]/items[at1023]" max="0" />
+				<Rule path="/data[at0002]/events[at0003]/data[at0001]/items[at1030]" max="0" />
+				<Rule path="/data[at0002]/events[at0003]/data[at0001]/items[at1055]" max="0" />
+				<Rule path="/data[at0002]/events[at0003]/state[at0012]/items[at1018]" max="0" />
+				<Rule path="/data[at0002]/events[at1036]" max="0" />
+				<Rule path="/protocol[at0010]/items[at1037]" max="0" />
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.device.v1" path="/protocol[at0010]/items" max="1">
+					<Rule path="/items[at0002]" max="0" />
+					<Rule path="/items[at0004]" max="0" />
+					<Rule path="/items[at0005]" max="0" />
+					<Rule path="/items[at0006]" max="0" />
+					<Rule path="/items[at0007]" max="0" />
+					<Rule path="/items[at0008]" max="0" />
+					<Rule path="/items[at0022]" max="0" />
+					<Rule path="/items[at0023]" max="0" />
+					<Rule path="/items[at0024]" max="0" />
+					<Rule path="/items[at0025]" max="0" />
+				</Items>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Blood pressure" max="1">
+			<Item xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.blood_pressure.v2" path="/items" min="1" max="1">
+				<Rule path="/data[at0001]/events[at0006]/data[at0003]/items[at1007]" max="0" />
+				<Rule path="/data[at0001]/events[at0006]/data[at0003]/items[at1059]" max="0" />
+				<Rule path="/data[at0001]/events[at0006]/state[at0007]/items[at1005]" max="0" />
+				<Rule path="/data[at0001]/events[at0006]/state[at0007]/items[at1043]" max="0" />
+				<Rule path="/data[at0001]/events[at0006]/state[at0007]/items[at1052]" max="0" />
+				<Rule path="/data[at0001]/events[at1042]" max="0" />
+				<Rule path="/protocol[at0011]/items[at0014]" max="0" />
+				<Rule path="/protocol[at0011]/items[at1038]" max="0" />
+				<Rule path="/protocol[at0011]/items[at1054]" max="0" />
+				<Rule path="/protocol[at0011]/items[at1055]" max="0" />
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.anatomical_location.v1" path="/protocol[at0011]/items" name="AnatomicalLocation-v1.0.4(2024EN)" max="1">
+					<Rule path="/items[at0023]" max="0" />
+					<Rule path="/items[at0055]" max="0" />
+					<Rule path="/items[at0064]" max="0" />
+					<Rule path="/items[at0065]" max="0" />
+					<Rule path="/items[at0001]">
+						<constraint xsi:type="textConstraint" limitToList="false">
+							<includedValues>SNOMED-CT::40983000::Structuur van bovenarm</includedValues>
+							<includedValues>SNOMED-CT::68367000::Structuur van bovenbeen</includedValues>
+							<includedValues>SNOMED-CT::8205005::Structuur van polsregio</includedValues>
+							<includedValues>SNOMED-CT::344001::Structuur van regio van enkel</includedValues>
+							<includedValues>SNOMED-CT::125685002::Structuur van digitus van hand</includedValues>
+							<includedValues>SNOMED-CT::30021000::Structuur van onderbeen</includedValues>
+						</constraint>
+					</Rule>
+				</Items>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.device.v1" path="/protocol[at0011]/items" max="1">
+					<Rule path="/items[at0002]" max="0" />
+					<Rule path="/items[at0004]" max="0" />
+					<Rule path="/items[at0005]" max="0" />
+					<Rule path="/items[at0006]" max="0" />
+					<Rule path="/items[at0007]" max="0" />
+					<Rule path="/items[at0008]" max="0" />
+					<Rule path="/items[at0022]" max="0" />
+					<Rule path="/items[at0023]" max="0" />
+					<Rule path="/items[at0024]" max="0" />
+					<Rule path="/items[at0025]" max="0" />
+				</Items>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Bowel function" max="1">
+			<Item xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.faecal_output.v0" path="/items" min="1" max="1">
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0004]" max="0" />
+				<Rule path="/protocol[at0008]/items[at0009]" max="0" />
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.exam_faeces.v0" path="/data[at0001]/events[at0002]/data[at0003]/items" max="1">
+					<Rule path="/items[at0003]" max="0" />
+					<Rule path="/items[at0006]" max="0" />
+					<Rule path="/items[at0007]" max="0" />
+					<Rule path="/items[at0013]" max="0" />
+					<Rule path="/items[at0012]">
+						<constraint xsi:type="textConstraint" limitToList="false">
+							<includedValues>SNOMED-CT::167605001::Kleur van feces normaal</includedValues>
+							<includedValues>SNOMED-CT::167609007::Groene feces</includedValues>
+							<includedValues>SNOMED-CT::167607009::Gele feces</includedValues>
+							<includedValues>SNOMED-CT::267055007::Zwarte feces</includedValues>
+							<includedValues>SNOMED-CT::267056008::Grijswitte feces</includedValues>
+							<includedValues>SNOMED-CT::64412006::Rode feces</includedValues>
+						</constraint>
+					</Rule>
+					<Rule path="/items[at0014]">
+						<constraint xsi:type="textConstraint">
+							<includedValues>zib-DefecatieConsistentie::Type1::Losse harde keutels, zoals noten</includedValues>
+							<includedValues>zib-DefecatieConsistentie::Type2::Als een worst, maar klonterig</includedValues>
+							<includedValues>zib-DefecatieConsistentie::Type3::Als een worst, maar met barstjes aan de buitenkant</includedValues>
+							<includedValues>zib-DefecatieConsistentie::Type4::Als een worst of slang, glad en zacht</includedValues>
+							<includedValues>zib-DefecatieConsistentie::Type5::Zachte keutels met duidelijke randen</includedValues>
+							<includedValues>zib-DefecatieConsistentie::Type6::Zachte stukjes met gehavende randen</includedValues>
+							<includedValues>zib-DefecatieConsistentie::Type7::Helemaal vloeibaar</includedValues>
+						</constraint>
+					</Rule>
+				</Items>
+			</Item>
+			<Item xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.functional_ability.v0" path="/items" max="1">
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0005]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0007]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0008]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0010]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/state[at0013]/items[at0014]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/state[at0013]/items[at0029]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/state[at0013]/items[at0030]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0004]">
+					<constraint xsi:type="textConstraint">
+						<includedValues>SNOMED-CT::129008009::Darmcontrole</includedValues>
+					</constraint>
+				</Rule>
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0006]">
+					<constraint xsi:type="textConstraint">
+						<includedValues>SNOMED-CT::72042002::Incontinentie voor feces</includedValues>
+						<includedValues>SNOMED-CT::165230005::Incidenteel ontlastingsverlies</includedValues>
+						<includedValues>SNOMED-CT::24029004::Volledig continent voor ontlasting</includedValues>
+					</constraint>
+				</Rule>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.device.v1" path="/data[at0001]/events[at0002]/state[at0013]/items" max="1">
+					<Rule path="/items[at0002]" max="0" />
+					<Rule path="/items[at0003]" max="0" />
+					<Rule path="/items[at0004]" max="0" />
+					<Rule path="/items[at0005]" max="0" />
+					<Rule path="/items[at0006]" max="0" />
+					<Rule path="/items[at0007]" max="0" />
+					<Rule path="/items[at0008]" max="0" />
+					<Rule path="/items[at0020]" max="0" />
+					<Rule path="/items[at0021]" max="0" />
+					<Rule path="/items[at0022]" max="0" />
+					<Rule path="/items[at0023]" max="0" />
+					<Rule path="/items[at0024]" max="0" />
+					<Rule path="/items[at0025]" max="0" />
+				</Items>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Wound" max="1">
+			<Item xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.problem_diagnosis.v1" path="/items">
+				<Rule path="/data[at0001]/items[at0003]" max="0" />
+				<Rule path="/data[at0001]/items[at0005]" max="0" />
+				<Rule path="/data[at0001]/items[at0009]" max="0" />
+				<Rule path="/data[at0001]/items[at0012]" max="0" />
+				<Rule path="/data[at0001]/items[at0030]" max="0" />
+				<Rule path="/data[at0001]/items[at0072]" max="0" />
+				<Rule path="/data[at0001]/items[at0073]" max="0" />
+				<Rule path="/data[at0001]/items[at0078]" max="0" />
+				<Rule path="/data[at0001]/items[at0079]" max="0" />
+				<Rule path="/data[at0001]/items[at0080]" max="0" />
+				<Rule path="/protocol[at0032]/items[at0070]" max="0" />
+				<Rule path="/data[at0001]/items[at0002]">
+					<constraint xsi:type="textConstraint" limitToList="false">
+						<includedValues>SNOMED-CT::112633009::Operatiewond</includedValues>
+						<includedValues>SNOMED-CT::416462003::Verwonding</includedValues>
+						<includedValues>SNOMED-CT::125643001::Traumatische open wond</includedValues>
+						<includedValues>SNOMED-CT::95344007::Ulcus van onderste extremiteit (vervallen code)</includedValues>
+						<includedValues>SNOMED-CT::711168000::Ulcus van onderste extremiteit</includedValues>
+						<includedValues>SNOMED-CT::94579000::Metastase in huid</includedValues>
+						<includedValues>SNOMED-CT::403722002::Röntgenulcus</includedValues>
+						<includedValues>SNOMED-CT::371087003::Diabetisch voetulcus</includedValues>
+						<includedValues>SNOMED-CT::428220001::Skin tear</includedValues>
+					</constraint>
+				</Rule>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.exam_wound.v0" path="/data[at0001]/items" max="1">
+					<Rule path="/items[at0001]" max="0" />
+					<Rule path="/items[at0003]" max="0" />
+					<Rule path="/items[at0006]" max="0" />
+					<Rule path="/items[at0007]" max="0" />
+					<Rule path="/items[at0012]" max="0" />
+					<Rule path="/items[at0013]" max="0" />
+					<Rule path="/items[at0014]" max="0" />
+					<Rule path="/items[at0016]" max="0" />
+					<Rule path="/items[at0017]" max="0" />
+					<Rule path="/items[at0032]" max="0" />
+					<Rule path="/items[at0039]" max="0" />
+					<Rule path="/items[at0041]" max="0" />
+					<Rule path="/items[at0045]" max="0" />
+					<Rule path="/items[at0049]" max="0" />
+					<Rule path="/items[at0051]/items[at0053]" max="0" />
+					<Rule path="/items[at0054]" max="0" />
+					<Rule path="/items[at0057]" max="0" />
+					<Rule path="/items[at0059]" max="0" />
+					<Rule path="/items[at0066]" max="0" />
+					<Rule path="/items[at0086]" max="0" />
+					<Rule path="/items[at0101]" max="0" />
+					<Rule path="/items[at0102]" max="0" />
+					<Rule path="/items[at0105]" max="0" />
+					<Rule path="/items[at0106]" max="0" />
+					<Rule path="/items[at0109]" max="0" />
+					<Rule path="/items[at0114]" max="0" />
+					<Rule path="/items[at0150]" max="0" />
+					<Rule path="/items[at0154]" max="0" />
+					<Rule path="/items[at0155]" max="0" />
+					<Rule path="/items[at0205]" max="0" />
+					<Rule path="/items[at0210]" max="0" />
+					<Rule path="/items[at0224]" max="0" />
+					<Rule path="/items[at0231]" max="0" />
+					<Rule path="/items[at0048]">
+						<constraint xsi:type="textConstraint" limitToList="false">
+							<includedValues>SNOMED-CT::449743005::Epithelisatie van verwonding</includedValues>
+							<includedValues>SNOMED-CT::367466007::Irritatie van huid</includedValues>
+							<includedValues>SNOMED-CT::449752001::Ondermijning van weefsel van verwonding</includedValues>
+							<includedValues>SNOMED-CT::3644009::Maceratie van huid</includedValues>
+						</constraint>
+					</Rule>
+					<Rule path="/items[at0051]/items[at0052]">
+						<constraint xsi:type="textConstraint" limitToList="false">
+							<includedValues>zib-WondWeefselWCS::ROOD::Rode wond</includedValues>
+							<includedValues>zib-WondWeefselWCS::GEEL::Gele wond</includedValues>
+							<includedValues>zib-WondWeefselWCS::ZWART::Zwarte wond</includedValues>
+						</constraint>
+					</Rule>
+					<Rule path="/items[at0060]/items[at0061]">
+						<constraint xsi:type="textConstraint" limitToList="false">
+							<includedValues>SNOMED-CT::76844004::Wondinfectie</includedValues>
+						</constraint>
+					</Rule>
+					<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.media_file.v1" path="/items" max="1">
+						<Rule path="/items[at0002]" max="0" />
+						<Rule path="/items[at0004]" max="0" />
+						<Rule path="/items[at0005]" max="0" />
+						<Rule path="/items[at0007]" max="0" />
+						<Rule path="/items[at0010]" max="0" />
+					</Items>
+				</Items>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.anatomical_location.v1" path="/data[at0001]/items" max="1">
+					<Rule path="/items[at0023]" max="0" />
+					<Rule path="/items[at0055]" max="0" />
+					<Rule path="/items[at0064]" max="0" />
+					<Rule path="/items[at0065]" max="0" />
+					<Rule path="/items[at0001]">
+						<constraint xsi:type="textConstraint" limitToList="false">
+							<includedValues>SNOMED-CT::80891009::Hart</includedValues>
+							<includedValues>SNOMED-CT::39607008::Long</includedValues>
+							<includedValues>SNOMED-CT::10200004::Lever</includedValues>
+							<includedValues>SNOMED-CT::64033007::Nier</includedValues>
+							<includedValues>SNOMED-CT::12738006::Hersenen</includedValues>
+							<includedValues>SNOMED-CT::69536005::Hoofd</includedValues>
+							<includedValues>SNOMED-CT::45048000::Hals</includedValues>
+							<includedValues>SNOMED-CT::51185008::Thorax</includedValues>
+							<includedValues>SNOMED-CT::818983003::Buik</includedValues>
+							<includedValues>SNOMED-CT::77568009::Rug</includedValues>
+							<includedValues>SNOMED-CT::421060004::Wervelkolom</includedValues>
+							<includedValues>SNOMED-CT::76752008::Borst (mamma)</includedValues>
+							<includedValues>SNOMED-CT::69695003::Maag</includedValues>
+							<includedValues>SNOMED-CT::71854001::Colon</includedValues>
+							<includedValues>SNOMED-CT::32849002::Slokdarm</includedValues>
+							<includedValues>SNOMED-CT::15776009::Alvleesklier</includedValues>
+							<includedValues>SNOMED-CT::28231008::Galblaas</includedValues>
+							<includedValues>SNOMED-CT::89837001::Urineblaas</includedValues>
+							<includedValues>SNOMED-CT::41216001::Prostaat</includedValues>
+							<includedValues>SNOMED-CT::35039007::Baarmoeder</includedValues>
+							<includedValues>SNOMED-CT::69748006::Schildklier</includedValues>
+							<includedValues>SNOMED-CT::39937001::Huid</includedValues>
+							<includedValues>SNOMED-CT::81745001::Oog</includedValues>
+							<includedValues>SNOMED-CT::117590005::Oor</includedValues>
+							<includedValues>SNOMED-CT::16982005::Schouder</includedValues>
+							<includedValues>SNOMED-CT::72696002::Knie</includedValues>
+							<includedValues>SNOMED-CT::24136001::Heupgewricht</includedValues>
+							<includedValues>SNOMED-CT::85562004::Hand</includedValues>
+							<includedValues>SNOMED-CT::56459004::Voet</includedValues>
+							<includedValues>SNOMED-CT::38848004::Duodenum</includedValues>
+							<includedValues>SNOMED-CT::21306003::Jejunum</includedValues>
+							<includedValues>SNOMED-CT::34516001::Ileum</includedValues>
+							<includedValues>SNOMED-CT::85774003::Terminaal ileum</includedValues>
+							<includedValues>SNOMED-CT::32713005::Caecum</includedValues>
+							<includedValues>SNOMED-CT::9040008::Colon ascendens</includedValues>
+							<includedValues>SNOMED-CT::485005::Colon transversum</includedValues>
+							<includedValues>SNOMED-CT::32622004::Colon descendens</includedValues>
+							<includedValues>SNOMED-CT::60184004::Sigmoïd</includedValues>
+							<includedValues>SNOMED-CT::34402009::Rectum</includedValues>
+						</constraint>
+					</Rule>
+				</Items>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Care for child" max="1">
+			<Item xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.functional_ability.v0" path="/items" min="1" max="1">
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0006]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0007]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0008]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/state[at0013]/items[at0014]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/state[at0013]/items[at0029]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/state[at0013]/items[at0030]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0005]">
+					<constraint xsi:type="multipleConstraint">
+						<includedTypes>Coded_text</includedTypes>
+					</constraint>
+				</Rule>
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0004]">
+					<constraint xsi:type="textConstraint">
+						<includedValues>SNOMED-CT::160341000146109::Vermogen tot zorg voor kind</includedValues>
+					</constraint>
+				</Rule>
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0005]">
+					<constraint xsi:type="textConstraint">
+						<includedValues>SNOMED-CT::126291000146104::Altijd in staat om voor kind te zorgen</includedValues>
+						<includedValues>SNOMED-CT::126321000146108::Meestal in staat om voor kind te zorgen</includedValues>
+						<includedValues>SNOMED-CT::126301000146100::Soms in staat om voor kind te zorgen</includedValues>
+						<includedValues>SNOMED-CT::126311000146103::Nooit in staat om voor kind te zorgen</includedValues>
+					</constraint>
+				</Rule>
+			</Item>
+			<Item xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.exam.v1" path="/items" min="1" max="1">
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0004]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0006]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0011]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/state[at0009]/items[at0008]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/state[at0009]/items[at0013]" max="0" />
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.exam.v2" path="/data[at0001]/events[at0002]/data[at0003]/items" max="1">
+					<Rule path="/items[at0003]" max="0" />
+					<Rule path="/items[at0007]" max="0" />
+					<Rule path="/items[at0012]" max="0" />
+					<Rule path="/items[at0001]">
+						<constraint xsi:type="textConstraint">
+							<includedValues>SNOMED-CT::160351000146107::Mate van onzekerheid over zorg voor kind</includedValues>
+						</constraint>
+					</Rule>
+					<Rule path="/items[at0006]">
+						<constraint xsi:type="textConstraint">
+							<includedValues>SNOMED-CT::159921000146103::Voelt zich nooit onzeker om voor kind te zorgen (vervallen code)</includedValues>
+							<includedValues>SNOMED-CT::530951000146109::Voelt zich nooit onzeker om voor kind te zorgen</includedValues>
+							<includedValues>SNOMED-CT::159911000146108::Voelt zich soms onzeker om voor kind te zorgen</includedValues>
+							<includedValues>SNOMED-CT::159901000146106::Voelt zich meestal onzeker om voor kind te zorgen</includedValues>
+							<includedValues>SNOMED-CT::159891000146105::Voelt zich altijd onzeker om voor kind te zorgen</includedValues>
+						</constraint>
+					</Rule>
+				</Items>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.device.v1" path="/protocol[at0007]/items" max="1">
+					<Rule path="/items[at0002]" max="0" />
+					<Rule path="/items[at0004]" max="0" />
+					<Rule path="/items[at0005]" max="0" />
+					<Rule path="/items[at0006]" max="0" />
+					<Rule path="/items[at0007]" max="0" />
+					<Rule path="/items[at0008]" max="0" />
+					<Rule path="/items[at0020]" max="0" />
+					<Rule path="/items[at0021]" max="0" />
+					<Rule path="/items[at0022]" max="0" />
+					<Rule path="/items[at0023]" max="0" />
+					<Rule path="/items[at0024]" max="0" />
+					<Rule path="/items[at0025]" max="0" />
+				</Items>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Infant feeding pattern" max="1">
+			<Item xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.infant_feeding.v0" path="/items" min="1" max="1">
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0004]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0016]/items[at0023]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0028]" max="0" />
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Infant behaviour" max="1">
+			<Item xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.exam.v1" path="/items" min="1" max="1">
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0004]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0006]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0011]" max="0" />
+				<Rule path="/data[at0001]/events[at0002]/state[at0009]/items[at0013]" max="0" />
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.exam.v2" path="/data[at0001]/events[at0002]/data[at0003]/items" max="1">
+					<Rule path="/items[at0003]" max="0" />
+					<Rule path="/items[at0012]" max="0" />
+					<Rule path="/items[at0001]">
+						<constraint xsi:type="textConstraint">
+							<includedValues>SNOMED-CT::28263002::Huilen</includedValues>
+							<includedValues>SNOMED-CT::364693005::Spugen (braaksel)</includedValues>
+							<includedValues>SNOMED-CT::404950004::Slaapgedrag</includedValues>
+						</constraint>
+					</Rule>
+					<Rule path="/items[at0006]">
+						<constraint xsi:type="textConstraint" limitToList="false">
+							<includedValues>SNOMED-CT::125041000146107::Normaal huilen van zuigeling</includedValues>
+							<includedValues>SNOMED-CT::162213003::Excessief huilen</includedValues>
+							<includedValues>SNOMED-CT::125061000146108::Koliekhuilen</includedValues>
+							<includedValues>SNOMED-CT::125031000146104::Aaneengesloten huilen tussen voedingen door</includedValues>
+							<includedValues>SNOMED-CT::125081000146100::Huilen op gillende tonen van zuigeling</includedValues>
+							<includedValues>SNOMED-CT::125071000146102::Huilen op lage tonen van zuigeling</includedValues>
+							<includedValues>SNOMED-CT::125051000146105::Zuigeling huilt nooit</includedValues>
+							<includedValues>SNOMED-CT::271352005::Galbraaksel</includedValues>
+							<includedValues>SNOMED-CT::8579004::Projectielbraken</includedValues>
+							<includedValues>SNOMED-CT::300366003::Braaksel bevat feces</includedValues>
+							<includedValues>SNOMED-CT::300361008::Braaksel bevat bloed</includedValues>
+							<includedValues>SNOMED-CT::113511000146107::Kleurloos braaksel</includedValues>
+							<includedValues>SNOMED-CT::113521000146102::Spuugt veel</includedValues>
+							<includedValues>SNOMED-CT::113531000146100::Spuugt mondje terug</includedValues>
+						</constraint>
+					</Rule>
+				</Items>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.device.v1" path="/protocol[at0007]/items" max="1">
+					<Rule path="/items[at0002]" max="0" />
+					<Rule path="/items[at0004]" max="0" />
+					<Rule path="/items[at0005]" max="0" />
+					<Rule path="/items[at0006]" max="0" />
+					<Rule path="/items[at0007]" max="0" />
+					<Rule path="/items[at0008]" max="0" />
+					<Rule path="/items[at0020]" max="0" />
+					<Rule path="/items[at0021]" max="0" />
+					<Rule path="/items[at0022]" max="0" />
+					<Rule path="/items[at0023]" max="0" />
+					<Rule path="/items[at0024]" max="0" />
+					<Rule path="/items[at0025]" max="0" />
+				</Items>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Body weight" max="1">
+			<Item xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.body_weight.v2" path="/items" min="1" max="1">
+				<Rule path="/data[at0002]/events[at0003]/state[at0008]/items[at0025]" max="0" />
+				<Rule path="/data[at0002]/events[at0026]" max="0" />
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.device.v1" path="/protocol[at0015]/items" max="1">
+					<Rule path="/items[at0002]" max="0" />
+					<Rule path="/items[at0004]" max="0" />
+					<Rule path="/items[at0005]" max="0" />
+					<Rule path="/items[at0006]" max="0" />
+					<Rule path="/items[at0007]" max="0" />
+					<Rule path="/items[at0008]" max="0" />
+					<Rule path="/items[at0022]" max="0" />
+					<Rule path="/items[at0023]" max="0" />
+					<Rule path="/items[at0024]" max="0" />
+					<Rule path="/items[at0025]" max="0" />
+				</Items>
+			</Item>
+		</Content>
+		<Context>
+			<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.regional_context.v0" path="/context/other_context[at0001]/items" />
+		</Context>
+	</definition>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-ACTION.service.v1">
+		<digest id="MD5-CAM-1.0.1">925AA0073C71763B0E55BDF7C35E4E86</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.anatomical_location.v1">
+		<digest id="MD5-CAM-1.0.1">61B86EA63636A66BAA3EA9EAC6B0BE58</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.device.v1">
+		<digest id="MD5-CAM-1.0.1">B4AF4C8AA2F8BFB7EC593F747120036D</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.exam.v2">
+		<digest id="MD5-CAM-1.0.1">419545A4ABAC8966511DFB6F7F5993EA</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.exam_faeces.v0">
+		<digest id="MD5-CAM-1.0.1">C693920AD0ABB8AEA17983C7564BBB17</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.exam_wound.v0">
+		<digest id="MD5-CAM-1.0.1">16CFECB52BBBA7A6F3C74F436C7DB908</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.media_file.v1">
+		<digest id="MD5-CAM-1.0.1">619A905601290A99C5F1601986DCEF64</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+		<digest id="MD5-CAM-1.0.1">3B0765A6B395C9D01595FDF2D440E6CB</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-EVALUATION.problem_diagnosis.v1">
+		<digest id="MD5-CAM-1.0.1">3784CDA20920BF84035159DDC43A4D62</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-OBSERVATION.blood_pressure.v2">
+		<digest id="MD5-CAM-1.0.1">537933EFC88246EA43F6C7F16751362E</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-OBSERVATION.body_temperature.v2">
+		<digest id="MD5-CAM-1.0.1">DA33968AFF5F8A0CE79B4EBBE43C6334</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-OBSERVATION.body_weight.v2">
+		<digest id="MD5-CAM-1.0.1">FF43C658C2F6609F551AFBB698BC238A</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-OBSERVATION.exam.v1">
+		<digest id="MD5-CAM-1.0.1">61D18256DA550BBFD431F41EF7307BE0</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-OBSERVATION.faecal_output.v0">
+		<digest id="MD5-CAM-1.0.1">D7974D547B07024093F8CC12F76B631D</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-OBSERVATION.functional_ability.v0">
+		<digest id="MD5-CAM-1.0.1">BE32A9BB81492DD2B502234EEDA45E69</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-OBSERVATION.infant_feeding.v0">
+		<digest id="MD5-CAM-1.0.1">12F361C3F01C8CA7448A31E555A46FDF</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-OBSERVATION.modified_barthel_index.v0">
+		<digest id="MD5-CAM-1.0.1">85363F8925FD7F3838511B6F66ED5C0E</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-OBSERVATION.pulse.v2">
+		<digest id="MD5-CAM-1.0.1">2A940E09AE1750C1009EE5F77FFC95B3</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-SECTION.adhoc.v1">
+		<digest id="MD5-CAM-1.0.1">9FC6BA2D63BE451F034CE25153F4E298</digest>
+	</integrity_checks>
+</template>

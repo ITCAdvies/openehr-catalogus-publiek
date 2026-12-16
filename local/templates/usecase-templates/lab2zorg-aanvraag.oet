@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="openEHR/v1/Template">
+	<id>29f397f6-89d7-58aa-9422-cd52b7edb8cf</id>
+	<name>ITCAdvies Lab2Zorg - Laboratory test request.v1</name>
+	<description>
+		<original_author>
+			<item><key>name</key><value>Operationele Data Catalogus</value></item>
+			<item><key>organisation</key><value>ITCAdvies</value></item>
+			<item><key>email</key><value>igor.schoonbrood@itcadvies.nl</value></item>
+		</original_author>
+		<lifecycle_state>Initial</lifecycle_state>
+		<details>
+			<purpose>The laboratory test request the XIS sends to the LIS, possibly with the specimen data (FO 2.1.3.3; the request message is still in development).</purpose>
+			<keywords>
+				<item>Laboratory test request</item>
+				<item>Lab2Zorg</item>
+				<item>Process template</item>
+				<item>Usecase template</item>
+				<item>ITCAdvies</item>
+				<item>Operational Data Catalogue</item>
+			</keywords>
+			<use>Process template of the use case Lab2Zorg (Request a test (requesting professional)), composed by the Data Catalogue (ITCAdvies) from the templates of the data elements Laboratory request. Each data element is an optional section; within it the paths equal those of the template of the data element. Building blocks (data element templates, taken over unchanged): Laboratory request (nl.itcadvies::openEHR-EHR-COMPOSITION.laboratory_request.v1.0.0). This use case does not narrow them.</use>
+			<misuse>Not for data outside this process step; for a single data element use the template of that data element.</misuse>
+			<copyright>© ITCAdvies</copyright>
+		</details>
+		<other_details>
+			<item><key>custodian_organisation</key><value>ITCAdvies</value></item>
+			<item><key>original_namespace</key><value>nl.itcadvies</value></item>
+			<item><key>original_publisher</key><value>ITCAdvies</value></item>
+			<item><key>custodian_namespace</key><value>nl.itcadvies</value></item>
+			<item><key>licence</key><value>This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</value></item>
+			<item><key>references</key><value>Use case Lab2Zorg in the Data Catalogue, proof of concept by ITCAdvies; process step: Request a test (requesting professional); building blocks: the templates of the data elements Laboratory request; Regional CDR Standards Framework (ITCAdvies), agreements AF-35 and AF-48.</value></item>
+			<item><key>purpose_nl</key><value>De aanvraag van laboratoriumonderzoek die het XIS naar het LIS stuurt, eventueel met de monstergegevens (FO 2.1.3.3; het aanvraagbericht is nog in ontwikkeling).</value></item>
+			<item><key>use_nl</key><value>Procestemplate van de usecase Lab2Zorg (Onderzoek aanvragen (aanvragende zorgverlener)), door de Operationele Data Catalogus (ITCAdvies) samengesteld uit de templates van de data-elementen Laboratoriumaanvraag. Elk data-element is een optionele sectie; daarbinnen zijn de paden gelijk aan die in de template van het data-element. Bouwstenen (templates van de data-elementen, ongewijzigd overgenomen): Laboratoriumaanvraag (nl.itcadvies::openEHR-EHR-COMPOSITION.laboratory_request.v1.0.0). Deze usecase perkt ze niet in.</value></item>
+			<item><key>misuse_nl</key><value>Niet voor gegevens buiten deze processtap; gebruik voor één data-element de template van dat data-element.</value></item>
+		</other_details>
+	</description>
+	<definition xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Laboratory request" max="1">
+			<Item xsi:type="INSTRUCTION" archetype_id="openEHR-EHR-INSTRUCTION.service_request.v1" path="/items" min="1" max="1">
+				<Rule path="/activities[at0001]/description[at0009]/items[at0064]" max="0" />
+				<Rule path="/activities[at0001]/description[at0009]/items[at0065]" max="0" />
+				<Rule path="/activities[at0001]/description[at0009]/items[at0076]" max="0" />
+				<Rule path="/activities[at0001]/description[at0009]/items[at0078]" max="0" />
+				<Rule path="/activities[at0001]/description[at0009]/items[at0135]" max="0" />
+				<Rule path="/activities[at0001]/description[at0009]/items[at0153]" max="0" />
+				<Rule path="/activities[at0001]/description[at0009]/items[at0154]" max="0" />
+				<Rule path="/protocol[at0008]/items[at0156]" max="0" />
+				<Rule path="/protocol[at0008]/items[at0158]" max="0" />
+				<Rule path="/activities[at0001]/description[at0009]/items[at0040]">
+					<constraint xsi:type="multipleConstraint">
+						<includedTypes>Date_Time</includedTypes>
+					</constraint>
+				</Rule>
+				<Rule path="/protocol[at0008]/items[at0010]">
+					<constraint xsi:type="multipleConstraint">
+						<includedTypes>Text</includedTypes>
+					</constraint>
+				</Rule>
+				<Rule path="/protocol[at0008]/items[at0011]">
+					<constraint xsi:type="multipleConstraint">
+						<includedTypes>Text</includedTypes>
+					</constraint>
+				</Rule>
+				<Rule path="/activities[at0001]/description[at0009]/items[at0121]">
+					<constraint xsi:type="textConstraint" limitToList="false">
+						<includedValues>LOINC::58410-2::Volledig bloedbeeld</includedValues>
+						<includedValues>LOINC::24320-4::Basaal metabool panel</includedValues>
+						<includedValues>LOINC::718-7::Hemoglobine</includedValues>
+					</constraint>
+				</Rule>
+				<Rule path="/activities[at0001]/description[at0009]/items[at0148]">
+					<constraint xsi:type="textConstraint">
+						<includedValues>SNOMED-CT::108252007::Laboratoriumonderzoek</includedValues>
+					</constraint>
+				</Rule>
+				<Rule path="/protocol[at0008]/items[at0127]">
+					<constraint xsi:type="textConstraint">
+						<includedValues>HL7-FHIR::draft::Concept</includedValues>
+						<includedValues>HL7-FHIR::active::Actief</includedValues>
+						<includedValues>HL7-FHIR::revoked::Ingetrokken</includedValues>
+						<includedValues>HL7-FHIR::completed::Afgerond</includedValues>
+					</constraint>
+				</Rule>
+			</Item>
+		</Content>
+		<Context>
+			<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.regional_context.v0" path="/context/other_context[at0001]/items" />
+		</Context>
+	</definition>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+		<digest id="MD5-CAM-1.0.1">3B0765A6B395C9D01595FDF2D440E6CB</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-INSTRUCTION.service_request.v1">
+		<digest id="MD5-CAM-1.0.1">33D0C70DC545C510CFFB83507AE27C1B</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-SECTION.adhoc.v1">
+		<digest id="MD5-CAM-1.0.1">9FC6BA2D63BE451F034CE25153F4E298</digest>
+	</integrity_checks>
+</template>

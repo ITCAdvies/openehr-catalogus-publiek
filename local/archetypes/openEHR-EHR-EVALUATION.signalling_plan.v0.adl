@@ -1,0 +1,273 @@
+archetype (adl_version=1.4; uid=e45af8c9-92e5-5c69-b0c2-20b00f7e77b9)
+	openEHR-EHR-EVALUATION.signalling_plan.v0
+
+concept
+	[at0000]	-- Signalling plan
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Operationele Data Catalogus (Claude)">
+				["organisation"] = <"ITCAdvies">
+			>
+			accreditation = <"Vastgesteld door Igor Schoonbrood op 2026-11-20">
+		>
+	>
+description
+	original_author = <
+		["name"] = <"Operationele Data Catalogus">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-11-20">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record a signalling plan (relapse prevention plan): the signs that indicate a worsening of a condition of the individual, per phase, and the actions that the individual and others can take to prevent further worsening.">
+			use = <"Use to record the individual-specific pattern of worsening of a condition, for example in mental health care, with one Phase cluster per phase (such as green, orange and red). Phase name is a free text element that is coded in a template (the Dutch zib Signalering uses the value set FaseNaamCodelijst). The persons involved who know the plan are recorded as participations of the entry.">
+			keywords = <"signalling plan", "relapse prevention plan", "crisis plan", "early warning signs", "mental health">
+			misuse = <"Not to be used for a crisis or treatment plan with interventions ordered by a clinician: use INSTRUCTION or care plan archetypes. Not to be used for the problem itself: use EVALUATION.problem_diagnosis.">
+			copyright = <"© ITCAdvies">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Vastleggen van een signaleringsplan (terugvalpreventieplan): de signalen die wijzen op een verergering van een aandoening van de persoon, per fase, en de acties die de persoon zelf en anderen kunnen ondernemen om verdere verergering te voorkomen.">
+			use = <"Gebruiken om het persoonsspecifieke patroon van verergering van een aandoening vast te leggen, bijvoorbeeld in de geestelijke gezondheidszorg, met een cluster Fase per fase (zoals groen, oranje en rood). Fasenaam is een tekstelement dat in een template wordt gecodeerd (de zib Signalering gebruikt de waardelijst FaseNaamCodelijst). De betrokkenen die het plan kennen, worden vastgelegd als participaties van de entry.">
+			keywords = <"signaleringsplan", "terugvalpreventieplan", "crisisplan", "vroege signalen", "ggz">
+			misuse = <"Niet gebruiken voor een crisis- of behandelplan met interventies die een zorgverlener voorschrijft: gebruik daarvoor INSTRUCTION- of zorgplan-archetypes. Niet gebruiken voor het probleem zelf: gebruik EVALUATION.problem_diagnosis.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["references"] = <"Nictiz. zib Signalering v3.0 (publication 2024). https://zibs.nl/wiki/Signalering-v3.0(2024NL). No archetype in the international or Norwegian CKM (searched 20-11-2026); decision Igor 20-11-2026 (option A).">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	EVALUATION[at0000] matches {	-- Signalling plan
+		data matches {
+			ITEM_TREE[at0001] matches {	-- Tree
+				items cardinality matches {1..*; unordered} matches {
+					ELEMENT[at0002] occurrences matches {0..*} matches {	-- Related problem
+						value matches {
+							DV_TEXT matches {*}
+						}
+					}
+					ELEMENT[at0003] occurrences matches {0..1} matches {	-- Trigger
+						value matches {
+							DV_TEXT matches {*}
+						}
+					}
+					ELEMENT[at0004] occurrences matches {0..1} matches {	-- Approach in crisis
+						value matches {
+							DV_TEXT matches {*}
+						}
+					}
+					CLUSTER[at0005] occurrences matches {1..*} matches {	-- Phase
+						items cardinality matches {1..*; unordered} matches {
+							ELEMENT[at0006] matches {	-- Phase name
+								value matches {
+									DV_TEXT matches {*}
+								}
+							}
+							ELEMENT[at0007] occurrences matches {0..1} matches {	-- Observation by the individual
+								value matches {
+									DV_TEXT matches {*}
+								}
+							}
+							ELEMENT[at0008] occurrences matches {0..1} matches {	-- Observation by others
+								value matches {
+									DV_TEXT matches {*}
+								}
+							}
+							ELEMENT[at0009] occurrences matches {0..1} matches {	-- Action by the individual
+								value matches {
+									DV_TEXT matches {*}
+								}
+							}
+							ELEMENT[at0010] occurrences matches {0..1} matches {	-- Action by others
+								value matches {
+									DV_TEXT matches {*}
+								}
+							}
+						}
+					}
+					ELEMENT[at0011] occurrences matches {0..1} matches {	-- Comment
+						value matches {
+							DV_TEXT matches {*}
+						}
+					}
+				}
+			}
+		}
+		protocol matches {
+			ITEM_TREE[at0012] matches {	-- Tree
+				items cardinality matches {0..*; unordered} matches {
+					ELEMENT[at0013] occurrences matches {0..1} matches {	-- Date established
+						value matches {
+							DV_DATE_TIME matches {*}
+						}
+					}
+					ELEMENT[at0014] occurrences matches {0..1} matches {	-- Last updated
+						value matches {
+							DV_DATE_TIME matches {*}
+						}
+					}
+					allow_archetype CLUSTER[at0015] occurrences matches {0..*} matches {	-- Extension
+						include
+							archetype_id/value matches {/.*/}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	terminologies_available = <"SNOMED-CT", "LOINC", ...>
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Signalling plan">
+					description = <"A plan of the signs (symptoms, behaviour or thoughts) that indicate a worsening of a condition of the individual, per phase, with what the individual and others can do to prevent further worsening.">
+				>
+				["at0001"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Related problem">
+					description = <"The diagnosis, symptom or nursing diagnosis to which the signalling plan relates.">
+				>
+				["at0003"] = <
+					text = <"Trigger">
+					description = <"A specific event or experience that triggers the behaviour of the individual.">
+				>
+				["at0004"] = <
+					text = <"Approach in crisis">
+					description = <"Description of the desired approach to the individual in case of a crisis.">
+				>
+				["at0005"] = <
+					text = <"Phase">
+					description = <"A phase of the signalling plan, with its signs and actions.">
+				>
+				["at0006"] = <
+					text = <"Phase name">
+					description = <"The phase of the worsening of the condition to which the observations and actions relate, for example green, orange or red.">
+				>
+				["at0007"] = <
+					text = <"Observation by the individual">
+					description = <"Description of behaviour, symptoms and/or thoughts characteristic of the phase that the individual observes in themselves.">
+				>
+				["at0008"] = <
+					text = <"Observation by others">
+					description = <"Description of behaviour and/or symptoms characteristic of the phase that others observe in the individual.">
+				>
+				["at0009"] = <
+					text = <"Action by the individual">
+					description = <"Description of what the individual can do to prevent worsening or relapse.">
+				>
+				["at0010"] = <
+					text = <"Action by others">
+					description = <"Description of actions or interventions that others can carry out to prevent worsening.">
+				>
+				["at0011"] = <
+					text = <"Comment">
+					description = <"Additional narrative about the signalling plan not captured in other fields.">
+				>
+				["at0012"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0013"] = <
+					text = <"Date established">
+					description = <"The date on which the signalling plan was established.">
+				>
+				["at0014"] = <
+					text = <"Last updated">
+					description = <"The date this signalling plan was last updated.">
+				>
+				["at0015"] = <
+					text = <"Extension">
+					description = <"Additional information required to capture local content or to align with other reference models or formalisms.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Signaleringsplan">
+					description = <"Een plan van de signalen (symptomen, gedrag of gedachten) die wijzen op een verergering van een aandoening van de persoon, per fase, met wat de persoon zelf en anderen kunnen doen om verdere verergering te voorkomen.">
+				>
+				["at0001"] = <
+					text = <"Boom">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Gerelateerd probleem">
+					description = <"De diagnose, het symptoom of de verpleegkundige diagnose waarop het signaleringsplan betrekking heeft.">
+				>
+				["at0003"] = <
+					text = <"Trigger">
+					description = <"Een specifieke gebeurtenis of beleving die het gedrag van de persoon activeert.">
+				>
+				["at0004"] = <
+					text = <"Bejegening">
+					description = <"Beschrijving van de gewenste bejegening van de persoon in geval van een crisis.">
+				>
+				["at0005"] = <
+					text = <"Fase">
+					description = <"Een fase van het signaleringsplan, met de bijbehorende signalen en acties.">
+				>
+				["at0006"] = <
+					text = <"Fasenaam">
+					description = <"De fase van de verergering van de aandoening waarop de waarnemingen en acties betrekking hebben, bijvoorbeeld groen, oranje of rood.">
+				>
+				["at0007"] = <
+					text = <"Waarneming door de persoon">
+					description = <"Beschrijving van gedrag, symptomen en/of gedachten die kenmerkend zijn voor de fase en die de persoon bij zichzelf waarneemt.">
+				>
+				["at0008"] = <
+					text = <"Waarneming door anderen">
+					description = <"Beschrijving van gedrag en/of symptomen die kenmerkend zijn voor de fase en die anderen bij de persoon waarnemen.">
+				>
+				["at0009"] = <
+					text = <"Actie door de persoon">
+					description = <"Beschrijving van wat de persoon zelf kan doen om verergering of terugval te voorkomen.">
+				>
+				["at0010"] = <
+					text = <"Actie door anderen">
+					description = <"Beschrijving van acties of interventies die anderen kunnen uitvoeren om verergering te voorkomen.">
+				>
+				["at0011"] = <
+					text = <"Toelichting">
+					description = <"Aanvullende toelichting op het signaleringsplan die niet in andere velden is vastgelegd.">
+				>
+				["at0012"] = <
+					text = <"Boom">
+					description = <"@ internal @">
+				>
+				["at0013"] = <
+					text = <"Datum vaststelling">
+					description = <"De datum waarop het signaleringsplan is vastgesteld.">
+				>
+				["at0014"] = <
+					text = <"Laatst bijgewerkt">
+					description = <"De datum waarop dit signaleringsplan voor het laatst is bijgewerkt.">
+				>
+				["at0015"] = <
+					text = <"Uitbreiding">
+					description = <"Aanvullende informatie om lokale inhoud vast te leggen of aan te sluiten bij andere referentiemodellen of formalismen.">
+				>
+			>
+		>
+	>

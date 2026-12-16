@@ -1,0 +1,966 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="openEHR/v1/Template">
+	<id>02db1603-3422-5297-8ae2-eb0b025f4f57</id>
+	<name>ITCAdvies eOverdracht - Take over the handoff.v2</name>
+	<description>
+		<original_author>
+			<item><key>name</key><value>Operationele Data Catalogus</value></item>
+			<item><key>organisation</key><value>ITCAdvies</value></item>
+			<item><key>email</key><value>igor.schoonbrood@itcadvies.nl</value></item>
+		</original_author>
+		<lifecycle_state>Initial</lifecycle_state>
+		<details>
+			<purpose>The data from the handoff message that the nurse or carer of the receiving organisation assesses and takes over into their own system (FO 2.2.2.2): problems, alerts, allergies, advance directive, living situation, nutrition advice, blood pressure, height and weight. The PDF/A attachment can only be taken over by hand.</purpose>
+			<keywords>
+				<item>Take over the handoff</item>
+				<item>eOverdracht</item>
+				<item>Process template</item>
+				<item>Usecase template</item>
+				<item>ITCAdvies</item>
+				<item>Operational Data Catalogue</item>
+			</keywords>
+			<use>Process template of the use case eOverdracht (Take over data and continue care (receiving organisation)), composed by the Data Catalogue (ITCAdvies) from the templates of the data elements Problem, Alert, Allergy-intolerance, Advance directive, Living situation, NutritionAdvice, Blood pressure, Body height, Body weight. Each data element is an optional section; within it the paths equal those of the template of the data element. Building blocks (data element templates, taken over unchanged): Problem (nl.itcadvies::openEHR-EHR-COMPOSITION.problem.v3.1.0); Alert (nl.itcadvies::openEHR-EHR-COMPOSITION.alert.v3.0.0); Allergy-intolerance (nl.itcadvies::openEHR-EHR-COMPOSITION.allergy_intolerance.v3.0.0); Advance directive (nl.itcadvies::openEHR-EHR-COMPOSITION.advance_directive.v3.0.0); Living situation (nl.itcadvies::openEHR-EHR-COMPOSITION.living_situation.v1.0.0); NutritionAdvice (nl.itcadvies::openEHR-EHR-COMPOSITION.nutrition_advice.v2.0.0); Blood pressure (nl.itcadvies::openEHR-EHR-COMPOSITION.blood_pressure.v1.1.0); Body height (nl.itcadvies::openEHR-EHR-COMPOSITION.body_height.v2.0.0); Body weight (nl.itcadvies::openEHR-EHR-COMPOSITION.body_weight.v2.0.0). This use case does not narrow them.</use>
+			<misuse>Not for data outside this process step; for a single data element use the template of that data element.</misuse>
+			<copyright>© ITCAdvies</copyright>
+		</details>
+		<other_details>
+			<item><key>custodian_organisation</key><value>ITCAdvies</value></item>
+			<item><key>original_namespace</key><value>nl.itcadvies</value></item>
+			<item><key>original_publisher</key><value>ITCAdvies</value></item>
+			<item><key>custodian_namespace</key><value>nl.itcadvies</value></item>
+			<item><key>licence</key><value>This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</value></item>
+			<item><key>references</key><value>Use case eOverdracht in the Data Catalogue, proof of concept by ITCAdvies; process step: Take over data and continue care (receiving organisation); building blocks: the templates of the data elements Problem, Alert, Allergy-intolerance, Advance directive, Living situation, NutritionAdvice, Blood pressure, Body height, Body weight; Regional CDR Standards Framework (ITCAdvies), agreements AF-35 and AF-48.</value></item>
+			<item><key>purpose_nl</key><value>De gegevens uit het overdrachtsbericht die de verpleegkundige of verzorgende van de ontvangende organisatie beoordeelt en overneemt in het eigen XIS (FO 2.2.2.2): problemen, alerts, allergieën, wilsverklaring, woonsituatie, voedingsadvies, bloeddruk, lengte en gewicht. De PDF/A-bijlage kan alleen met de hand worden overgenomen.</value></item>
+			<item><key>use_nl</key><value>Procestemplate van de usecase eOverdracht (Gegevens overnemen en zorg voortzetten (ontvangende organisatie)), door de Operationele Data Catalogus (ITCAdvies) samengesteld uit de templates van de data-elementen Probleem, Alert, Allergie/intolerantie, Wilsverklaring, Woonsituatie, Voedingsadvies, Bloeddruk, Lichaamslengte, Lichaamsgewicht. Elk data-element is een optionele sectie; daarbinnen zijn de paden gelijk aan die in de template van het data-element. Bouwstenen (templates van de data-elementen, ongewijzigd overgenomen): Probleem (nl.itcadvies::openEHR-EHR-COMPOSITION.problem.v3.1.0); Alert (nl.itcadvies::openEHR-EHR-COMPOSITION.alert.v3.0.0); Allergie/intolerantie (nl.itcadvies::openEHR-EHR-COMPOSITION.allergy_intolerance.v3.0.0); Wilsverklaring (nl.itcadvies::openEHR-EHR-COMPOSITION.advance_directive.v3.0.0); Woonsituatie (nl.itcadvies::openEHR-EHR-COMPOSITION.living_situation.v1.0.0); Voedingsadvies (nl.itcadvies::openEHR-EHR-COMPOSITION.nutrition_advice.v2.0.0); Bloeddruk (nl.itcadvies::openEHR-EHR-COMPOSITION.blood_pressure.v1.1.0); Lichaamslengte (nl.itcadvies::openEHR-EHR-COMPOSITION.body_height.v2.0.0); Lichaamsgewicht (nl.itcadvies::openEHR-EHR-COMPOSITION.body_weight.v2.0.0). Deze usecase perkt ze niet in.</value></item>
+			<item><key>misuse_nl</key><value>Niet voor gegevens buiten deze processtap; gebruik voor één data-element de template van dat data-element.</value></item>
+		</other_details>
+	</description>
+	<definition xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Problem" max="1">
+			<Item xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.problem_diagnosis.v1" path="/items">
+				<Rule path="/data[at0001]/items[at0003]" max="0" />
+				<Rule path="/data[at0001]/items[at0009]" max="0" />
+				<Rule path="/data[at0001]/items[at0012]" max="0" />
+				<Rule path="/data[at0001]/items[at0072]" max="0" />
+				<Rule path="/data[at0001]/items[at0078]" max="0" />
+				<Rule path="/data[at0001]/items[at0079]" max="0" />
+				<Rule path="/data[at0001]/items[at0080]" max="0" />
+				<Rule path="/protocol[at0032]/items[at0070]" max="0" />
+				<Rule path="/data[at0001]/items[at0005]">
+					<constraint xsi:type="multipleConstraint">
+						<includedTypes>Coded_text</includedTypes>
+					</constraint>
+				</Rule>
+				<Rule path="/data[at0001]/items[at0073]">
+					<constraint xsi:type="multipleConstraint">
+						<includedTypes>Coded_text</includedTypes>
+					</constraint>
+				</Rule>
+				<Rule path="/data[at0001]/items[at0002]">
+					<constraint xsi:type="textConstraint" limitToList="false">
+						<includedValues>SNOMED-CT::44054006::Diabetes mellitus type 2</includedValues>
+						<includedValues>SNOMED-CT::46635009::Diabetes mellitus type 1</includedValues>
+						<includedValues>SNOMED-CT::38341003::Hypertensie</includedValues>
+						<includedValues>SNOMED-CT::53741008::Coronaire hartziekte</includedValues>
+						<includedValues>SNOMED-CT::22298006::Myocardinfarct</includedValues>
+						<includedValues>SNOMED-CT::84114007::Hartfalen</includedValues>
+						<includedValues>SNOMED-CT::49436004::Atriumfibrilleren</includedValues>
+						<includedValues>SNOMED-CT::230690007::Cerebrovasculair accident (CVA)</includedValues>
+						<includedValues>SNOMED-CT::266257000::Transient ischaemic attack (TIA)</includedValues>
+						<includedValues>SNOMED-CT::13645005::COPD</includedValues>
+						<includedValues>SNOMED-CT::195967001::Astma</includedValues>
+						<includedValues>SNOMED-CT::233604007::Pneumonie</includedValues>
+						<includedValues>SNOMED-CT::709044004::Chronische nierziekte</includedValues>
+						<includedValues>SNOMED-CT::68566005::Urineweginfectie</includedValues>
+						<includedValues>SNOMED-CT::55822004::Hyperlipidemie</includedValues>
+						<includedValues>SNOMED-CT::414916001::Obesitas</includedValues>
+						<includedValues>SNOMED-CT::40930008::Hypothyreoïdie</includedValues>
+						<includedValues>SNOMED-CT::271737000::Anemie</includedValues>
+						<includedValues>SNOMED-CT::128053003::Diepe veneuze trombose</includedValues>
+						<includedValues>SNOMED-CT::59282003::Longembolie</includedValues>
+						<includedValues>SNOMED-CT::235595009::Gastro-oesofageale refluxziekte</includedValues>
+						<includedValues>SNOMED-CT::34000006::Ziekte van Crohn</includedValues>
+						<includedValues>SNOMED-CT::64766004::Colitis ulcerosa</includedValues>
+						<includedValues>SNOMED-CT::69896004::Reumatoïde artritis</includedValues>
+						<includedValues>SNOMED-CT::396275006::Artrose</includedValues>
+						<includedValues>SNOMED-CT::64859006::Osteoporose</includedValues>
+						<includedValues>SNOMED-CT::90560007::Jicht</includedValues>
+						<includedValues>SNOMED-CT::52448006::Dementie</includedValues>
+						<includedValues>SNOMED-CT::26929004::Ziekte van Alzheimer</includedValues>
+						<includedValues>SNOMED-CT::49049000::Ziekte van Parkinson</includedValues>
+						<includedValues>SNOMED-CT::84757009::Epilepsie</includedValues>
+						<includedValues>SNOMED-CT::35489007::Depressie</includedValues>
+						<includedValues>SNOMED-CT::197480006::Angststoornis</includedValues>
+						<includedValues>SNOMED-CT::363346000::Maligne neoplasma</includedValues>
+						<includedValues>SNOMED-CT::254837009::Mammacarcinoom</includedValues>
+						<includedValues>SNOMED-CT::254637007::Niet-kleincellig longcarcinoom</includedValues>
+						<includedValues>SNOMED-CT::235746007::IBD-unclassified (IBD-U)</includedValues>
+						<includedValues>SNOMED-CT::128473001::Uveïtis</includedValues>
+						<includedValues>SNOMED-CT::65074000::Iritis</includedValues>
+						<includedValues>SNOMED-CT::815008::Episcleritis</includedValues>
+						<includedValues>SNOMED-CT::398870000::Recidiverende aften</includedValues>
+						<includedValues>SNOMED-CT::32861005::Erythema nodosum</includedValues>
+						<includedValues>SNOMED-CT::74578003::Pyoderma gangrenosum</includedValues>
+						<includedValues>SNOMED-CT::59393003::Hidradenitis suppurativa</includedValues>
+						<includedValues>SNOMED-CT::197441003::Primaire scleroserende cholangitis (PSC)</includedValues>
+						<includedValues>SNOMED-CT::57676002::Artralgie</includedValues>
+						<includedValues>SNOMED-CT::3723001::Artritis</includedValues>
+						<includedValues>SNOMED-CT::426965005::Stomatitis aphthosa</includedValues>
+						<includedValues>SNOMED-CT::30037006::Fissura ani</includedValues>
+						<includedValues>SNOMED-CT::38851006::Darmfistel</includedValues>
+						<includedValues>SNOMED-CT::128477000::Abces</includedValues>
+						<includedValues>SNOMED-CT::415582006::Strictuur</includedValues>
+						<includedValues>SNOMED-CT::56905009::Darmperforatie</includedValues>
+						<includedValues>SNOMED-CT::24557004::Darmabces</includedValues>
+						<includedValues>SNOMED-CT::235710003::Ulcus van de dunne darm</includedValues>
+						<includedValues>SNOMED-CT::197216007::Stenose van anus en rectum</includedValues>
+						<includedValues>SNOMED-CT::19132000::Stenose van het colon</includedValues>
+						<includedValues>SNOMED-CT::58103005::Perianale fistel</includedValues>
+						<includedValues>SNOMED-CT::65619001::Rectovaginale fistel</includedValues>
+						<includedValues>SNOMED-CT::82127005::Perianaal abces</includedValues>
+						<includedValues>SNOMED-CT::95605009::HELLP-syndroom</includedValues>
+						<includedValues>SNOMED-CT::198992004::Eclampsie</includedValues>
+						<includedValues>SNOMED-CT::11687002::Zwangerschapsdiabetes</includedValues>
+						<includedValues>SNOMED-CT::716379000::Acute zwangerschapsleververvetting (AFLP)</includedValues>
+						<includedValues>SNOMED-CT::61977001::Chronische hepatitis B</includedValues>
+						<includedValues>SNOMED-CT::128302006::Chronische hepatitis C</includedValues>
+						<includedValues>SNOMED-CT::86406008::Hiv-infectie</includedValues>
+						<includedValues>SNOMED-CT::38907003::Waterpokken (varicella)</includedValues>
+						<includedValues>SNOMED-CT::56717001::Tuberculose</includedValues>
+						<includedValues>SNOMED-CT::16356006::Meerlingzwangerschap</includedValues>
+						<includedValues>SNOMED-CT::65147003::Tweelingzwangerschap</includedValues>
+						<includedValues>SNOMED-CT::64254006::Drielingzwangerschap</includedValues>
+						<includedValues>SNOMED-CT::54220007::Tepelkloof</includedValues>
+						<includedValues>SNOMED-CT::271955004::Tepelintrekking</includedValues>
+						<includedValues>SNOMED-CT::1388405005::Stuwing van borsten gerelateerd aan bevalling van kind</includedValues>
+						<includedValues>SNOMED-CT::266579006::Ontsteking van mamma</includedValues>
+						<includedValues>SNOMED-CT::276655000::Congenitale deformiteit</includedValues>
+						<includedValues>SNOMED-CT::46775006::'respiratory distress'-syndroom bij pasgeborene</includedValues>
+						<includedValues>SNOMED-CT::67569000::Bronchopulmonale dysplasie</includedValues>
+						<includedValues>SNOMED-CT::40733004::Aandoening door infectie</includedValues>
+						<includedValues>SNOMED-CT::473130003::Verdenking op infectieziekte</includedValues>
+						<includedValues>SNOMED-CT::107211000146101::Infectieziekte aanwezig</includedValues>
+						<includedValues>SNOMED-CT::206525008::Necrotiserende enterocolitis bij pasgeborene</includedValues>
+						<includedValues>SNOMED-CT::118940003::Aandoening van zenuwstelsel</includedValues>
+						<includedValues>SNOMED-CT::70611002::Perinatale intraventriculaire bloeding</includedValues>
+						<includedValues>SNOMED-CT::107201000146103::Cystische perinatale periventriculaire bloeding</includedValues>
+						<includedValues>SNOMED-CT::57284007::Ernstige asfyxie bij geboorte</includedValues>
+						<includedValues>SNOMED-CT::771299009::Prematuriteit van zuigeling</includedValues>
+						<includedValues>SNOMED-CT::57653000::Multiorgaanfalen</includedValues>
+						<includedValues>SNOMED-CT::75934005::Stoornis van metabolisme</includedValues>
+						<includedValues>SNOMED-CT::277489001::Foetaal letsel</includedValues>
+						<includedValues>SNOMED-CT::56110009::Geboortetrauma</includedValues>
+						<includedValues>SNOMED-CT::398254007::Pre-eclampsie</includedValues>
+						<includedValues>SNOMED-CT::67359005::Pre-eclampsie boven op pre-existente hypertensie</includedValues>
+						<includedValues>SNOMED-CT::303063000::Eclampsie tijdens kraamperiode</includedValues>
+						<includedValues>SNOMED-CT::56272000::Diepe flebotrombose post partum</includedValues>
+						<includedValues>SNOMED-CT::58703003::Postpartumdepressie</includedValues>
+						<includedValues>SNOMED-CT::18260003::Postpartumpsychose</includedValues>
+						<includedValues>SNOMED-CT::156241003::Secundaire bloeding post partum</includedValues>
+						<includedValues>SNOMED-CT::414086009::Embolie</includedValues>
+						<includedValues>SNOMED-CT::385494008::Hematoom</includedValues>
+						<includedValues>SNOMED-CT::72771000119107::Pijn na episiotomie post partum</includedValues>
+						<includedValues>SNOMED-CT::249508009::Flatusincontinentie</includedValues>
+						<includedValues>SNOMED-CT::178280004::Infectie tijdens kraamperiode</includedValues>
+						<includedValues>SNOMED-CT::78623009::Endometritis</includedValues>
+						<includedValues>SNOMED-CT::300927001::Infectie van episiotomie</includedValues>
+						<includedValues>SNOMED-CT::87628006::Bacteriële infectie</includedValues>
+						<includedValues>SNOMED-CT::95883001::Bacteriële meningitis</includedValues>
+						<includedValues>SNOMED-CT::48277006::Impetigo</includedValues>
+						<includedValues>SNOMED-CT::266096002::Infectie door meticillineresistente Staphylococcus aureus</includedValues>
+						<includedValues>SNOMED-CT::426933007::Infectie door Streptococcus agalactiae</includedValues>
+						<includedValues>SNOMED-CT::302809008::Infectie door Streptococcus pyogenes</includedValues>
+						<includedValues>SNOMED-CT::27836007::Kinkhoest</includedValues>
+						<includedValues>SNOMED-CT::30242009::Scarlatina</includedValues>
+						<includedValues>SNOMED-CT::34014006::Virale infectieziekte</includedValues>
+						<includedValues>SNOMED-CT::840539006::Aandoening door infectie door 'Severe acute respiratory syndrome'-coronavirus 2</includedValues>
+						<includedValues>SNOMED-CT::36989005::Bof</includedValues>
+						<includedValues>SNOMED-CT::23513009::Herpesvirus-infectie</includedValues>
+						<includedValues>SNOMED-CT::40468003::Hepatitis A</includedValues>
+						<includedValues>SNOMED-CT::165806002::Hepatitis-B-oppervlakteantigeen positief</includedValues>
+						<includedValues>SNOMED-CT::66071002::Hepatitis type B</includedValues>
+						<includedValues>SNOMED-CT::50711007::Hepatitis C</includedValues>
+						<includedValues>SNOMED-CT::309465005::Infectie door humaan herpesvirus type 3</includedValues>
+						<includedValues>SNOMED-CT::14189004::Mazelen</includedValues>
+						<includedValues>SNOMED-CT::186748004::Parvovirusinfectie</includedValues>
+						<includedValues>SNOMED-CT::36653000::Rubella</includedValues>
+						<includedValues>SNOMED-CT::58170007::Virale meningitis</includedValues>
+						<includedValues>SNOMED-CT::17322007::Parasitaire aandoening</includedValues>
+						<includedValues>SNOMED-CT::128869009::Scabiës</includedValues>
+						<includedValues>SNOMED-CT::105531004::Probleem met woonruimte</includedValues>
+						<includedValues>SNOMED-CT::32911000::Dakloos</includedValues>
+						<includedValues>SNOMED-CT::308899009::Onbevredigende leefomstandigheden</includedValues>
+						<includedValues>SNOMED-CT::105530003::Woonachtig in residentiële instelling</includedValues>
+						<includedValues>SNOMED-CT::704300009::Probleem met veilige leefomgeving</includedValues>
+						<includedValues>SNOMED-CT::224260008::Gevaren in huis aanwezig</includedValues>
+						<includedValues>SNOMED-CT::160932005::Financieel probleem</includedValues>
+						<includedValues>SNOMED-CT::224170003::Laag gezinsinkomen</includedValues>
+						<includedValues>SNOMED-CT::160933000::Heeft schulden</includedValues>
+						<includedValues>SNOMED-CT::146391000146109::Betrokkenheid van schuldhulpverlening</includedValues>
+						<includedValues>SNOMED-CT::147751000146100::Betrokkenheid van schuldsanering</includedValues>
+						<includedValues>SNOMED-CT::108329005::Bevinding betreffende sociale context</includedValues>
+						<includedValues>SNOMED-CT::422650009::Sociale isolatie</includedValues>
+						<includedValues>SNOMED-CT::708014007::Heeft geen mantelzorger</includedValues>
+						<includedValues>SNOMED-CT::85828009::Auto-immuunziekte</includedValues>
+						<includedValues>SNOMED-CT::55464009::Systemische lupus erythematodes</includedValues>
+						<includedValues>SNOMED-CT::396332003::Reuma</includedValues>
+						<includedValues>SNOMED-CT::49601007::Cardiovasculaire aandoening</includedValues>
+						<includedValues>SNOMED-CT::85898001::Cardiomyopathie</includedValues>
+						<includedValues>SNOMED-CT::128599005::Structurele aandoening van hart</includedValues>
+						<includedValues>SNOMED-CT::698247007::Hartritmestoornis</includedValues>
+						<includedValues>SNOMED-CT::42030000::Aandoening van urogenitaal stelsel</includedValues>
+						<includedValues>SNOMED-CT::45816000::Pyelonefritis</includedValues>
+						<includedValues>SNOMED-CT::61373006::Bacteriurie</includedValues>
+						<includedValues>SNOMED-CT::90688005::Chronisch nierfalen</includedValues>
+						<includedValues>SNOMED-CT::372137005::Primair maligne neoplasma van mamma</includedValues>
+						<includedValues>SNOMED-CT::285432005::Carcinoom van cervix uteri</includedValues>
+						<includedValues>SNOMED-CT::93143009::Leukemie</includedValues>
+						<includedValues>SNOMED-CT::93880001::Primair maligne neoplasma van long</includedValues>
+						<includedValues>SNOMED-CT::372244006::Maligne melanoom</includedValues>
+						<includedValues>SNOMED-CT::14304000::Aandoening van schildklier</includedValues>
+						<includedValues>SNOMED-CT::34486009::Hyperthyreoïdie</includedValues>
+						<includedValues>SNOMED-CT::73211009::Diabetes mellitus</includedValues>
+						<includedValues>SNOMED-CT::24700007::Multipele sclerose</includedValues>
+						<includedValues>SNOMED-CT::37796009::Migraine</includedValues>
+						<includedValues>SNOMED-CT::84857004::Hernia nuclei pulposi</includedValues>
+						<includedValues>SNOMED-CT::399244003::Aandoening van hypofyse</includedValues>
+						<includedValues>SNOMED-CT::240589008::Infectie door Chlamydia trachomatis</includedValues>
+						<includedValues>SNOMED-CT::15628003::Gonorroe</includedValues>
+						<includedValues>SNOMED-CT::76272004::Syfilis</includedValues>
+						<includedValues>SNOMED-CT::23502006::Ziekte van Lyme</includedValues>
+						<includedValues>SNOMED-CT::28944009::Infectie door Cytomegalovirus</includedValues>
+						<includedValues>SNOMED-CT::187192000::Toxoplasmose</includedValues>
+						<includedValues>SNOMED-CT::61462000::Malaria</includedValues>
+						<includedValues>SNOMED-CT::56335008::Infectie door Trichomonas</includedValues>
+						<includedValues>SNOMED-CT::53619000::Aandoening van spijsverteringsstelsel</includedValues>
+						<includedValues>SNOMED-CT::328383001::Chronische leverziekte</includedValues>
+						<includedValues>SNOMED-CT::87522002::Ijzergebreksanemie</includedValues>
+						<includedValues>SNOMED-CT::80141007::Hemoglobinopathie</includedValues>
+						<includedValues>SNOMED-CT::127040003::Sikkelcelanemie</includedValues>
+						<includedValues>SNOMED-CT::40108008::Thalassemie</includedValues>
+						<includedValues>SNOMED-CT::50043002::Respiratoire aandoening</includedValues>
+						<includedValues>SNOMED-CT::31541009::Sarcoïdose</includedValues>
+						<includedValues>SNOMED-CT::310789003::Aandoening van tractus genitalis van vrouw</includedValues>
+						<includedValues>SNOMED-CT::129103003::Endometriose</includedValues>
+						<includedValues>SNOMED-CT::95315005::Leiomyoom van uterus</includedValues>
+						<includedValues>SNOMED-CT::37849005::Congenitale misvorming van uterus</includedValues>
+						<includedValues>SNOMED-CT::928000::Aandoening van bewegingsapparaat</includedValues>
+						<includedValues>SNOMED-CT::48334007::Congenitale heupluxatie</includedValues>
+						<includedValues>SNOMED-CT::282771003::Letsel van bekken</includedValues>
+						<includedValues>SNOMED-CT::82545002::Bloedtransfusiereactie</includedValues>
+						<includedValues>SNOMED-CT::64779008::Stollingsstoornis</includedValues>
+						<includedValues>SNOMED-CT::128105004::Ziekte van von Willebrand</includedValues>
+						<includedValues>SNOMED-CT::90935002::Hemofilie</includedValues>
+						<includedValues>SNOMED-CT::302215000::Trombocytopenie</includedValues>
+						<includedValues>SNOMED-CT::67406007::Gedissemineerde intravasculaire stolling</includedValues>
+						<includedValues>SNOMED-CT::234467004::Trombofilie</includedValues>
+						<includedValues>SNOMED-CT::36351005::Antitrombine-III-deficiëntie</includedValues>
+						<includedValues>SNOMED-CT::76407009::Proteïne C-deficiëntie</includedValues>
+						<includedValues>SNOMED-CT::1563006::Proteïne S-deficiëntie</includedValues>
+						<includedValues>SNOMED-CT::307116001::Heterozygote stollingsfactor V-Leiden-mutatie</includedValues>
+						<includedValues>SNOMED-CT::307115002::Homozygote stollingsfactor V-Leiden-mutatie</includedValues>
+						<includedValues>SNOMED-CT::46981006::Stollingsfactor XII-deficiëntie</includedValues>
+						<includedValues>SNOMED-CT::238136002::Morbide obesitas</includedValues>
+						<includedValues>SNOMED-CT::95041000119101::Vrouwelijkegenitaliënverminking</includedValues>
+						<includedValues>SNOMED-CT::130631000119108::Vrouwelijkegenitaliënverminking type 1</includedValues>
+						<includedValues>SNOMED-CT::130621000119105::Vrouwelijkegenitaliënverminking type 2</includedValues>
+						<includedValues>SNOMED-CT::130611000119103::Vrouwelijkegenitaliënverminking type 3</includedValues>
+						<includedValues>SNOMED-CT::107411000119108::Vrouwelijkegenitaliënverminking type 4</includedValues>
+						<includedValues>SNOMED-CT::8971000146108::Drager van bacterie</includedValues>
+						<includedValues>SNOMED-CT::285596009::Letsel van zenuwplexus</includedValues>
+						<includedValues>SNOMED-CT::78141002::Erb-Duchenne-verlamming</includedValues>
+						<includedValues>SNOMED-CT::83886009::Klumpke-parese</includedValues>
+						<includedValues>SNOMED-CT::125605004::Fractuur van bot</includedValues>
+						<includedValues>SNOMED-CT::71620000::Femurfractuur</includedValues>
+						<includedValues>SNOMED-CT::66308002::Fractuur van humerus</includedValues>
+						<includedValues>SNOMED-CT::58150001::Fractuur van clavicula</includedValues>
+						<includedValues>SNOMED-CT::1386000::Intracraniële bloeding</includedValues>
+						<includedValues>SNOMED-CT::275361004::Laceratie van tentorium cerebelli</includedValues>
+						<includedValues>SNOMED-CT::71642004::Fractuur van schedel</includedValues>
+						<includedValues>SNOMED-CT::50448004::Fractuur van wervelkolom</includedValues>
+						<includedValues>SNOMED-CT::82999001::Epidurale intracraniële bloeding</includedValues>
+						<includedValues>SNOMED-CT::35486000::Subdurale bloeding</includedValues>
+						<includedValues>SNOMED-CT::126941005::Subdurale intracraniële bloeding door geboortetrauma</includedValues>
+						<includedValues>SNOMED-CT::209987007::Traumatische subdurale bloeding</includedValues>
+						<includedValues>SNOMED-CT::276622005::Subaponeurotische bloeding</includedValues>
+						<includedValues>SNOMED-CT::206202008::Massale epicraniële subaponeurotische bloeding door geboortetrauma</includedValues>
+						<includedValues>SNOMED-CT::146251000146109::Traumatische dwarslaesie</includedValues>
+						<includedValues>SNOMED-CT::698500002::Dwarslaesie door geboortetrauma</includedValues>
+						<includedValues>SNOMED-CT::91487003::Luiereczeem</includedValues>
+						<includedValues>SNOMED-CT::49706007::Acne neonatorum</includedValues>
+						<includedValues>SNOMED-CT::72658003::Miliaria rubra</includedValues>
+						<includedValues>SNOMED-CT::200706004::Impetigo neonatorum</includedValues>
+						<includedValues>SNOMED-CT::416377005::Naevus flammeus</includedValues>
+						<includedValues>SNOMED-CT::56975005::Haemangioma fructuosum</includedValues>
+						<includedValues>SNOMED-CT::14070001000004105::Harlekijnsyndroom</includedValues>
+						<includedValues>SNOMED-CT::312974005::Preterm en prematuur gebroken vliezen</includedValues>
+						<includedValues>SNOMED-CT::44223004::Prematuur gebroken vliezen</includedValues>
+						<includedValues>SNOMED-CT::386661006::Koorts</includedValues>
+						<includedValues>SNOMED-CT::118771000146104::Onvermogen tot krachtig persen tijdens partus</includedValues>
+						<includedValues>SNOMED-CT::118781000146102::Advies om niet te persen tijdens partus</includedValues>
+						<includedValues>SNOMED-CT::237320005::Niet-vorderende eerste fase van partus</includedValues>
+						<includedValues>SNOMED-CT::249166003::Niet-vorderende uitdrijving</includedValues>
+						<includedValues>SNOMED-CT::130955003::Foetale nood</includedValues>
+						<includedValues>SNOMED-CT::168092006::Meconiumhoudend vruchtwater</includedValues>
+						<includedValues>SNOMED-CT::109894007::Achtergebleven placenta</includedValues>
+						<includedValues>SNOMED-CT::47821001::Postpartumbloeding</includedValues>
+						<includedValues>SNOMED-CT::860603002::Episiotomiewond</includedValues>
+						<includedValues>SNOMED-CT::64229006::Traumatisch letsel tijdens partus</includedValues>
+						<includedValues>SNOMED-CT::57759005::Eerstegraads perineumruptuur</includedValues>
+						<includedValues>SNOMED-CT::6234006::Tweedegraads perineumruptuur</includedValues>
+						<includedValues>SNOMED-CT::10217006::Derdegraads perineumruptuur</includedValues>
+						<includedValues>SNOMED-CT::449807005::Derdegraads perineumruptuur type 3a</includedValues>
+						<includedValues>SNOMED-CT::449808000::Derdegraads perineumruptuur type 3b</includedValues>
+						<includedValues>SNOMED-CT::449809008::Derdegraads perineumruptuur type 3c</includedValues>
+						<includedValues>SNOMED-CT::399031001::Vierdegraads perineumruptuur</includedValues>
+						<includedValues>SNOMED-CT::237332009::Ruptuur van vulva</includedValues>
+						<includedValues>SNOMED-CT::283967000::Ruptuur van vagina</includedValues>
+						<includedValues>SNOMED-CT::370500003::Ruptuur van cervix</includedValues>
+						<includedValues>SNOMED-CT::34430009::Ruptuur van uterus</includedValues>
+						<includedValues>SNOMED-CT::283926005::Ruptuur van urethra</includedValues>
+						<includedValues>SNOMED-CT::271299001::Toestand van patiënt verslechterd</includedValues>
+						<includedValues>SNOMED-CT::121681000146107::Verhoogd risico op laceratie van perineum</includedValues>
+						<includedValues>SNOMED-CT::397774002::Pijn tijdens partus</includedValues>
+						<includedValues>SNOMED-CT::249196008::Nood door pijn durante partu</includedValues>
+						<includedValues>SNOMED-CT::33021000146105::Pijnstillingswens tijdens partus</includedValues>
+						<includedValues>SNOMED-CT::184003006::Verzoek van zorgafnemer om behandeling (situatie</includedValues>
+						<includedValues>SNOMED-CT::441703003::Verzoek van zorgafnemer om verwijzing</includedValues>
+						<includedValues>SNOMED-CT::1365704000::Voorgeschiedenis met huiselijk geweld als slachtoffer</includedValues>
+						<includedValues>SNOMED-CT::1365709005::Voorgeschiedenis als slachtoffer van fysieke mishandeling</includedValues>
+						<includedValues>SNOMED-CT::1365666006::Voorgeschiedenis als slachtoffer van seksueel misbruik</includedValues>
+						<includedValues>SNOMED-CT::288391000119107::Voorgeschiedenis als slachtoffer van lichamelijke kindermishandeling</includedValues>
+						<includedValues>SNOMED-CT::288411000119107::Voorgeschiedenis als slachtoffer van seksuele kindermishandeling</includedValues>
+						<includedValues>SNOMED-CT::90774003::Slachtoffer van fysiek geweld</includedValues>
+						<includedValues>SNOMED-CT::225826001::Slachtoffer van seksuele mishandeling</includedValues>
+						<includedValues>SNOMED-CT::363225006::Neonatale aandoening van ademhalingsstelsel</includedValues>
+						<includedValues>SNOMED-CT::276533002::Neonataal aspiratiesyndroom</includedValues>
+						<includedValues>SNOMED-CT::206292002::Meconiumaspiratiesyndroom</includedValues>
+						<includedValues>SNOMED-CT::128271002::Neonatale infectieziekte</includedValues>
+						<includedValues>SNOMED-CT::42052009::Infectie van navelstrengstomp bij neonaat</includedValues>
+						<includedValues>SNOMED-CT::63171007::Acute infectieziekte</includedValues>
+						<includedValues>SNOMED-CT::281610001::Neonatale hyperbilirubinemie</includedValues>
+						<includedValues>SNOMED-CT::398151007::Verminderde spiertonus</includedValues>
+						<includedValues>SNOMED-CT::56731001::Verhoogde spiertonus</includedValues>
+						<includedValues>SNOMED-CT::130976008::Verhoogde strekreflex</includedValues>
+						<includedValues>SNOMED-CT::204878001::Niet-ingedaalde testis</includedValues>
+						<includedValues>SNOMED-CT::85670002::Vitaminedeficiëntie</includedValues>
+						<includedValues>SNOMED-CT::363696006::Neonatale cardiovasculaire aandoening</includedValues>
+						<includedValues>SNOMED-CT::82353009::Congenitale infectieziekte</includedValues>
+						<includedValues>SNOMED-CT::59527008::Congenitale cytomegalovirusinfectie</includedValues>
+						<includedValues>SNOMED-CT::35742006::Congenitale syfilis</includedValues>
+						<includedValues>SNOMED-CT::73893000::Congenitale toxoplasmose</includedValues>
+						<includedValues>SNOMED-CT::1857005::Congenitaal rubellasyndroom</includedValues>
+						<includedValues>SNOMED-CT::206376005::Neonatale sepsis</includedValues>
+						<includedValues>SNOMED-CT::39367000::Inflammatoire aandoening van centraal zenuwstelsel</includedValues>
+						<includedValues>SNOMED-CT::119292006::Gastro-intestinale aandoening</includedValues>
+						<includedValues>SNOMED-CT::21401000146106::Hematologische aandoening</includedValues>
+						<includedValues>SNOMED-CT::414028007::Aandoening van hemopoëtisch systeem bij neonaat</includedValues>
+						<includedValues>SNOMED-CT::13404009::Tweelingtransfusiesyndroom</includedValues>
+						<includedValues>SNOMED-CT::52767006::Neonatale hypoglykemie</includedValues>
+						<includedValues>SNOMED-CT::276557002::Neonatale hyperglykemie</includedValues>
+						<includedValues>SNOMED-CT::44513007::Congenitale malformatie van nier</includedValues>
+						<includedValues>SNOMED-CT::87476004::Neonatale epileptische aanvallen</includedValues>
+						<includedValues>SNOMED-CT::206576006::Cerebrale ischemie bij pasgeborene</includedValues>
+						<includedValues>SNOMED-CT::276647007::Perinatale intracraniële bloeding</includedValues>
+						<includedValues>SNOMED-CT::205294008::Neonatale hypotonie</includedValues>
+						<includedValues>SNOMED-CT::267574006::Aandoeningen van zenuwstelsel en zintuigen</includedValues>
+						<includedValues>SNOMED-CT::415297005::Prematurenretinopathie</includedValues>
+						<includedValues>SNOMED-CT::95827002::Congenitale gehoorstoornis</includedValues>
+						<includedValues>SNOMED-CT::7550008::Passagère tachypneu van neonaat</includedValues>
+						<includedValues>SNOMED-CT::42971000146104::'respiratory distress'-syndroom bij pasgeborene graad 1</includedValues>
+						<includedValues>SNOMED-CT::42981000146102::'respiratory distress'-syndroom bij pasgeborene graad 2</includedValues>
+						<includedValues>SNOMED-CT::42991000146100::'respiratory distress'-syndroom bij pasgeborene graad 3</includedValues>
+						<includedValues>SNOMED-CT::43001000146101::'respiratory distress'-syndroom bij pasgeborene graad 4</includedValues>
+						<includedValues>SNOMED-CT::36118008::Pneumothorax</includedValues>
+						<includedValues>SNOMED-CT::80423007::Spontane pneumothorax</includedValues>
+						<includedValues>SNOMED-CT::49756002::Perinatale pneumothorax</includedValues>
+						<includedValues>SNOMED-CT::22021000146102::Bronchopulmonale dysplasie graad 1</includedValues>
+						<includedValues>SNOMED-CT::22031000146100::Bronchopulmonale dysplasie graad 2</includedValues>
+						<includedValues>SNOMED-CT::22041000146108::Bronchopulmonale dysplasie graad 3</includedValues>
+						<includedValues>SNOMED-CT::45007003::Hypotensie</includedValues>
+						<includedValues>SNOMED-CT::276519002::Neonatale hypotensie</includedValues>
+						<includedValues>SNOMED-CT::206596003::Neonatale hypertensie</includedValues>
+						<includedValues>SNOMED-CT::83330001::Persisterende ductus arteriosus</includedValues>
+						<includedValues>SNOMED-CT::195506001::Idiopathische hypotensie</includedValues>
+						<includedValues>SNOMED-CT::234171009::Medicatiegeïnduceerde hypotensie</includedValues>
+						<includedValues>SNOMED-CT::72654001::Supraventriculaire hartritmestoornis</includedValues>
+						<includedValues>SNOMED-CT::52079000::Congenitale humaan-immunodeficiëntievirus-infectie</includedValues>
+						<includedValues>SNOMED-CT::91576008::Congenitale infectie door herpes-simplexvirus</includedValues>
+						<includedValues>SNOMED-CT::276660001::Congenitale virusinfectie</includedValues>
+						<includedValues>SNOMED-CT::9331000146100::Verdenking op sepsis</includedValues>
+						<includedValues>SNOMED-CT::7180009::Meningitis</includedValues>
+						<includedValues>SNOMED-CT::1401705002::Bacteriële sepsis</includedValues>
+						<includedValues>SNOMED-CT::736152001::Bloedbaaninfectie gelijktijdig met en door centraal veneuze katheter in situ</includedValues>
+						<includedValues>SNOMED-CT::21841000146106::Urineweginfectie bij congenitale afwijking van urinewegen</includedValues>
+						<includedValues>SNOMED-CT::233619008::Neonatale pneumonie</includedValues>
+						<includedValues>SNOMED-CT::4120002::Bronchiolitis</includedValues>
+						<includedValues>SNOMED-CT::2707005::Necrotiserende enterocolitis bij foetus of pasgeborene</includedValues>
+						<includedValues>SNOMED-CT::788988003::Necrotiserende enterocolitis bij neonaat stadium IIA volgens Bell</includedValues>
+						<includedValues>SNOMED-CT::788989006::Necrotiserende enterocolitis bij neonaat stadium IIB volgens Bell</includedValues>
+						<includedValues>SNOMED-CT::788990002::Necrotiserende enterocolitis bij neonaat stadium IIIA volgens Bell</includedValues>
+						<includedValues>SNOMED-CT::788991003::Necrotiserende enterocolitis bij neonaat stadium IIIB volgens Bell</includedValues>
+						<includedValues>SNOMED-CT::33688009::Cholestase</includedValues>
+						<includedValues>SNOMED-CT::69800000::Reuscelhepatitis</includedValues>
+						<includedValues>SNOMED-CT::111293003::Veneuze trombose</includedValues>
+						<includedValues>SNOMED-CT::65198009::Arteriële trombose</includedValues>
+						<includedValues>SNOMED-CT::32984002::Polycythaemia neonatorum</includedValues>
+						<includedValues>SNOMED-CT::41661000146105::Neonatale arteriële trombose</includedValues>
+						<includedValues>SNOMED-CT::82835005::Neonatale trombocytopenie</includedValues>
+						<includedValues>SNOMED-CT::127062003::Polycytemie</includedValues>
+						<includedValues>SNOMED-CT::80006005::Stoornis van bilirubinemetabolisme</includedValues>
+						<includedValues>SNOMED-CT::14783006::Hyperbilirubinemie</includedValues>
+						<includedValues>SNOMED-CT::18165001::Icterus</includedValues>
+						<includedValues>SNOMED-CT::9326001::Geconjugeerde hyperbilirubinemie</includedValues>
+						<includedValues>SNOMED-CT::7752002::Niet-geconjugeerde hyperbilirubinemie</includedValues>
+						<includedValues>SNOMED-CT::50143004::Kernicterus</includedValues>
+						<includedValues>SNOMED-CT::302866003::Hypoglykemie</includedValues>
+						<includedValues>SNOMED-CT::190268003::Congenitale hypothyroïdie</includedValues>
+						<includedValues>SNOMED-CT::276565004::Neonatale struma</includedValues>
+						<includedValues>SNOMED-CT::428300000::Verdenking op congenitale hypothyreoïdie</includedValues>
+						<includedValues>SNOMED-CT::80394007::Hyperglykemie</includedValues>
+						<includedValues>SNOMED-CT::703300001::Hypoxisch-ischemische encefalopathie</includedValues>
+						<includedValues>SNOMED-CT::95628005::Neonatale encefalopathie</includedValues>
+						<includedValues>SNOMED-CT::271877004::Asfyxie</includedValues>
+						<includedValues>SNOMED-CT::413654009::Asfyxie bij geboorte</includedValues>
+						<includedValues>SNOMED-CT::23276006::Intraventriculaire bloeding</includedValues>
+						<includedValues>SNOMED-CT::1286908009::Spontane intraventriculaire bloeding graad I tijdens vroege neonatale periode</includedValues>
+						<includedValues>SNOMED-CT::1287060008::Niet-traumatische intraventriculaire bloeding graad II tijdens vroege neonatale periode</includedValues>
+						<includedValues>SNOMED-CT::1287064004::Spontane intraventriculaire bloeding graad III tijdens vroege neonatale periode</includedValues>
+						<includedValues>SNOMED-CT::1263961001::Spontane intraventriculaire bloeding graad IV tijdens partus en/of vroege neonatale periode</includedValues>
+						<includedValues>SNOMED-CT::449020009::Intraparenchymale hersenbloeding</includedValues>
+						<includedValues>SNOMED-CT::75038005::Cerebellaire bloeding</includedValues>
+						<includedValues>SNOMED-CT::17281000146102::Perinatale cerebellaire bloeding</includedValues>
+						<includedValues>SNOMED-CT::371116000::Posthemorragische hydrocefalie</includedValues>
+						<includedValues>SNOMED-CT::22711000146109::Cerebrale ischemie in stroomgebied van arteria cerebri anterior</includedValues>
+						<includedValues>SNOMED-CT::22731000146102::Cerebrale ischemie in stroomgebied van arteria cerebri posterior</includedValues>
+						<includedValues>SNOMED-CT::432504007::Cerebraal infarct</includedValues>
+						<includedValues>SNOMED-CT::230769007::Periventriculaire leukomalacie</includedValues>
+						<includedValues>SNOMED-CT::408847006::Prematurenretinopathie stadium 1</includedValues>
+						<includedValues>SNOMED-CT::408848001::Prematurenretinopathie stadium 2</includedValues>
+						<includedValues>SNOMED-CT::408849009::Prematurenretinopathie stadium 3</includedValues>
+						<includedValues>SNOMED-CT::1003313005::Prematurenretinopathie stadium 4a</includedValues>
+						<includedValues>SNOMED-CT::1003314004::Prematurenretinopathie stadium 4b</includedValues>
+						<includedValues>SNOMED-CT::408851008::Prematurenretinopathie stadium 5</includedValues>
+						<includedValues>SNOMED-CT::56341000146109::Plus disease</includedValues>
+						<includedValues>SNOMED-CT::56281000146105::'automated auditory brainstem response test' afwijkend</includedValues>
+						<includedValues>SNOMED-CT::115881000146103::Agressieve posterieure prematurenretinopathie</includedValues>
+						<includedValues>SNOMED-CT::161472001::Psychologisch trauma in anamnese</includedValues>
+						<includedValues>SNOMED-CT::69322001::Psychotische stoornis</includedValues>
+						<includedValues>SNOMED-CT::20010003::Borderlinepersoonlijkheidsstoornis</includedValues>
+						<includedValues>SNOMED-CT::74732009::Psychische stoornis</includedValues>
+						<includedValues>SNOMED-CT::77386006::Zwangerschap</includedValues>
+						<includedValues>SNOMED-CT::1376002004::Zwangerschap, partus en/of kraamperiode gecompliceerd door infectie bij moeder</includedValues>
+						<includedValues>SNOMED-CT::301775005::Infectie van uterus</includedValues>
+						<includedValues>SNOMED-CT::307534009::Urineweginfectie tijdens zwangerschap</includedValues>
+						<includedValues>SNOMED-CT::715852004::Infectie van tractus gastrointestinalis</includedValues>
+						<includedValues>SNOMED-CT::48194001::Zwangerschapsgeïnduceerde hypertensie</includedValues>
+						<includedValues>SNOMED-CT::15938005::Eclampsie</includedValues>
+						<includedValues>SNOMED-CT::276604007::Groeiafwijking bij foetus</includedValues>
+						<includedValues>SNOMED-CT::199616008::Large for gestational age</includedValues>
+						<includedValues>SNOMED-CT::267258002::Small for gestational age</includedValues>
+						<includedValues>SNOMED-CT::22033007::Intra-uteriene groeiretardatie</includedValues>
+						<includedValues>SNOMED-CT::80002007::Malpresentatie van foetus</includedValues>
+						<includedValues>SNOMED-CT::6096002::Stuitligging</includedValues>
+						<includedValues>SNOMED-CT::73161006::Dwarsligging</includedValues>
+						<includedValues>SNOMED-CT::63750008::Schuine foetale ligging</includedValues>
+						<includedValues>SNOMED-CT::7721000146107::Instabiele ligging van foetus</includedValues>
+						<includedValues>SNOMED-CT::364755008::Bevinding betreffende foetale activiteit</includedValues>
+						<includedValues>SNOMED-CT::276372004::Zwakke foetale bewegingen</includedValues>
+						<includedValues>SNOMED-CT::276369006::Minder leven voelen</includedValues>
+						<includedValues>SNOMED-CT::289432001::Foetale bewegingen afwezig</includedValues>
+						<includedValues>SNOMED-CT::131148009::Bloeding</includedValues>
+						<includedValues>SNOMED-CT::17369002::Miskraam</includedValues>
+						<includedValues>SNOMED-CT::307733001::Complete spontane miskraam</includedValues>
+						<includedValues>SNOMED-CT::156072005::Onvolledige miskraam</includedValues>
+						<includedValues>SNOMED-CT::237245006::Vanishing twin syndroom</includedValues>
+						<includedValues>SNOMED-CT::34801009::Ectopische zwangerschap</includedValues>
+						<includedValues>SNOMED-CT::417044008::Molazwangerschap</includedValues>
+						<includedValues>SNOMED-CT::237250000::Incomplete molazwangerschap</includedValues>
+						<includedValues>SNOMED-CT::237249000::Complete molazwangerschap</includedValues>
+						<includedValues>SNOMED-CT::58532003::Ongewenste zwangerschap</includedValues>
+						<includedValues>SNOMED-CT::415105001::Abruptio placentae</includedValues>
+						<includedValues>SNOMED-CT::17382005::Cervixinsufficiëntie</includedValues>
+						<includedValues>SNOMED-CT::14094001::Hyperemesis gravidarum</includedValues>
+						<includedValues>SNOMED-CT::235888006::Zwangerschapscholestase</includedValues>
+						<includedValues>SNOMED-CT::46894009::Diabetes gravidarum klasse A2</includedValues>
+						<includedValues>SNOMED-CT::284521000::Pitting oedeem</includedValues>
+						<includedValues>SNOMED-CT::146351000146102::Partus immaturus imminens</includedValues>
+						<includedValues>SNOMED-CT::6383007::Partus praematurus imminens</includedValues>
+						<includedValues>SNOMED-CT::90968009::Serotiniteit</includedValues>
+						<includedValues>SNOMED-CT::87228002::Decompensatie</includedValues>
+						<includedValues>SNOMED-CT::270500004::Navelstrengprolaps</includedValues>
+						<includedValues>SNOMED-CT::70591005::Foetale afwijking</includedValues>
+						<includedValues>SNOMED-CT::59291004::Intra-uteriene vruchtdood</includedValues>
+						<includedValues>SNOMED-CT::13521000146105::Groep B-streptokokdragerschap tijdens zwangerschap</includedValues>
+						<includedValues>SNOMED-CT::1475003::Herpes labialis</includedValues>
+						<includedValues>SNOMED-CT::4740000::Herpes zoster</includedValues>
+						<includedValues>SNOMED-CT::235871004::Drager van hepatitis-B-virus</includedValues>
+						<includedValues>SNOMED-CT::275498002::Infectie van luchtwegen</includedValues>
+						<includedValues>SNOMED-CT::28332004::Instabiele gezinssituatie</includedValues>
+						<includedValues>SNOMED-CT::248539004::Zorgelijke gezinssituatie</includedValues>
+						<includedValues>SNOMED-CT::1187057000::Gebruik van intoxicerende middelen</includedValues>
+						<includedValues>SNOMED-CT::842009::Consanguïniteit</includedValues>
+						<includedValues>SNOMED-CT::237361005::Foetale sterfte ante partum</includedValues>
+						<includedValues>SNOMED-CT::237362003::Foetale sterfte durante partu</includedValues>
+						<includedValues>SNOMED-CT::391181005::Vroege neonatale sterfte</includedValues>
+						<includedValues>SNOMED-CT::390281000146101::Trisomie in de voorgeschiedenis</includedValues>
+					</constraint>
+				</Rule>
+				<Rule path="/data[at0001]/items[at0005]">
+					<constraint xsi:type="textConstraint">
+						<includedValues>SNOMED-CT::255604002::Licht</includedValues>
+						<includedValues>SNOMED-CT::371923003::Licht tot matig</includedValues>
+						<includedValues>SNOMED-CT::6736007::Matige ernst</includedValues>
+						<includedValues>SNOMED-CT::371924009::Matig tot ernstig</includedValues>
+						<includedValues>SNOMED-CT::24484000::Ernstig</includedValues>
+						<includedValues>SNOMED-CT::442452003::Van levensbedreigende ernst</includedValues>
+						<includedValues>SNOMED-CT::399166001::Fataal</includedValues>
+					</constraint>
+				</Rule>
+				<Rule path="/data[at0001]/items[at0073]">
+					<constraint xsi:type="textConstraint">
+						<includedValues>SNOMED-CT::415684004::Vermoedelijk</includedValues>
+						<includedValues>SNOMED-CT::410590009::Mogelijk</includedValues>
+						<includedValues>SNOMED-CT::410605003::Aanwezigheid bevestigd</includedValues>
+						<includedValues>SNOMED-CT::410516002::Afwezigheid bekend</includedValues>
+					</constraint>
+				</Rule>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.problem_qualifier.v2" path="/data[at0001]/items" max="1">
+					<Rule path="/items[at0001]" max="0" />
+					<Rule path="/items[at0004]" max="0" />
+					<Rule path="/items[at0060]" max="0" />
+					<Rule path="/items[at0063]" max="0" />
+					<Rule path="/items[at0073]" max="0" />
+					<Rule path="/items[at0077]" max="0" />
+					<Rule path="/items[at0098]" max="0" />
+					<Rule path="/items[at0102]" max="0" />
+					<Rule path="/items[at0107]" max="0" />
+					<Rule path="/items[at0110]" max="0" />
+					<Rule path="/items[at0111]" max="0" />
+				</Items>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.anatomical_location.v1" path="/data[at0001]/items" max="1">
+					<Rule path="/items[at0023]" max="0" />
+					<Rule path="/items[at0055]" max="0" />
+					<Rule path="/items[at0064]" max="0" />
+					<Rule path="/items[at0065]" max="0" />
+					<Rule path="/items[at0001]">
+						<constraint xsi:type="textConstraint" limitToList="false">
+							<includedValues>SNOMED-CT::80891009::Hart</includedValues>
+							<includedValues>SNOMED-CT::39607008::Long</includedValues>
+							<includedValues>SNOMED-CT::10200004::Lever</includedValues>
+							<includedValues>SNOMED-CT::64033007::Nier</includedValues>
+							<includedValues>SNOMED-CT::12738006::Hersenen</includedValues>
+							<includedValues>SNOMED-CT::69536005::Hoofd</includedValues>
+							<includedValues>SNOMED-CT::45048000::Hals</includedValues>
+							<includedValues>SNOMED-CT::51185008::Thorax</includedValues>
+							<includedValues>SNOMED-CT::818983003::Buik</includedValues>
+							<includedValues>SNOMED-CT::77568009::Rug</includedValues>
+							<includedValues>SNOMED-CT::421060004::Wervelkolom</includedValues>
+							<includedValues>SNOMED-CT::76752008::Borst (mamma)</includedValues>
+							<includedValues>SNOMED-CT::69695003::Maag</includedValues>
+							<includedValues>SNOMED-CT::71854001::Colon</includedValues>
+							<includedValues>SNOMED-CT::32849002::Slokdarm</includedValues>
+							<includedValues>SNOMED-CT::15776009::Alvleesklier</includedValues>
+							<includedValues>SNOMED-CT::28231008::Galblaas</includedValues>
+							<includedValues>SNOMED-CT::89837001::Urineblaas</includedValues>
+							<includedValues>SNOMED-CT::41216001::Prostaat</includedValues>
+							<includedValues>SNOMED-CT::35039007::Baarmoeder</includedValues>
+							<includedValues>SNOMED-CT::69748006::Schildklier</includedValues>
+							<includedValues>SNOMED-CT::39937001::Huid</includedValues>
+							<includedValues>SNOMED-CT::81745001::Oog</includedValues>
+							<includedValues>SNOMED-CT::117590005::Oor</includedValues>
+							<includedValues>SNOMED-CT::16982005::Schouder</includedValues>
+							<includedValues>SNOMED-CT::72696002::Knie</includedValues>
+							<includedValues>SNOMED-CT::24136001::Heupgewricht</includedValues>
+							<includedValues>SNOMED-CT::85562004::Hand</includedValues>
+							<includedValues>SNOMED-CT::56459004::Voet</includedValues>
+							<includedValues>SNOMED-CT::38848004::Duodenum</includedValues>
+							<includedValues>SNOMED-CT::21306003::Jejunum</includedValues>
+							<includedValues>SNOMED-CT::34516001::Ileum</includedValues>
+							<includedValues>SNOMED-CT::85774003::Terminaal ileum</includedValues>
+							<includedValues>SNOMED-CT::32713005::Caecum</includedValues>
+							<includedValues>SNOMED-CT::9040008::Colon ascendens</includedValues>
+							<includedValues>SNOMED-CT::485005::Colon transversum</includedValues>
+							<includedValues>SNOMED-CT::32622004::Colon descendens</includedValues>
+							<includedValues>SNOMED-CT::60184004::Sigmoïd</includedValues>
+							<includedValues>SNOMED-CT::34402009::Rectum</includedValues>
+						</constraint>
+					</Rule>
+				</Items>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Alert" max="1">
+			<Item xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.precaution.v1" path="/items">
+				<Rule path="/data[at0001]/items[at0003]" max="0" />
+				<Rule path="/protocol[at0006]/items[at0004]" max="0" />
+				<Rule path="/data[at0001]/items[at0013]">
+					<constraint xsi:type="textConstraint" limitToList="false">
+						<includedValues>HL7-flag-category::clinical::Klinisch</includedValues>
+						<includedValues>HL7-flag-category::behavioral::Gedrag</includedValues>
+						<includedValues>HL7-flag-category::safety::Veiligheid</includedValues>
+						<includedValues>HL7-flag-category::drug::Geneesmiddel</includedValues>
+						<includedValues>HL7-flag-category::diet::Voeding</includedValues>
+						<includedValues>HL7-flag-category::advance-directive::Wilsverklaring</includedValues>
+						<includedValues>HL7-flag-category::admin::Administratief</includedValues>
+					</constraint>
+				</Rule>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Allergy-intolerance" max="1">
+			<Item xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.adverse_reaction_risk.v2" path="/items">
+				<Rule path="/protocol[at0042]/items[at0047]" max="0" />
+				<Rule path="/protocol[at0042]/items[at0062]" max="0" />
+				<Rule path="/data[at0001]/items[at0117]">
+					<constraint xsi:type="multipleConstraint">
+						<includedTypes>Date_Time</includedTypes>
+					</constraint>
+				</Rule>
+				<Rule path="/data[at0001]/items[at0133]">
+					<constraint xsi:type="multipleConstraint">
+						<includedTypes>Date_Time</includedTypes>
+					</constraint>
+				</Rule>
+				<Rule path="/data[at0001]/items[at0002]">
+					<constraint xsi:type="textConstraint" limitToList="false">
+						<includedValues>SNOMED-CT::764146007::Penicilline</includedValues>
+						<includedValues>SNOMED-CT::762952008::Pinda</includedValues>
+						<includedValues>SNOMED-CT::111088007::Latex</includedValues>
+					</constraint>
+				</Rule>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.adverse_reaction_event.v1" path="/data[at0001]/items" max="1">
+					<Rule path="/items[at0002]" max="0" />
+					<Rule path="/items[at0009]" max="0" />
+					<Rule path="/items[at0015]" max="0" />
+					<Rule path="/items[at0016]" max="0" />
+					<Rule path="/items[at0018]" max="0" />
+					<Rule path="/items[at0020]" max="0" />
+					<Rule path="/items[at0024]" max="0" />
+					<Rule path="/items[at0025]" max="0" />
+				</Items>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Advance directive" max="1">
+			<Item xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.advance_care_directive.v2" path="/items">
+				<Rule path="/data[at0001]/items[at0007]" max="0" />
+				<Rule path="/protocol[at0010]/items[at0027]" max="0" />
+				<Rule path="/protocol[at0010]/items[at0053]" max="0" />
+				<Rule path="/protocol[at0010]/items[at0054]" max="0" />
+				<Rule path="/protocol[at0010]/items[at0056]" max="0" />
+				<Rule path="/protocol[at0010]/items[at0058]/items[at0030]">
+					<constraint xsi:type="multipleConstraint">
+						<includedTypes>Text</includedTypes>
+					</constraint>
+				</Rule>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Living situation" max="1">
+			<Item xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.housing_summary.v1" path="/items" min="1" max="1">
+				<Rule path="/data[at0001]/items[at0002]" max="0" />
+				<Rule path="/data[at0001]/items[at0005]" max="0" />
+				<Rule path="/protocol[at0012]/items[at0013]" max="0" />
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.housing_record.v1" path="/data[at0001]/items" max="1">
+					<Rule path="/items[at0005]" max="0" />
+					<Rule path="/items[at0008]" max="0" />
+					<Rule path="/items[at0013]" max="0" />
+					<Rule path="/items[at0016]" max="0" />
+					<Rule path="/items[at0001]">
+						<constraint xsi:type="textConstraint">
+							<includedValues>zib-WoningType::BOVENW::Bovenwoning</includedValues>
+							<includedValues>zib-WoningType::BENEDENW::Benedenwoning</includedValues>
+							<includedValues>zib-WoningType::EENGEZW::Eengezinswoning</includedValues>
+							<includedValues>zib-WoningType::FLATW::Appartement of flatwoning</includedValues>
+							<includedValues>zib-WoningType::AANLW::Aanleunwoning</includedValues>
+							<includedValues>zib-WoningType::WOONB::Woonboot</includedValues>
+							<includedValues>zib-WoningType::WOONW::Woonwagen</includedValues>
+							<includedValues>zib-WoningType::WLZIN::Instelling WLZ</includedValues>
+							<includedValues>zib-WoningType::ZVWIN::Instelling ZVW</includedValues>
+							<includedValues>zib-WoningType::WMOIN::Instelling WMO</includedValues>
+							<includedValues>zib-WoningType::AZC::Asielzoekers-centrum</includedValues>
+							<includedValues>zib-WoningType::DAKLOO::Dakloos</includedValues>
+							<includedValues>zib-WoningType::JSTINR::Justitiële inrichting</includedValues>
+						</constraint>
+					</Rule>
+					<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.dwelling.v0" path="/items" name="Home modification" max="1">
+						<Rule path="/items[at0001]" max="0" />
+						<Rule path="/items[at0002]" max="0" />
+						<Rule path="/items[at0004]" max="0" />
+						<Rule path="/items[at0005]" max="0" />
+						<Rule path="/items[at0006]" max="0" />
+						<Rule path="/items[at0007]" max="0" />
+						<Rule path="/items[at0008]" max="0" />
+						<Rule path="/items[at0009]" max="0" />
+						<Rule path="/items[at0010]" max="0" />
+						<Rule path="/items[at0011]" max="0" />
+						<Rule path="/items[at0012]" max="0" />
+						<Rule path="/items[at0013]" max="0" />
+						<Rule path="/items[at0014]" max="0" />
+						<Rule path="/items[at0015]" max="0" />
+						<Rule path="/items[at0016]" max="0" />
+						<Rule path="/items[at0017]" max="0" />
+						<Rule path="/items[at0018]" max="0" />
+						<Rule path="/items[at0020]" max="0" />
+						<Rule path="/items[at0021]" max="0" />
+						<Rule path="/items[at0022]" max="0" />
+						<Rule path="/items[at0023]" max="0" />
+						<Rule path="/items[at0025]" max="0" />
+						<Rule path="/items[at0026]" max="0" />
+						<Rule path="/items[at0028]" max="0" />
+						<Rule path="/items[at0029]" max="0" />
+						<Rule path="/items[at0033]" max="0" />
+						<Rule path="/items[at0034]" max="0" />
+						<Rule path="/items[at0035]" max="0" />
+						<Rule path="/items[at0037]" max="0" />
+						<Rule path="/items[at0038]" max="0" />
+						<Rule path="/items[at0039]" max="0" />
+						<Rule path="/items[at0040]" max="0" />
+						<Rule path="/items[at0041]" max="0" />
+						<Rule path="/items[at0043]" max="0" />
+						<Rule path="/items[at0046]" max="0" />
+						<Rule path="/items[at0048]/items[at0050]" max="0" />
+						<Rule path="/items[at0054]" max="0" />
+						<Rule path="/items[at0055]" max="0" />
+						<Rule path="/items[at0056]" max="0" />
+						<Rule path="/items[at0057]" max="0" />
+						<Rule path="/items[at0058]" max="0" />
+						<Rule path="/items[at0036]">
+							<constraint xsi:type="textConstraint" limitToList="false">
+								<includedValues>SNOMED-CT::160708008::Huis bevat trap</includedValues>
+								<includedValues>SNOMED-CT::609241003::Woont in appartement met lift</includedValues>
+								<includedValues>SNOMED-CT::715758005::Toegang tot woning via trap</includedValues>
+								<includedValues>SNOMED-CT::424948003::Ingang van woning geblokkeerd</includedValues>
+								<includedValues>SNOMED-CT::423155007::Huis bevat structurele belemmering voor verplaatsing</includedValues>
+								<includedValues>SNOMED-CT::424661000::Rommelige leefruimte</includedValues>
+								<includedValues>SNOMED-CT::424415008::Vieze leefomstandigheden</includedValues>
+								<includedValues>SNOMED-CT::224152001::Houdt huisdieren</includedValues>
+								<includedValues>SNOMED-CT::423527000::Vloerbedekking onveilig</includedValues>
+							</constraint>
+						</Rule>
+						<Rule path="/items[at0048]/items[at0049]">
+							<constraint xsi:type="textConstraint" limitToList="false">
+								<includedValues>SNOMED-CT::467158009::Badstoel en/of douchestoel</includedValues>
+								<includedValues>SNOMED-CT::465153004::Traplift</includedValues>
+								<includedValues>SNOMED-CT::465302005::Aangepast toilet</includedValues>
+								<includedValues>SNOMED-CT::705401004::Aangepast bed</includedValues>
+								<includedValues>SNOMED-CT::705390009::Woningaanpassing</includedValues>
+								<includedValues>SNOMED-CT::360303004::Wandbeugel</includedValues>
+							</constraint>
+						</Rule>
+					</Items>
+					<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.dwelling.v0" path="/items" name="Housing circumstances" max="1">
+						<Rule path="/items[at0001]" max="0" />
+						<Rule path="/items[at0002]" max="0" />
+						<Rule path="/items[at0004]" max="0" />
+						<Rule path="/items[at0005]" max="0" />
+						<Rule path="/items[at0006]" max="0" />
+						<Rule path="/items[at0007]" max="0" />
+						<Rule path="/items[at0008]" max="0" />
+						<Rule path="/items[at0009]" max="0" />
+						<Rule path="/items[at0010]" max="0" />
+						<Rule path="/items[at0011]" max="0" />
+						<Rule path="/items[at0012]" max="0" />
+						<Rule path="/items[at0013]" max="0" />
+						<Rule path="/items[at0014]" max="0" />
+						<Rule path="/items[at0015]" max="0" />
+						<Rule path="/items[at0016]" max="0" />
+						<Rule path="/items[at0017]" max="0" />
+						<Rule path="/items[at0018]" max="0" />
+						<Rule path="/items[at0020]" max="0" />
+						<Rule path="/items[at0021]" max="0" />
+						<Rule path="/items[at0022]" max="0" />
+						<Rule path="/items[at0023]" max="0" />
+						<Rule path="/items[at0025]" max="0" />
+						<Rule path="/items[at0026]" max="0" />
+						<Rule path="/items[at0028]" max="0" />
+						<Rule path="/items[at0029]" max="0" />
+						<Rule path="/items[at0033]" max="0" />
+						<Rule path="/items[at0034]" max="0" />
+						<Rule path="/items[at0035]" max="0" />
+						<Rule path="/items[at0037]" max="0" />
+						<Rule path="/items[at0038]" max="0" />
+						<Rule path="/items[at0039]" max="0" />
+						<Rule path="/items[at0040]" max="0" />
+						<Rule path="/items[at0041]" max="0" />
+						<Rule path="/items[at0043]" max="0" />
+						<Rule path="/items[at0046]" max="0" />
+						<Rule path="/items[at0048]/items[at0050]" max="0" />
+						<Rule path="/items[at0054]" max="0" />
+						<Rule path="/items[at0055]" max="0" />
+						<Rule path="/items[at0056]" max="0" />
+						<Rule path="/items[at0057]" max="0" />
+						<Rule path="/items[at0058]" max="0" />
+						<Rule path="/items[at0036]">
+							<constraint xsi:type="textConstraint" limitToList="false">
+								<includedValues>SNOMED-CT::160708008::Huis bevat trap</includedValues>
+								<includedValues>SNOMED-CT::609241003::Woont in appartement met lift</includedValues>
+								<includedValues>SNOMED-CT::715758005::Toegang tot woning via trap</includedValues>
+								<includedValues>SNOMED-CT::424948003::Ingang van woning geblokkeerd</includedValues>
+								<includedValues>SNOMED-CT::423155007::Huis bevat structurele belemmering voor verplaatsing</includedValues>
+								<includedValues>SNOMED-CT::424661000::Rommelige leefruimte</includedValues>
+								<includedValues>SNOMED-CT::424415008::Vieze leefomstandigheden</includedValues>
+								<includedValues>SNOMED-CT::224152001::Houdt huisdieren</includedValues>
+								<includedValues>SNOMED-CT::423527000::Vloerbedekking onveilig</includedValues>
+							</constraint>
+						</Rule>
+						<Rule path="/items[at0048]/items[at0049]">
+							<constraint xsi:type="textConstraint" limitToList="false">
+								<includedValues>SNOMED-CT::467158009::Badstoel en/of douchestoel</includedValues>
+								<includedValues>SNOMED-CT::465153004::Traplift</includedValues>
+								<includedValues>SNOMED-CT::465302005::Aangepast toilet</includedValues>
+								<includedValues>SNOMED-CT::705401004::Aangepast bed</includedValues>
+								<includedValues>SNOMED-CT::705390009::Woningaanpassing</includedValues>
+								<includedValues>SNOMED-CT::360303004::Wandbeugel</includedValues>
+							</constraint>
+						</Rule>
+					</Items>
+				</Items>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="NutritionAdvice" max="1">
+			<Item xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.nutrition_advice.v0" path="/items" min="1" max="1">
+				<Rule path="/protocol[at0006]/items[at0008]" max="0" />
+				<Rule path="/data[at0001]/items[at0002]">
+					<constraint xsi:type="textConstraint" limitToList="false">
+						<includedValues>SNOMED-CT::448556005::Drinkvoeding</includedValues>
+						<includedValues>SNOMED-CT::229912004::Sondevoeding</includedValues>
+						<includedValues>SNOMED-CT::1354756004::Parenterale voeding</includedValues>
+					</constraint>
+				</Rule>
+				<Rule path="/data[at0001]/items[at0004]">
+					<constraint xsi:type="textConstraint" limitToList="false">
+						<includedValues>SNOMED-CT::70241007::Deficiënties</includedValues>
+						<includedValues>SNOMED-CT::444896005::Groeivertraging</includedValues>
+					</constraint>
+				</Rule>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Blood pressure" max="1">
+			<Item xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.blood_pressure.v2" path="/items" min="1" max="1">
+				<Rule path="/data[at0001]/events[at0006]/data[at0003]/items[at1007]" max="0" />
+				<Rule path="/data[at0001]/events[at0006]/data[at0003]/items[at1059]" max="0" />
+				<Rule path="/data[at0001]/events[at0006]/state[at0007]/items[at1005]" max="0" />
+				<Rule path="/data[at0001]/events[at0006]/state[at0007]/items[at1043]" max="0" />
+				<Rule path="/data[at0001]/events[at0006]/state[at0007]/items[at1052]" max="0" />
+				<Rule path="/data[at0001]/events[at1042]" max="0" />
+				<Rule path="/protocol[at0011]/items[at0014]" max="0" />
+				<Rule path="/protocol[at0011]/items[at1038]" max="0" />
+				<Rule path="/protocol[at0011]/items[at1054]" max="0" />
+				<Rule path="/protocol[at0011]/items[at1055]" max="0" />
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.anatomical_location.v1" path="/protocol[at0011]/items" name="AnatomicalLocation-v1.0.4(2024EN)" max="1">
+					<Rule path="/items[at0023]" max="0" />
+					<Rule path="/items[at0055]" max="0" />
+					<Rule path="/items[at0064]" max="0" />
+					<Rule path="/items[at0065]" max="0" />
+					<Rule path="/items[at0001]">
+						<constraint xsi:type="textConstraint" limitToList="false">
+							<includedValues>SNOMED-CT::40983000::Structuur van bovenarm</includedValues>
+							<includedValues>SNOMED-CT::68367000::Structuur van bovenbeen</includedValues>
+							<includedValues>SNOMED-CT::8205005::Structuur van polsregio</includedValues>
+							<includedValues>SNOMED-CT::344001::Structuur van regio van enkel</includedValues>
+							<includedValues>SNOMED-CT::125685002::Structuur van digitus van hand</includedValues>
+							<includedValues>SNOMED-CT::30021000::Structuur van onderbeen</includedValues>
+						</constraint>
+					</Rule>
+				</Items>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.device.v1" path="/protocol[at0011]/items" max="1">
+					<Rule path="/items[at0002]" max="0" />
+					<Rule path="/items[at0004]" max="0" />
+					<Rule path="/items[at0005]" max="0" />
+					<Rule path="/items[at0006]" max="0" />
+					<Rule path="/items[at0007]" max="0" />
+					<Rule path="/items[at0008]" max="0" />
+					<Rule path="/items[at0022]" max="0" />
+					<Rule path="/items[at0023]" max="0" />
+					<Rule path="/items[at0024]" max="0" />
+					<Rule path="/items[at0025]" max="0" />
+				</Items>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Body height" max="1">
+			<Item xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.height.v2" path="/items" min="1" max="1">
+				<Rule path="/data[at0001]/events[at0002]/state[at0013]/items[at0019]" max="0" />
+				<Rule path="/data[at0001]/events[at0021]" max="0" />
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.device.v1" path="/protocol[at0007]/items" max="1">
+					<Rule path="/items[at0002]" max="0" />
+					<Rule path="/items[at0004]" max="0" />
+					<Rule path="/items[at0005]" max="0" />
+					<Rule path="/items[at0006]" max="0" />
+					<Rule path="/items[at0007]" max="0" />
+					<Rule path="/items[at0008]" max="0" />
+					<Rule path="/items[at0022]" max="0" />
+					<Rule path="/items[at0023]" max="0" />
+					<Rule path="/items[at0024]" max="0" />
+					<Rule path="/items[at0025]" max="0" />
+				</Items>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Body weight" max="1">
+			<Item xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.body_weight.v2" path="/items" min="1" max="1">
+				<Rule path="/data[at0002]/events[at0003]/state[at0008]/items[at0025]" max="0" />
+				<Rule path="/data[at0002]/events[at0026]" max="0" />
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.device.v1" path="/protocol[at0015]/items" max="1">
+					<Rule path="/items[at0002]" max="0" />
+					<Rule path="/items[at0004]" max="0" />
+					<Rule path="/items[at0005]" max="0" />
+					<Rule path="/items[at0006]" max="0" />
+					<Rule path="/items[at0007]" max="0" />
+					<Rule path="/items[at0008]" max="0" />
+					<Rule path="/items[at0022]" max="0" />
+					<Rule path="/items[at0023]" max="0" />
+					<Rule path="/items[at0024]" max="0" />
+					<Rule path="/items[at0025]" max="0" />
+				</Items>
+			</Item>
+		</Content>
+		<Context>
+			<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.regional_context.v0" path="/context/other_context[at0001]/items" />
+		</Context>
+	</definition>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.adverse_reaction_event.v1">
+		<digest id="MD5-CAM-1.0.1">EF2E88ACDF6FE3D05F990397A74EA636</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.anatomical_location.v1">
+		<digest id="MD5-CAM-1.0.1">61B86EA63636A66BAA3EA9EAC6B0BE58</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.device.v1">
+		<digest id="MD5-CAM-1.0.1">B4AF4C8AA2F8BFB7EC593F747120036D</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.dwelling.v0">
+		<digest id="MD5-CAM-1.0.1">1C1B56A17810AD34CFD1B58C1E6CF354</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.housing_record.v1">
+		<digest id="MD5-CAM-1.0.1">7FFDAC1E024C791BF5695F63B39692AE</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.problem_qualifier.v2">
+		<digest id="MD5-CAM-1.0.1">44B35DE9CCD227A28F34FED2D010BFF0</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+		<digest id="MD5-CAM-1.0.1">3B0765A6B395C9D01595FDF2D440E6CB</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-EVALUATION.advance_care_directive.v2">
+		<digest id="MD5-CAM-1.0.1">59768065AB730E2797D08FD84C2789BA</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-EVALUATION.adverse_reaction_risk.v2">
+		<digest id="MD5-CAM-1.0.1">9EF636F951CD7E56F009E24CD7840632</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-EVALUATION.housing_summary.v1">
+		<digest id="MD5-CAM-1.0.1">E4C0EC5F6CC1E6BE77C957C269EBDE23</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-EVALUATION.precaution.v1">
+		<digest id="MD5-CAM-1.0.1">1F847D0C7A85E138BBBDEA568702B601</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-EVALUATION.problem_diagnosis.v1">
+		<digest id="MD5-CAM-1.0.1">3784CDA20920BF84035159DDC43A4D62</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-OBSERVATION.blood_pressure.v2">
+		<digest id="MD5-CAM-1.0.1">537933EFC88246EA43F6C7F16751362E</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-OBSERVATION.body_weight.v2">
+		<digest id="MD5-CAM-1.0.1">FF43C658C2F6609F551AFBB698BC238A</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-OBSERVATION.height.v2">
+		<digest id="MD5-CAM-1.0.1">33E2001AF2863B8775C887AAD1BF179B</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-SECTION.adhoc.v1">
+		<digest id="MD5-CAM-1.0.1">9FC6BA2D63BE451F034CE25153F4E298</digest>
+	</integrity_checks>
+</template>

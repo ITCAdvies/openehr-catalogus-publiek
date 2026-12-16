@@ -1,0 +1,214 @@
+archetype (adl_version=1.4; uid=95aadbc1-4be9-422b-bfdf-160d654bd253)
+	openEHR-EHR-EVALUATION.stoma.v0
+
+concept
+	[at0000]	-- Stoma
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Operationele Data Catalogus (Claude)">
+				["organisation"] = <"ITCAdvies">
+			>
+			accreditation = <"Vastgesteld door Igor Schoonbrood op 2026-11-17">
+		>
+	>
+description
+	original_author = <
+		["name"] = <"Operationele Data Catalogus">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-11-17">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record the presence and details of a stoma in an individual: the type of stoma, its anatomical location, when it was created and, if applicable, when it was closed or removed.">
+			use = <"Use to record each stoma of the individual as a separate instance, for example an ileostomy or colostomy after bowel surgery in inflammatory bowel disease, a urostomy or a tracheostomy. Stoma type is a free text element that is coded in a template, for example with SNOMED CT morphologic abnormalities (the Dutch zib Stoma uses the value set StomaTypeCodelijst). The anatomical location is recorded with CLUSTER.anatomical_location in the slot Anatomical location; the stoma appliances (base plate, pouch) with CLUSTER.device in the slot Stoma appliance. The surgical procedure that created the stoma is recorded with ACTION.procedure.">
+			keywords = <"stoma", "ostomy", "ileostomy", "colostomy", "urostomy", "tracheostomy">
+			misuse = <"Not to be used for the procedure of creating or closing the stoma: use ACTION.procedure. Not to be used for problems with the stoma (such as a parastomal hernia): use EVALUATION.problem_diagnosis.">
+			copyright = <"© ITCAdvies">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Vastleggen van de aanwezigheid en de kenmerken van een stoma bij een persoon: het type stoma, de anatomische locatie, wanneer de stoma is aangelegd en, zo nodig, wanneer de stoma is opgeheven of verwijderd.">
+			use = <"Gebruiken om elke stoma van de persoon als apart exemplaar vast te leggen, bijvoorbeeld een ileostoma of colostoma na een darmoperatie bij een inflammatoire darmziekte, een urostoma of een tracheostoma. Stomatype is een tekstelement dat in een template wordt gecodeerd, bijvoorbeeld met morfologische afwijkingen uit SNOMED CT (de zib Stoma gebruikt de waardelijst StomaTypeCodelijst). De anatomische locatie wordt vastgelegd met CLUSTER.anatomical_location in het slot Anatomische locatie; de stomamaterialen (huidplaat, stomazakje) met CLUSTER.device in het slot Stomamateriaal. De chirurgische verrichting waarbij de stoma is aangelegd, wordt vastgelegd met ACTION.procedure.">
+			keywords = <"stoma", "ostomie", "ileostoma", "colostoma", "urostoma", "tracheostoma">
+			misuse = <"Niet gebruiken voor de verrichting waarbij de stoma wordt aangelegd of opgeheven: gebruik ACTION.procedure. Niet gebruiken voor problemen met de stoma (zoals een parastomale hernia): gebruik EVALUATION.problem_diagnosis.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["references"] = <"Nictiz. zib Stoma v3.4 (publication 2024). https://zibs.nl/wiki/Stoma-v3.4(2024NL). Usecase IBD of the Operationele Data Catalogus (plan IBD elements phase 4b, 17-11-2026).">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	EVALUATION[at0000] matches {	-- Stoma
+		data matches {
+			ITEM_TREE[at0001] matches {	-- Tree
+				items cardinality matches {1..*; unordered} matches {
+					ELEMENT[at0002] matches {	-- Stoma type
+						value matches {
+							DV_TEXT matches {*}
+						}
+					}
+					allow_archetype CLUSTER[at0003] occurrences matches {0..1} matches {	-- Anatomical location
+						include
+							archetype_id/value matches {/openEHR-EHR-CLUSTER\.anatomical_location(-[a-zA-Z0-9_]+)*\.v1|openEHR-EHR-CLUSTER\.anatomical_location_relative(-[a-zA-Z0-9_]+)*\.v2/}
+					}
+					ELEMENT[at0004] occurrences matches {0..1} matches {	-- Date created
+						value matches {
+							DV_DATE_TIME matches {*}
+						}
+					}
+					ELEMENT[at0005] occurrences matches {0..1} matches {	-- Date removed
+						value matches {
+							DV_DATE_TIME matches {*}
+						}
+					}
+					allow_archetype CLUSTER[at0006] occurrences matches {0..*} matches {	-- Stoma appliance
+						include
+							archetype_id/value matches {/openEHR-EHR-CLUSTER\.device(-[a-zA-Z0-9_]+)*\.v1/}
+					}
+					ELEMENT[at0007] occurrences matches {0..1} matches {	-- Comment
+						value matches {
+							DV_TEXT matches {*}
+						}
+					}
+				}
+			}
+		}
+		protocol matches {
+			ITEM_TREE[at0008] matches {	-- Tree
+				items cardinality matches {0..*; unordered} matches {
+					ELEMENT[at0010] occurrences matches {0..1} matches {	-- Last updated
+						value matches {
+							DV_DATE_TIME matches {*}
+						}
+					}
+					allow_archetype CLUSTER[at0009] occurrences matches {0..*} matches {	-- Extension
+						include
+							archetype_id/value matches {/.*/}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	terminologies_available = <"SNOMED-CT", "LOINC", ...>
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Stoma">
+					description = <"A surgically created opening that connects a body cavity with the outside of the body, for example for the discharge of faeces or urine, or for breathing.">
+				>
+				["at0001"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Stoma type">
+					description = <"The type of stoma: from which body cavity the stoma is created and what kind of stoma it is, for example end ileostomy or loop colostomy.">
+				>
+				["at0003"] = <
+					text = <"Anatomical location">
+					description = <"The anatomical location of the stoma on the body.">
+				>
+				["at0004"] = <
+					text = <"Date created">
+					description = <"The date on which the stoma was created. A partial date, such as only a year, is allowed.">
+				>
+				["at0005"] = <
+					text = <"Date removed">
+					description = <"The date on which the stoma was closed or removed. A partial date, such as only a year, is allowed.">
+				>
+				["at0006"] = <
+					text = <"Stoma appliance">
+					description = <"The appliances used for the stoma, such as a base plate, a pouch or other stoma care products.">
+				>
+				["at0007"] = <
+					text = <"Comment">
+					description = <"Additional narrative about the stoma not captured in other fields.">
+				>
+				["at0008"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0009"] = <
+					text = <"Extension">
+					description = <"Additional information required to capture local content or to align with other reference models or formalisms.">
+				>
+				["at0010"] = <
+					text = <"Last updated">
+					description = <"The date this stoma summary was last updated.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Stoma">
+					description = <"Een chirurgisch aangelegde opening die een lichaamsholte verbindt met de buitenkant van het lichaam, bijvoorbeeld voor de afvoer van ontlasting of urine, of voor de ademhaling.">
+				>
+				["at0001"] = <
+					text = <"Boom">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Stomatype">
+					description = <"Het type stoma: vanuit welke lichaamsholte de stoma is aangelegd en wat voor soort stoma het is, bijvoorbeeld een eindstandig ileostoma of een dubbelloops colostoma.">
+				>
+				["at0003"] = <
+					text = <"Anatomische locatie">
+					description = <"De anatomische locatie van de stoma op het lichaam.">
+				>
+				["at0004"] = <
+					text = <"Aanlegdatum">
+					description = <"De datum waarop de stoma is aangelegd. Een onvolledige datum, zoals alleen een jaartal, is toegestaan.">
+				>
+				["at0005"] = <
+					text = <"Einddatum">
+					description = <"De datum waarop de stoma is opgeheven of verwijderd. Een onvolledige datum, zoals alleen een jaartal, is toegestaan.">
+				>
+				["at0006"] = <
+					text = <"Stomamateriaal">
+					description = <"De hulpmiddelen die voor de stoma worden gebruikt, zoals een huidplaat, een stomazakje of andere middelen voor de verzorging van de stoma.">
+				>
+				["at0007"] = <
+					text = <"Toelichting">
+					description = <"Aanvullende toelichting over de stoma die niet in andere velden is vastgelegd.">
+				>
+				["at0008"] = <
+					text = <"Boom">
+					description = <"@ internal @">
+				>
+				["at0009"] = <
+					text = <"Uitbreiding">
+					description = <"Aanvullende informatie om lokale inhoud vast te leggen of aan te sluiten bij andere referentiemodellen of formalismen.">
+				>
+				["at0010"] = <
+					text = <"Laatst bijgewerkt">
+					description = <"De datum waarop deze samenvatting van de stoma voor het laatst is bijgewerkt.">
+				>
+			>
+		>
+	>
+	term_bindings = <
+		["SNOMED-CT"] = <
+			items = <
+				["at0000"] = <[SNOMED-CT::245857005]>
+			>
+		>
+	>

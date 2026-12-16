@@ -1,0 +1,340 @@
+archetype (adl_version=1.4; uid=12229b75-9f86-51d7-8537-1afcfbb576b9)
+	openEHR-EHR-OBSERVATION.six_minute_walk_test.v0
+
+concept
+	[at0000]	-- Six-minute walk test
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Operationele Data Catalogus (Claude)">
+				["organisation"] = <"ITCAdvies">
+			>
+			accreditation = <"Vastgesteld door Igor Schoonbrood op 2026-11-12">
+		>
+	>
+description
+	original_author = <
+		["name"] = <"Operationele Data Catalogus">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-10-14">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record the result of a six-minute walk test (6MWT) as a measure of functional exercise capacity.">
+			use = <"For adults with heart or lung disease, according to the ATS guideline (2002): distance walked, early stopping and its reason, effort and Borg scores. The distance is bound to SNOMED CT.">
+			keywords = <"six-minute walk test", "6MWT", "exercise capacity", "heart failure", "Icare4CVD">
+			misuse = <"Not for other timed walk tests (for example the timed 25-foot walk) or for shuttle walk tests.">
+			copyright = <"© ITCAdvies">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Vastleggen van de uitslag van een 6-minutenwandeltest (6MWT) als maat voor het functionele inspanningsvermogen.">
+			use = <"Bij volwassenen met hart- of longziekten, volgens de ATS-richtlijn (2002): afgelegde afstand, vroegtijdig stoppen en de reden, inspanning en Borg-scores. De afstand heeft een binding naar SNOMED CT.">
+			keywords = <"6-minutenwandeltest", "6MWT", "inspanningsvermogen", "hartfalen", "Icare4CVD">
+			misuse = <"Niet voor andere looptests op tijd (zoals de timed 25-foot walk) of voor shuttle-looptests.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["references"] = <"TIME-CHF-datadictionary (4 augustus 2026); codes opgezocht in de OMOP-vocabulary (Athena), 14 oktober 2026.">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	OBSERVATION[at0000] matches {	-- Six-minute walk test
+		data matches {
+			HISTORY[at0001] matches {	-- Event Series
+				events cardinality matches {1..*; unordered} matches {
+					EVENT[at0002] occurrences matches {0..*} matches {	-- Any point in time event
+						data matches {
+							ITEM_TREE[at0003] matches {	-- Tree
+								items cardinality matches {0..*; unordered} matches {
+								ELEMENT[at0004] occurrences matches {0..1} matches {	-- Test performed
+									value matches {
+										DV_BOOLEAN matches {
+											value matches {True, False}
+										}
+									}
+								}
+								ELEMENT[at0005] occurrences matches {0..1} matches {	-- Distance walked
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::122]>
+											list = <
+												["1"] = <
+													units = <"m">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0006] occurrences matches {0..1} matches {	-- Stopped or paused before 6 minutes
+									value matches {
+										DV_BOOLEAN matches {
+											value matches {True, False}
+										}
+									}
+								}
+								ELEMENT[at0007] occurrences matches {0..1} matches {	-- Reason for stopping
+									value matches {
+										DV_CODED_TEXT matches {
+											defining_code matches {
+												[local::
+												at0015,
+												at0016,
+												at0017]
+											}
+										}
+									}
+								}
+								ELEMENT[at0008] occurrences matches {0..1} matches {	-- Good effort
+									value matches {
+										DV_BOOLEAN matches {
+											value matches {True, False}
+										}
+									}
+								}
+								ELEMENT[at0009] occurrences matches {0..1} matches {	-- Borg dyspnoea before
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::380]>
+											list = <
+												["1"] = <
+													units = <"1">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0010] occurrences matches {0..1} matches {	-- Borg dyspnoea after
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::380]>
+											list = <
+												["1"] = <
+													units = <"1">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0011] occurrences matches {0..1} matches {	-- Borg fatigue after
+									value matches {
+										C_DV_QUANTITY <
+											property = <[openehr::380]>
+											list = <
+												["1"] = <
+													units = <"1">
+												>
+											>
+										>
+									}
+								}
+								ELEMENT[at0012] occurrences matches {0..1} matches {	-- Walking aid
+									value matches {
+										DV_TEXT matches {*}
+									}
+								}
+								ELEMENT[at0013] occurrences matches {0..1} matches {	-- Supplemental oxygen
+									value matches {
+										DV_BOOLEAN matches {
+											value matches {True, False}
+										}
+									}
+								}
+								ELEMENT[at0014] occurrences matches {0..1} matches {	-- Comment
+									value matches {
+										DV_TEXT matches {*}
+									}
+								}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	terminologies_available = <"LOINC", "SNOMED-CT", ...>
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Six-minute walk test">
+					description = <"The result of a six-minute walk test.">
+				>
+				["at0001"] = <
+					text = <"Event Series">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Any point in time event">
+					description = <"The time of the test.">
+				>
+				["at0003"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Test performed">
+					description = <"Whether the test was performed.">
+				>
+				["at0005"] = <
+					text = <"Distance walked">
+					description = <"The distance walked in 6 minutes.">
+				>
+				["at0006"] = <
+					text = <"Stopped or paused before 6 minutes">
+					description = <"Whether the patient stopped or paused before 6 minutes.">
+				>
+				["at0007"] = <
+					text = <"Reason for stopping">
+					description = <"Why the patient stopped early or walked a shorter distance.">
+				>
+				["at0008"] = <
+					text = <"Good effort">
+					description = <"Whether the patient made a good effort (assessment of the test supervisor).">
+				>
+				["at0009"] = <
+					text = <"Borg dyspnoea before">
+					description = <"Dyspnoea before the test on the Borg scale (0-10).">
+				>
+				["at0010"] = <
+					text = <"Borg dyspnoea after">
+					description = <"Dyspnoea after the test on the Borg scale (0-10).">
+				>
+				["at0011"] = <
+					text = <"Borg fatigue after">
+					description = <"Fatigue after the test on the Borg scale (0-10).">
+				>
+				["at0012"] = <
+					text = <"Walking aid">
+					description = <"The walking aid used, if any.">
+				>
+				["at0013"] = <
+					text = <"Supplemental oxygen">
+					description = <"Whether the patient received supplemental oxygen during the test.">
+				>
+				["at0014"] = <
+					text = <"Comment">
+					description = <"Comment on the test.">
+				>
+				["at0015"] = <
+					text = <"Cardiorespiratory symptoms">
+					description = <"Cardiorespiratory symptoms">
+				>
+				["at0016"] = <
+					text = <"Non-cardiac limitation (for example joint problems)">
+					description = <"Non-cardiac limitation (for example joint problems)">
+				>
+				["at0017"] = <
+					text = <"Other">
+					description = <"Other">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"6-minutenwandeltest">
+					description = <"De uitslag van een 6-minutenwandeltest.">
+				>
+				["at0001"] = <
+					text = <"Event Series">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Meting">
+					description = <"Het moment van de test.">
+				>
+				["at0003"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Uitgevoerd">
+					description = <"Of de test is uitgevoerd.">
+				>
+				["at0005"] = <
+					text = <"Afstand">
+					description = <"De afgelegde afstand in 6 minuten.">
+				>
+				["at0006"] = <
+					text = <"Gestopt of gepauzeerd voor 6 minuten">
+					description = <"Of de patiënt voor 6 minuten is gestopt of heeft gepauzeerd.">
+				>
+				["at0007"] = <
+					text = <"Reden voor stoppen">
+					description = <"Waarom de patiënt eerder stopte of minder ver liep.">
+				>
+				["at0008"] = <
+					text = <"Goede inspanning">
+					description = <"Of de patiënt zich voldoende heeft ingespannen (beoordeling van de testleider).">
+				>
+				["at0009"] = <
+					text = <"Borg dyspneu vooraf">
+					description = <"De kortademigheid voor de test op de Borg-schaal (0-10).">
+				>
+				["at0010"] = <
+					text = <"Borg dyspneu na afloop">
+					description = <"De kortademigheid na de test op de Borg-schaal (0-10).">
+				>
+				["at0011"] = <
+					text = <"Borg vermoeidheid na afloop">
+					description = <"De vermoeidheid na de test op de Borg-schaal (0-10).">
+				>
+				["at0012"] = <
+					text = <"Loophulpmiddel">
+					description = <"Het gebruikte loophulpmiddel, als er een is.">
+				>
+				["at0013"] = <
+					text = <"Extra zuurstof">
+					description = <"Of de patiënt tijdens de test extra zuurstof kreeg.">
+				>
+				["at0014"] = <
+					text = <"Toelichting">
+					description = <"Toelichting bij de test.">
+				>
+				["at0015"] = <
+					text = <"Cardiorespiratoire klachten">
+					description = <"Cardiorespiratoire klachten">
+				>
+				["at0016"] = <
+					text = <"Niet-cardiale beperking (bijvoorbeeld gewrichtsklachten)">
+					description = <"Niet-cardiale beperking (bijvoorbeeld gewrichtsklachten)">
+				>
+				["at0017"] = <
+					text = <"Anders">
+					description = <"Anders">
+				>
+			>
+		>
+	>
+	term_bindings = <
+		["LOINC"] = <
+			items = <
+				["at0006"] = <[LOINC::64104-3]>
+			>
+		>
+		["SNOMED-CT"] = <
+			items = <
+				["at0004"] = <[SNOMED-CT::252478000]>
+				["at0005"] = <[SNOMED-CT::1144649008]>
+				["at0017"] = <[SNOMED-CT::74964007]>
+			>
+		>
+	>

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="openEHR/v1/Template">
+	<id>5ee8f014-d058-531a-8f24-8dc3951b1ab7</id>
+	<name>ITCAdvies Telemonitoring - Onboarding.v4</name>
+	<description>
+		<original_author>
+			<item><key>name</key><value>Operationele Data Catalogus</value></item>
+			<item><key>organisation</key><value>ITCAdvies</value></item>
+			<item><key>email</key><value>igor.schoonbrood@itcadvies.nl</value></item>
+		</original_author>
+		<lifecycle_state>Initial</lifecycle_state>
+		<details>
+			<purpose>The measuring device the patient uses at home (blood pressure monitor, scale, thermometer or a link through the phone), recorded during onboarding.</purpose>
+			<keywords>
+				<item>Onboarding</item>
+				<item>Telemonitoring</item>
+				<item>Process template</item>
+				<item>Usecase template</item>
+				<item>ITCAdvies</item>
+				<item>Operational Data Catalogue</item>
+			</keywords>
+			<use>Process template of the use case Telemonitoring (The patient is onboarded and links the measuring device), composed by the Data Catalogue (ITCAdvies) from the templates of the data elements Medical device. Each data element is an optional section; within it the paths equal those of the template of the data element. Building blocks (data element templates, taken over unchanged): Medical device (nl.itcadvies::openEHR-EHR-COMPOSITION.medical_device.v3.3.0). This use case does not narrow them.</use>
+			<misuse>Not for data outside this process step; for a single data element use the template of that data element.</misuse>
+			<copyright>© ITCAdvies</copyright>
+		</details>
+		<other_details>
+			<item><key>custodian_organisation</key><value>ITCAdvies</value></item>
+			<item><key>original_namespace</key><value>nl.itcadvies</value></item>
+			<item><key>original_publisher</key><value>ITCAdvies</value></item>
+			<item><key>custodian_namespace</key><value>nl.itcadvies</value></item>
+			<item><key>licence</key><value>This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</value></item>
+			<item><key>references</key><value>Use case Telemonitoring in the Data Catalogue, proof of concept by ITCAdvies; process step: The patient is onboarded and links the measuring device; building blocks: the templates of the data elements Medical device; Regional CDR Standards Framework (ITCAdvies), agreements AF-35 and AF-48.</value></item>
+			<item><key>purpose_nl</key><value>Het meetapparaat dat de patiënt thuis gebruikt (bloeddrukmeter, weegschaal, thermometer of een koppeling via de telefoon), vastgelegd bij het inwerken.</value></item>
+			<item><key>use_nl</key><value>Procestemplate van de usecase Telemonitoring (De patiënt wordt ingewerkt en koppelt zijn meetapparaat), door de Operationele Data Catalogus (ITCAdvies) samengesteld uit de templates van de data-elementen Medisch hulpmiddel. Elk data-element is een optionele sectie; daarbinnen zijn de paden gelijk aan die in de template van het data-element. Bouwstenen (templates van de data-elementen, ongewijzigd overgenomen): Medisch hulpmiddel (nl.itcadvies::openEHR-EHR-COMPOSITION.medical_device.v3.3.0). Deze usecase perkt ze niet in.</value></item>
+			<item><key>misuse_nl</key><value>Niet voor gegevens buiten deze processtap; gebruik voor één data-element de template van dat data-element.</value></item>
+		</other_details>
+	</description>
+	<definition xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Medical device" max="1">
+			<Item xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.device_summary.v0" path="/items">
+				<Rule path="/data[at0001]/items[at0020]" max="0" />
+				<Rule path="/data[at0001]/items[at0022]/items[at0007]" max="0" />
+				<Rule path="/data[at0001]/items[at0022]/items[at0012]" max="0" />
+				<Rule path="/data[at0001]/items[at0022]/items[at0014]" max="0" />
+				<Rule path="/data[at0001]/items[at0022]/items[at0019]" max="0" />
+				<Rule path="/data[at0001]/items[at0022]/items[at0023]" max="0" />
+				<Rule path="/protocol[at0016]/items[at0017]" max="0" />
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.device.v1" path="/data[at0001]/items[at0022]/items" max="1">
+					<Rule path="/items[at0005]" max="0" />
+					<Rule path="/items[at0007]" max="0" />
+					<Rule path="/items[at0008]" max="0" />
+					<Rule path="/items[at0020]" max="0" />
+					<Rule path="/items[at0022]" max="0" />
+					<Rule path="/items[at0023]" max="0" />
+					<Rule path="/items[at0024]" max="0" />
+					<Rule path="/items[at0025]" max="0" />
+					<Rule path="/items[at0003]">
+						<constraint xsi:type="textConstraint" limitToList="false">
+							<includedValues>terminology://fhir.hl7.org/ValueSet/$expand?url=http://snomed.info/sct?fhir_vs=ecl/&lt;260787004</includedValues>
+						</constraint>
+					</Rule>
+				</Items>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.anatomical_location.v1" path="/data[at0001]/items[at0022]/items" max="1">
+					<Rule path="/items[at0023]" max="0" />
+					<Rule path="/items[at0055]" max="0" />
+					<Rule path="/items[at0064]" max="0" />
+					<Rule path="/items[at0065]" max="0" />
+					<Rule path="/items[at0001]">
+						<constraint xsi:type="textConstraint" limitToList="false">
+							<includedValues>SNOMED-CT::80891009::Hart</includedValues>
+							<includedValues>SNOMED-CT::39607008::Long</includedValues>
+							<includedValues>SNOMED-CT::10200004::Lever</includedValues>
+							<includedValues>SNOMED-CT::64033007::Nier</includedValues>
+							<includedValues>SNOMED-CT::12738006::Hersenen</includedValues>
+							<includedValues>SNOMED-CT::69536005::Hoofd</includedValues>
+							<includedValues>SNOMED-CT::45048000::Hals</includedValues>
+							<includedValues>SNOMED-CT::51185008::Thorax</includedValues>
+							<includedValues>SNOMED-CT::818983003::Buik</includedValues>
+							<includedValues>SNOMED-CT::77568009::Rug</includedValues>
+							<includedValues>SNOMED-CT::421060004::Wervelkolom</includedValues>
+							<includedValues>SNOMED-CT::76752008::Borst (mamma)</includedValues>
+							<includedValues>SNOMED-CT::69695003::Maag</includedValues>
+							<includedValues>SNOMED-CT::71854001::Colon</includedValues>
+							<includedValues>SNOMED-CT::32849002::Slokdarm</includedValues>
+							<includedValues>SNOMED-CT::15776009::Alvleesklier</includedValues>
+							<includedValues>SNOMED-CT::28231008::Galblaas</includedValues>
+							<includedValues>SNOMED-CT::89837001::Urineblaas</includedValues>
+							<includedValues>SNOMED-CT::41216001::Prostaat</includedValues>
+							<includedValues>SNOMED-CT::35039007::Baarmoeder</includedValues>
+							<includedValues>SNOMED-CT::69748006::Schildklier</includedValues>
+							<includedValues>SNOMED-CT::39937001::Huid</includedValues>
+							<includedValues>SNOMED-CT::81745001::Oog</includedValues>
+							<includedValues>SNOMED-CT::117590005::Oor</includedValues>
+							<includedValues>SNOMED-CT::16982005::Schouder</includedValues>
+							<includedValues>SNOMED-CT::72696002::Knie</includedValues>
+							<includedValues>SNOMED-CT::24136001::Heupgewricht</includedValues>
+							<includedValues>SNOMED-CT::85562004::Hand</includedValues>
+							<includedValues>SNOMED-CT::56459004::Voet</includedValues>
+							<includedValues>SNOMED-CT::38848004::Duodenum</includedValues>
+							<includedValues>SNOMED-CT::21306003::Jejunum</includedValues>
+							<includedValues>SNOMED-CT::34516001::Ileum</includedValues>
+							<includedValues>SNOMED-CT::85774003::Terminaal ileum</includedValues>
+							<includedValues>SNOMED-CT::32713005::Caecum</includedValues>
+							<includedValues>SNOMED-CT::9040008::Colon ascendens</includedValues>
+							<includedValues>SNOMED-CT::485005::Colon transversum</includedValues>
+							<includedValues>SNOMED-CT::32622004::Colon descendens</includedValues>
+							<includedValues>SNOMED-CT::60184004::Sigmoïd</includedValues>
+							<includedValues>SNOMED-CT::34402009::Rectum</includedValues>
+						</constraint>
+					</Rule>
+				</Items>
+			</Item>
+		</Content>
+		<Context>
+			<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.regional_context.v0" path="/context/other_context[at0001]/items" />
+		</Context>
+	</definition>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.anatomical_location.v1">
+		<digest id="MD5-CAM-1.0.1">61B86EA63636A66BAA3EA9EAC6B0BE58</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.device.v1">
+		<digest id="MD5-CAM-1.0.1">B4AF4C8AA2F8BFB7EC593F747120036D</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+		<digest id="MD5-CAM-1.0.1">3B0765A6B395C9D01595FDF2D440E6CB</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-EVALUATION.device_summary.v0">
+		<digest id="MD5-CAM-1.0.1">A4B07F5C96E527E2834C1225877B312E</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-SECTION.adhoc.v1">
+		<digest id="MD5-CAM-1.0.1">9FC6BA2D63BE451F034CE25153F4E298</digest>
+	</integrity_checks>
+</template>

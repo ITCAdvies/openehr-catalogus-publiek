@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="openEHR/v1/Template">
+	<id>134aedf7-5f0a-550a-85a7-1a1873cfd1eb</id>
+	<name>ITCAdvies CiO - Proposal contraindication.v1</name>
+	<description>
+		<original_author>
+			<item><key>name</key><value>Operationele Data Catalogus</value></item>
+			<item><key>organisation</key><value>ITCAdvies</value></item>
+			<item><key>email</key><value>igor.schoonbrood@itcadvies.nl</value></item>
+		</original_author>
+		<lifecycle_state>Initial</lifecycle_state>
+		<details>
+			<purpose>The proposal (VCI) to register, change or end a contraindication, with a reference to the existing registration for a change or end (FO 2.4.1, use case 3a).</purpose>
+			<keywords>
+				<item>Proposal contraindication</item>
+				<item>CiO</item>
+				<item>Process template</item>
+				<item>Usecase template</item>
+				<item>ITCAdvies</item>
+				<item>Operational Data Catalogue</item>
+			</keywords>
+			<use>Process template of the use case CiO (Draw up a contraindication proposal (requester)), composed by the Data Catalogue (ITCAdvies) from the templates of the data elements ContraIndication, Alert. Each data element is an optional section; within it the paths equal those of the template of the data element. Building blocks (data element templates, taken over unchanged): ContraIndication (nl.itcadvies::openEHR-EHR-COMPOSITION.contra_indication.v3.0.0); Alert (nl.itcadvies::openEHR-EHR-COMPOSITION.alert.v3.0.0). This use case does not narrow them.</use>
+			<misuse>Not for data outside this process step; for a single data element use the template of that data element.</misuse>
+			<copyright>© ITCAdvies</copyright>
+		</details>
+		<other_details>
+			<item><key>custodian_organisation</key><value>ITCAdvies</value></item>
+			<item><key>original_namespace</key><value>nl.itcadvies</value></item>
+			<item><key>original_publisher</key><value>ITCAdvies</value></item>
+			<item><key>custodian_namespace</key><value>nl.itcadvies</value></item>
+			<item><key>licence</key><value>This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</value></item>
+			<item><key>references</key><value>Use case CiO in the Data Catalogue, proof of concept by ITCAdvies; process step: Draw up a contraindication proposal (requester); building blocks: the templates of the data elements ContraIndication, Alert; Regional CDR Standards Framework (ITCAdvies), agreements AF-35 and AF-48.</value></item>
+			<item><key>purpose_nl</key><value>Het voorstel (VCI) om een contra-indicatie te registreren, te wijzigen of te beëindigen, met een verwijzing naar de bestaande registratie bij een wijziging of beëindiging (FO 2.4.1, usecase 3a).</value></item>
+			<item><key>use_nl</key><value>Procestemplate van de usecase CiO (Voorstel contra-indicatie opstellen (opvrager)), door de Operationele Data Catalogus (ITCAdvies) samengesteld uit de templates van de data-elementen Contraindicatie, Alert. Elk data-element is een optionele sectie; daarbinnen zijn de paden gelijk aan die in de template van het data-element. Bouwstenen (templates van de data-elementen, ongewijzigd overgenomen): Contraindicatie (nl.itcadvies::openEHR-EHR-COMPOSITION.contra_indication.v3.0.0); Alert (nl.itcadvies::openEHR-EHR-COMPOSITION.alert.v3.0.0). Deze usecase perkt ze niet in.</value></item>
+			<item><key>misuse_nl</key><value>Niet voor gegevens buiten deze processtap; gebruik voor één data-element de template van dat data-element.</value></item>
+		</other_details>
+	</description>
+	<definition xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="ContraIndication" max="1">
+			<Item xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.contraindication.v1" path="/items">
+				<Rule path="/data[at0001]/items[at0007]" max="0" />
+				<Rule path="/data[at0001]/items[at0013]" max="0" />
+				<Rule path="/data[at0001]/items[at0014]" max="0" />
+				<Rule path="/data[at0001]/items[at0021]" max="0" />
+				<Rule path="/protocol[at0006]/items[at0004]" max="0" />
+				<Rule path="/protocol[at0006]/items[at0009]" max="0" />
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Alert" max="1">
+			<Item xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.precaution.v1" path="/items">
+				<Rule path="/data[at0001]/items[at0003]" max="0" />
+				<Rule path="/protocol[at0006]/items[at0004]" max="0" />
+				<Rule path="/data[at0001]/items[at0013]">
+					<constraint xsi:type="textConstraint" limitToList="false">
+						<includedValues>HL7-flag-category::clinical::Klinisch</includedValues>
+						<includedValues>HL7-flag-category::behavioral::Gedrag</includedValues>
+						<includedValues>HL7-flag-category::safety::Veiligheid</includedValues>
+						<includedValues>HL7-flag-category::drug::Geneesmiddel</includedValues>
+						<includedValues>HL7-flag-category::diet::Voeding</includedValues>
+						<includedValues>HL7-flag-category::advance-directive::Wilsverklaring</includedValues>
+						<includedValues>HL7-flag-category::admin::Administratief</includedValues>
+					</constraint>
+				</Rule>
+			</Item>
+		</Content>
+		<Context>
+			<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.regional_context.v0" path="/context/other_context[at0001]/items" />
+		</Context>
+	</definition>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+		<digest id="MD5-CAM-1.0.1">3B0765A6B395C9D01595FDF2D440E6CB</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-EVALUATION.contraindication.v1">
+		<digest id="MD5-CAM-1.0.1">5DA20010F4C4E40F5C5B5342334000E4</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-EVALUATION.precaution.v1">
+		<digest id="MD5-CAM-1.0.1">1F847D0C7A85E138BBBDEA568702B601</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-SECTION.adhoc.v1">
+		<digest id="MD5-CAM-1.0.1">9FC6BA2D63BE451F034CE25153F4E298</digest>
+	</integrity_checks>
+</template>

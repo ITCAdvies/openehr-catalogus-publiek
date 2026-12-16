@@ -1,0 +1,121 @@
+archetype (adl_version=1.4; uid=5fb79151-4c48-42f2-b571-740cd32b248d)
+	openEHR-EHR-CLUSTER.fetus_identifier.v0
+
+concept
+	[at0000]	-- Fetus identifier
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Operationele Data Catalogus (Claude)">
+				["organisation"] = <"ITCAdvies">
+			>
+			accreditation = <"Vastgesteld door Igor Schoonbrood op 2026-11-19">
+		>
+	>
+description
+	original_author = <
+		["name"] = <"Operationele Data Catalogus">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-11-19">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To identify one fetus of a pregnancy in the record of the mother, so that observations of a multiple pregnancy (for example ultrasound findings or the birth per child) can be told apart.">
+			use = <"Use in the context (other_context) of a composition or in an entry about one fetus, in the record of the mother (decision K5: fetus in the EHR of the mother). The label is free text such as baby A or baby B; the identifier is the business identifier if one exists. After the birth the child gets an own EHR.">
+			keywords = <"fetus", "multiple pregnancy", "twin", "identifier", "birth order">
+			misuse = <"Not to be used to identify the child after birth: use the demographic data of the child.">
+			copyright = <"© ITCAdvies">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Eén foetus van een zwangerschap identificeren in het dossier van de moeder, zodat waarnemingen bij een meerlingzwangerschap (bijvoorbeeld echobevindingen of de geboorte per kind) uit elkaar te houden zijn.">
+			use = <"Gebruiken in de context (other_context) van een compositie of in een entry over één foetus, in het dossier van de moeder (besluit K5: foetus in het EHR van de moeder). Het label is vrije tekst zoals baby A of baby B; de identificatie is het zakelijke nummer als dat er is. Na de geboorte krijgt het kind een eigen EHR.">
+			keywords = <"foetus", "meerling", "tweeling", "identificator", "rangnummer">
+			misuse = <"Niet gebruiken om het kind na de geboorte te identificeren: gebruik de persoonsgegevens van het kind.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["references"] = <"Nictiz Geboortezorg 4.0.0-beta.2, Perinatale Dataset (PWD) 3.2, transactions Kernset Kraamzorg and Kraam. Usecase Geboortezorg of the Operationele Data Catalogus (plan geboortezorg phase 1d, 19-11-2026). Concepts Foetus, Identificator (foetus) and Rangnummer.">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	CLUSTER[at0000] matches {	-- Fetus identifier
+		items cardinality matches {1..*; unordered} matches {
+			ELEMENT[at0001] occurrences matches {1..1} matches {	-- Fetus label
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
+			ELEMENT[at0002] occurrences matches {0..1} matches {	-- Fetus identifier
+				value matches {
+					DV_IDENTIFIER matches {*}
+				}
+			}
+			ELEMENT[at0003] occurrences matches {0..1} matches {	-- Birth order
+				value matches {
+					DV_COUNT matches {
+						magnitude matches {|>=1|}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	terminologies_available = <"SNOMED-CT", ...>
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Fetus identifier">
+					description = <"The identification of one fetus of a pregnancy.">
+				>
+				["at0001"] = <
+					text = <"Fetus label">
+					description = <"A free text label to tell the fetuses of a multiple pregnancy apart, for example baby A or baby B.">
+				>
+				["at0002"] = <
+					text = <"Fetus identifier">
+					description = <"A business identifier of the fetus, if one exists.">
+				>
+				["at0003"] = <
+					text = <"Birth order">
+					description = <"The order of birth of this child within the pregnancy (1 for the first born).">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Identificatie foetus">
+					description = <"De identificatie van één foetus van een zwangerschap.">
+				>
+				["at0001"] = <
+					text = <"Identificator foetus">
+					description = <"Een vrij tekstlabel om de foetussen van een meerlingzwangerschap te onderscheiden, bijvoorbeeld baby A of baby B.">
+				>
+				["at0002"] = <
+					text = <"Identificatienummer foetus">
+					description = <"Een zakelijk nummer van de foetus, als dat er is.">
+				>
+				["at0003"] = <
+					text = <"Rangnummer">
+					description = <"Het volgnummer van de geboorte van dit kind binnen de zwangerschap (1 voor het eerstgeborene).">
+				>
+			>
+		>
+	>

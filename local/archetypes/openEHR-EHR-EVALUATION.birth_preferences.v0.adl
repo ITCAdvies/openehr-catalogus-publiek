@@ -1,0 +1,265 @@
+archetype (adl_version=1.4; uid=c53b2e15-7f1b-48d8-96ad-0941631e0719)
+	openEHR-EHR-EVALUATION.birth_preferences.v0
+
+concept
+	[at0000]	-- Birth preferences
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Operationele Data Catalogus (Claude)">
+				["organisation"] = <"ITCAdvies">
+			>
+			accreditation = <"Vastgesteld door Igor Schoonbrood op 2026-11-19">
+		>
+	>
+description
+	original_author = <
+		["name"] = <"Operationele Data Catalogus">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-11-19">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record the intentions of a pregnant woman for the birth and the care of the child: the intended place of birth, the preferred hospital in case of a medical indication, and the intended feeding of the infant.">
+			use = <"Use in the record of the mother during pregnancy. Update when the intentions change; the date of the last update is in the protocol. The actual place of birth is recorded with the birth (ACTION.procedure).">
+			keywords = <"birth plan", "place of birth", "home birth", "preferred hospital", "infant feeding", "breastfeeding">
+			misuse = <"Not to be used for the actual place of birth or the actual feeding of the infant: use the birth (ACTION.procedure) and the feeding pattern of the infant.">
+			copyright = <"© ITCAdvies">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Vastleggen van de voornemens van een zwangere voor de bevalling en de zorg voor het kind: de voorgenomen plaats van de baring, het voorkeursziekenhuis bij een medische indicatie en de voorgenomen voeding van de zuigeling.">
+			use = <"Gebruiken in het dossier van de moeder tijdens de zwangerschap. Bijwerken als de voornemens veranderen; de datum van de laatste wijziging staat in het protocol. De werkelijke plaats van de baring wordt bij de bevalling vastgelegd (ACTION.procedure).">
+			keywords = <"geboorteplan", "plaats baring", "thuisbevalling", "voorkeursziekenhuis", "voeding zuigeling", "borstvoeding">
+			misuse = <"Niet gebruiken voor de werkelijke plaats van de baring of de werkelijke voeding van de zuigeling: gebruik de bevalling (ACTION.procedure) en het voedingspatroon van de zuigeling.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["references"] = <"Nictiz Geboortezorg 4.0.0-beta.2, Perinatale Dataset (PWD) 3.2, transactions Kernset Kraamzorg and Kraam. Usecase Geboortezorg of the Operationele Data Catalogus (plan geboortezorg phase 1d, 19-11-2026). Concepts Voornemens vrouw: Voorgenomen plaats baring tijdens zwangerschap (VoorgenomenPlaatsBaringWaarde, Voorkeursziekenhuis) and Voorgenomen voeding (VoorgenomenVoedingWaarde). No international archetype for a birth plan exists (CKM, 18-11-2026).">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	EVALUATION[at0000] matches {	-- Birth preferences
+		data matches {
+			ITEM_TREE[at0001] matches {	-- Tree
+				items cardinality matches {1..*; unordered} matches {
+					ELEMENT[at0002] occurrences matches {0..1} matches {	-- Intended place of birth
+						value matches {
+							DV_CODED_TEXT matches {
+								defining_code matches {
+									[local::
+									at0010, 	-- Home
+									at0011, 	-- Birth centre
+									at0012, 	-- Hospital
+									at0013, 	-- Not yet determined
+									at0014] 	-- No preference
+								}
+							}
+						}
+					}
+					allow_archetype CLUSTER[at0003] occurrences matches {0..1} matches {	-- Preferred hospital
+						include
+							archetype_id/value matches {/openEHR-EHR-CLUSTER\.organisation(-[a-zA-Z0-9_]+)*\.v1/}
+					}
+					ELEMENT[at0004] occurrences matches {0..1} matches {	-- Intended infant feeding
+						value matches {
+							DV_CODED_TEXT matches {
+								defining_code matches {
+									[local::
+									at0020, 	-- Breast milk
+									at0021, 	-- Donor breast milk
+									at0022] 	-- Formula
+								}
+							}
+						}
+					}
+					ELEMENT[at0005] occurrences matches {0..1} matches {	-- Comment
+						value matches {
+							DV_TEXT matches {*}
+						}
+					}
+				}
+			}
+		}
+		protocol matches {
+			ITEM_TREE[at0006] matches {	-- Tree
+				items cardinality matches {0..*; unordered} matches {
+					ELEMENT[at0007] occurrences matches {0..1} matches {	-- Last updated
+						value matches {
+							DV_DATE_TIME matches {*}
+						}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	terminologies_available = <"SNOMED-CT", ...>
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Birth preferences">
+					description = <"The intentions of a pregnant woman for the birth and the care of the child.">
+				>
+				["at0001"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Intended place of birth">
+					description = <"Where the woman intends to give birth.">
+				>
+				["at0003"] = <
+					text = <"Preferred hospital">
+					description = <"The hospital of preference if a medical indication arises during the pregnancy.">
+				>
+				["at0004"] = <
+					text = <"Intended infant feeding">
+					description = <"How the woman intends to feed the infant.">
+				>
+				["at0005"] = <
+					text = <"Comment">
+					description = <"Additional narrative about the intentions.">
+				>
+				["at0006"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0007"] = <
+					text = <"Last updated">
+					description = <"The date and time the intentions were last recorded or changed.">
+				>
+				["at0010"] = <
+					text = <"Home">
+					description = <"At home.">
+				>
+				["at0011"] = <
+					text = <"Birth centre">
+					description = <"In a birth centre independent of a hospital.">
+				>
+				["at0012"] = <
+					text = <"Hospital">
+					description = <"In a hospital.">
+				>
+				["at0013"] = <
+					text = <"Not yet determined">
+					description = <"The woman has not yet decided.">
+				>
+				["at0014"] = <
+					text = <"No preference">
+					description = <"The woman has no preference.">
+				>
+				["at0020"] = <
+					text = <"Breast milk">
+					description = <"Breast milk of the mother.">
+				>
+				["at0021"] = <
+					text = <"Donor breast milk">
+					description = <"Breast milk from a donor.">
+				>
+				["at0022"] = <
+					text = <"Formula">
+					description = <"Infant formula.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Voornemens zwangere">
+					description = <"De voornemens van een zwangere voor de bevalling en de zorg voor het kind.">
+				>
+				["at0001"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Voorgenomen plaats baring">
+					description = <"Waar de vrouw van plan is te bevallen.">
+				>
+				["at0003"] = <
+					text = <"Voorkeursziekenhuis">
+					description = <"Het ziekenhuis van voorkeur als er tijdens de zwangerschap een medische indicatie ontstaat.">
+				>
+				["at0004"] = <
+					text = <"Voorgenomen voeding">
+					description = <"Hoe de vrouw van plan is de zuigeling te voeden.">
+				>
+				["at0005"] = <
+					text = <"Toelichting">
+					description = <"Aanvullende toelichting bij de voornemens.">
+				>
+				["at0006"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0007"] = <
+					text = <"Laatst bijgewerkt">
+					description = <"Datum en tijd waarop de voornemens het laatst zijn vastgelegd of gewijzigd.">
+				>
+				["at0010"] = <
+					text = <"Thuis">
+					description = <"Thuis.">
+				>
+				["at0011"] = <
+					text = <"Geboortecentrum">
+					description = <"In een zelfstandig geboortecentrum.">
+				>
+				["at0012"] = <
+					text = <"Ziekenhuis">
+					description = <"In een ziekenhuis.">
+				>
+				["at0013"] = <
+					text = <"Nog niet bepaald">
+					description = <"De vrouw heeft nog geen keuze gemaakt.">
+				>
+				["at0014"] = <
+					text = <"Geen voorkeur">
+					description = <"De vrouw heeft geen voorkeur.">
+				>
+				["at0020"] = <
+					text = <"Moedermelk">
+					description = <"Moedermelk van de eigen moeder.">
+				>
+				["at0021"] = <
+					text = <"Donormoedermelk">
+					description = <"Moedermelk van een donor.">
+				>
+				["at0022"] = <
+					text = <"Kunstvoeding">
+					description = <"Kunstvoeding.">
+				>
+			>
+		>
+	>
+	term_bindings = <
+		["SNOMED-CT"] = <
+			items = <
+				["at0002"] = <[SNOMED-CT::142961000146102]>
+				["at0003"] = <[SNOMED-CT::55621000146103]>
+				["at0004"] = <[SNOMED-CT::268467002]>
+				["at0010"] = <[SNOMED-CT::264362003]>
+				["at0011"] = <[SNOMED-CT::91154008]>
+				["at0012"] = <[SNOMED-CT::285201006]>
+				["at0020"] = <[SNOMED-CT::226789007]>
+				["at0021"] = <[SNOMED-CT::819974004]>
+				["at0022"] = <[SNOMED-CT::386127005]>
+			>
+		>
+	>
