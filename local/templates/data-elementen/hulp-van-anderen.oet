@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <template xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="openEHR/v1/Template">
 	<id>8c0eed98-de7e-5d5d-9300-a4eac18f3b7a</id>
-	<name>nl.itcadvies::openEHR-EHR-COMPOSITION.help_from_others.v2.0.0</name>
+	<name>nl.itcadvies::openEHR-EHR-COMPOSITION.help_from_others.v2.1.0</name>
 	<description>
 		<original_author>
 			<item><key>name</key><value>Operationele Data Catalogus</value></item>
@@ -27,7 +27,7 @@
 			<item><key>original_publisher</key><value>ITCAdvies</value></item>
 			<item><key>custodian_namespace</key><value>nl.itcadvies</value></item>
 			<item><key>licence</key><value>This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</value></item>
-			<item><key>references</key><value>Data element Help from others version 0.1.0 in the Data Catalogue, proof of concept by ITCAdvies (Zibs (aanvulling 2024)); Nictiz zib HulpVanAnderen (2024); Regional CDR Standards Framework (ITCAdvies), agreements AF-35 and AF-48.</value></item>
+			<item><key>references</key><value>Data element Help from others version 0.2.0 in the Data Catalogue, proof of concept by ITCAdvies (Zibs (aanvulling 2024)); Nictiz zib HulpVanAnderen (2024); Regional CDR Standards Framework (ITCAdvies), agreements AF-35 and AF-48.</value></item>
 			<item><key>purpose_nl</key><value>Bij de zorg voor een patiënt met een aandoening of beperking zijn, met name in de thuissituatie, vaak meerdere personen of instanties betrokken: mantelzorgers, maar ook professionele hulp zoals thuiszorg, verpleegkundigen, verzorgenden en helpenden. Hun inzet maakt het de patiënt mogelijk in meer of mindere mate zelfstandig te functioneren. Behandelende artsen en personeel van de instelling waarin de patiënt is opgenomen vallen er niet onder.</value></item>
 			<item><key>use_nl</key><value>Gegenereerd door de Operationele Data Catalogus (ITCAdvies) uit de mapping van het data-element Hulp van anderen.</value></item>
 			<item><key>misuse_nl</key><value>Niet voor gegevens buiten de definitie van het data-element Hulp van anderen; gebruik voor andere toepassingen de onderliggende archetypes uit de CKM.</value></item>
@@ -50,11 +50,24 @@
 					<includedValues>SNOMED-CT::224477006::Mantelzorg</includedValues>
 				</constraint>
 			</Rule>
+			<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.timing_nondaily.v1" path="/data[at0001]/items" max="1">
+				<Rule path="/items[at0001]" max="0" />
+				<Rule path="/items[at0002]" max="0" />
+				<Rule path="/items[at0003]" max="0" />
+				<Rule path="/items[at0004]" max="0" />
+				<Rule path="/items[at0006]" max="0" />
+				<Rule path="/items[at0010]" max="0" />
+				<Rule path="/items[at0014]" max="0" />
+				<Rule path="/items[at0022]" max="0" />
+			</Items>
 		</Content>
 		<Context>
 			<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.regional_context.v0" path="/context/other_context[at0001]/items" />
 		</Context>
 	</definition>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.timing_nondaily.v1">
+		<digest id="MD5-CAM-1.0.1">95309E1587F2F9A3D1845B07B1011799</digest>
+	</integrity_checks>
 	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-EVALUATION.functional_support_requirements.v0">
 		<digest id="MD5-CAM-1.0.1">C166E78CF4454B54EB3AA0F9CF229339</digest>
 	</integrity_checks>

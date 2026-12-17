@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="openEHR/v1/Template">
+	<id>79001354-f2ec-5a5e-a809-686211b223bf</id>
+	<name>ITCAdvies EHDS (EEHRxF) - ePrescription and eDispensation EHDS.v1</name>
+	<description>
+		<original_author>
+			<item><key>name</key><value>Operationele Data Catalogus</value></item>
+			<item><key>organisation</key><value>ITCAdvies</value></item>
+			<item><key>email</key><value>igor.schoonbrood@itcadvies.nl</value></item>
+		</original_author>
+		<lifecycle_state>Initial</lifecycle_state>
+		<details>
+			<purpose>The read form of electronic prescription and dispensation (HL7 Europe MPD): the medication agreement as the prescription (MedicationRequest) and the dispense as the dispensation (MedicationDispense). In EEHRxF not a document but separate resources; prescriber, pharmacy and patient are in FHIR.</purpose>
+			<keywords>
+				<item>ePrescription and eDispensation EHDS</item>
+				<item>EHDS (EEHRxF)</item>
+				<item>Process template</item>
+				<item>Usecase template</item>
+				<item>ITCAdvies</item>
+				<item>Operational Data Catalogue</item>
+			</keywords>
+			<use>Process template of the use case EHDS (EEHRxF) (Compose the prescription and dispensation according to EEHRxF), composed by the Data Catalogue (ITCAdvies) from the templates of the data elements Medication agreement, Medication dispense. Each data element is an optional section; within it the paths equal those of the template of the data element. Open item (licence, still to be done): route of administration according to the G-Standaard. Dutch MP9 2.0.0 codes the route with the G-Standaard table of routes (OID 2.16.840.1.113883.2.4.4.9, Z-Index/KNMP); this proof of concept uses EDQM Standard Terms (EEHRxF), so the HL7 validator reports the route as not in the MP9 value set. This can be solved with the hospital's G-Standaard licence (the hospital pharmacy's Z-Index subscription): add the table as a code list, allow the G-Standaard code next to EDQM in the template, and send both codes in FHIR (G-Standaard for MP9, EDQM for the EHDS). It is not allowed in the proof of concept: the table is licensed by Z-Index/KNMP and the proof-of-concept environment has no licence; the codes may not be copied from other sources either. (Building blocks: Medication agreement.) Open item (licence, still to be done): additional instruction according to NHG Table 25. Dutch MP9 2.0.0 codes the additional instruction with NHG Table 25 (additional texts); the same set is in the G-Standaard as file 362 (BST362T). This proof of concept sends the instruction as text with NullFlavor OTH (allowed by MP9; the HL7 validator reports no error). This can be solved with the hospital's NHG or G-Standaard licence (Ziekenhuis A holds it for production): add the table as a code list (source files, or FHIR on the Nictiz NTS) and send the code instead of OTH in the template and FHIR. It is not allowed in the proof of concept: without its own licence the codes may not be included, not even from the NHG's public preview copy. (Building blocks: Medication agreement.) Building blocks (data element templates, taken over unchanged): Medication agreement (nl.itcadvies::openEHR-EHR-COMPOSITION.medication_agreement.v2.3.0); Medication dispense (nl.itcadvies::openEHR-EHR-COMPOSITION.medication_dispense.v2.1.0). This use case does not narrow them.</use>
+			<misuse>Not for data outside this process step; for a single data element use the template of that data element.</misuse>
+			<copyright>© ITCAdvies</copyright>
+		</details>
+		<other_details>
+			<item><key>custodian_organisation</key><value>ITCAdvies</value></item>
+			<item><key>original_namespace</key><value>nl.itcadvies</value></item>
+			<item><key>original_publisher</key><value>ITCAdvies</value></item>
+			<item><key>custodian_namespace</key><value>nl.itcadvies</value></item>
+			<item><key>licence</key><value>This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</value></item>
+			<item><key>references</key><value>Use case EHDS (EEHRxF) in the Data Catalogue, proof of concept by ITCAdvies; process step: Compose the prescription and dispensation according to EEHRxF; building blocks: the templates of the data elements Medication agreement, Medication dispense; Regional CDR Standards Framework (ITCAdvies), agreements AF-35 and AF-48.</value></item>
+			<item><key>purpose_nl</key><value>De leesvorm van het elektronisch voorschrijven en verstrekken (HL7 Europe MPD): de medicatieafspraak als voorschrift (MedicationRequest) en de verstrekking als aflevering (MedicationDispense). In EEHRxF geen document maar losse resources; voorschrijver, apotheek en patiënt staan in FHIR.</value></item>
+			<item><key>use_nl</key><value>Procestemplate van de usecase EHDS (EEHRxF) (Recept en verstrekking samenstellen volgens EEHRxF), door de Operationele Data Catalogus (ITCAdvies) samengesteld uit de templates van de data-elementen Medicatieafspraak, Verstrekking. Elk data-element is een optionele sectie; daarbinnen zijn de paden gelijk aan die in de template van het data-element. Open punt (licentie, nog te doen): toedieningsweg volgens de G-Standaard. MP9 2.0.0 codeert de toedieningsweg met de G-Standaard-tabel Toedieningswegen (OID 2.16.840.1.113883.2.4.4.9, Z-Index/KNMP); deze PoC gebruikt de EDQM Standard Terms (EEHRxF), daarom meldt de HL7-validator bij MP9 dat de route niet in de waardelijst staat. Oplossen kan met de G-Standaard-licentie van het ziekenhuis (abonnement van de ziekenhuisapotheek bij Z-Index): de tabel Toedieningswegen als codelijst opnemen, in de template de G-Standaard-code naast EDQM toestaan en in FHIR beide codes meegeven (G-Standaard voor MP9, EDQM voor de EHDS). In de PoC mag dat niet: de tabel valt onder de licentie van Z-Index/KNMP en de PoC-omgeving heeft die licentie niet; de codes mogen er ook niet uit andere bronnen in worden overgenomen. (Bouwstenen: Medicatieafspraak.) Open punt (licentie, nog te doen): aanvullende instructie volgens NHG-Tabel 25. MP9 2.0.0 codeert de aanvullende gebruiksinstructie met NHG-Tabel 25 Gebruiksvoorschrift (aanvullende teksten); dezelfde tekstenset staat in de G-Standaard als bestand 362 (BST362T). Deze PoC geeft de instructie als tekst met NullFlavor OTH (MP9 staat dat toe; de HL7-validator meldt geen fout). Oplossen kan met de NHG-licentie of de G-Standaard-licentie van het ziekenhuis (Ziekenhuis A heeft die voor productie): de tabel (bronbestanden, of als FHIR op de NTS van Nictiz) als codelijst opnemen en in de template en FHIR de code meegeven in plaats van OTH. In de PoC mag dat niet: zonder eigen licentie mogen de codes niet worden opgenomen, ook niet uit het openbare inkijkexemplaar van het NHG. (Bouwstenen: Medicatieafspraak.) Bouwstenen (templates van de data-elementen, ongewijzigd overgenomen): Medicatieafspraak (nl.itcadvies::openEHR-EHR-COMPOSITION.medication_agreement.v2.3.0); Verstrekking (nl.itcadvies::openEHR-EHR-COMPOSITION.medication_dispense.v2.1.0). Deze usecase perkt ze niet in.</value></item>
+			<item><key>misuse_nl</key><value>Niet voor gegevens buiten deze processtap; gebruik voor één data-element de template van dat data-element.</value></item>
+		</other_details>
+	</description>
+	<definition xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Medication agreement" max="1">
+			<Item xsi:type="INSTRUCTION" archetype_id="openEHR-EHR-INSTRUCTION.medication_order.v3" path="/items" min="1" max="1">
+				<Rule path="/activities[at0001]/description[at0002]/items[at0047]" max="0" />
+				<Rule path="/activities[at0001]/description[at0002]/items[at0062]/items[at0064]" max="0" />
+				<Rule path="/activities[at0001]/description[at0002]/items[at0062]/items[at0150]" max="0" />
+				<Rule path="/activities[at0001]/description[at0002]/items[at0062]/items[at0178]" max="0" />
+				<Rule path="/activities[at0001]/description[at0002]/items[at0092]" max="0" />
+				<Rule path="/activities[at0001]/description[at0002]/items[at0094]" max="0" />
+				<Rule path="/activities[at0001]/description[at0002]/items[at0105]" max="0" />
+				<Rule path="/activities[at0001]/description[at0002]/items[at0107]" max="0" />
+				<Rule path="/activities[at0001]/description[at0002]/items[at0113]/items[at0013]" max="0" />
+				<Rule path="/activities[at0001]/description[at0002]/items[at0113]/items[at0050]" max="0" />
+				<Rule path="/activities[at0001]/description[at0002]/items[at0113]/items[at0060]" max="0" />
+				<Rule path="/activities[at0001]/description[at0002]/items[at0129]/items[at0139]" max="0" />
+				<Rule path="/activities[at0001]/description[at0002]/items[at0129]/items[at0154]" max="0" />
+				<Rule path="/activities[at0001]/description[at0002]/items[at0129]/items[at0155]" max="0" />
+				<Rule path="/activities[at0001]/description[at0002]/items[at0129]/items[at0161]" max="0" />
+				<Rule path="/activities[at0001]/description[at0002]/items[at0148]" max="0" />
+				<Rule path="/activities[at0001]/description[at0002]/items[at0173]" max="0" />
+				<Rule path="/activities[at0001]/description[at0002]/items[at0174]" max="0" />
+				<Rule path="/activities[at0001]/description[at0002]/items[at0179]" max="0" />
+				<Rule path="/activities[at0001]/description[at0002]/items[at0091]">
+					<constraint xsi:type="textConstraint" limitToList="false">
+						<includedValues>EDQM::20001000::Auriculair</includedValues>
+						<includedValues>EDQM::20002500::Buccaal</includedValues>
+						<includedValues>EDQM::20003000::Cutaan</includedValues>
+						<includedValues>EDQM::20004000::Dentaal</includedValues>
+						<includedValues>EDQM::20006000::Endocervicaal</includedValues>
+						<includedValues>EDQM::20007000::Endosinusiaal</includedValues>
+						<includedValues>EDQM::20008000::Endotracheopulmonaal</includedValues>
+						<includedValues>EDQM::20009000::Epiduraal</includedValues>
+						<includedValues>EDQM::20010000::Epilesionaal</includedValues>
+						<includedValues>EDQM::20011000::Extra-amniotisch</includedValues>
+						<includedValues>EDQM::20011500::Extracorporaal</includedValues>
+						<includedValues>EDQM::20013000::Gastro-enteraal</includedValues>
+						<includedValues>EDQM::20013500::Gastrisch</includedValues>
+						<includedValues>EDQM::20014000::Gingivaal</includedValues>
+						<includedValues>EDQM::20015000::Hemodialyse</includedValues>
+						<includedValues>EDQM::20015500::Implantatie</includedValues>
+						<includedValues>EDQM::20019500::Infiltratie</includedValues>
+						<includedValues>EDQM::20020000::Inhalatie</includedValues>
+						<includedValues>EDQM::20021000::Intestinaal</includedValues>
+						<includedValues>EDQM::20022000::Intra-amniotisch</includedValues>
+						<includedValues>EDQM::20023000::Intra-arterieel</includedValues>
+						<includedValues>EDQM::20024000::Intra-articulair</includedValues>
+						<includedValues>EDQM::20025000::Intrabursaal</includedValues>
+						<includedValues>EDQM::20025500::Intracameraal</includedValues>
+						<includedValues>EDQM::20026000::Intracardiaal</includedValues>
+						<includedValues>EDQM::20026500::Intracartilagineus</includedValues>
+						<includedValues>EDQM::20027000::Intracaverneus</includedValues>
+						<includedValues>EDQM::20027010::Intracerebraal</includedValues>
+						<includedValues>EDQM::20028000::Intracervicaal</includedValues>
+						<includedValues>EDQM::20028300::Intracholangiopancreatisch</includedValues>
+						<includedValues>EDQM::20028500::Intracisternaal</includedValues>
+						<includedValues>EDQM::20029000::Intracoronair</includedValues>
+						<includedValues>EDQM::20030000::Intradermaal</includedValues>
+						<includedValues>EDQM::20031000::Intradiscaal</includedValues>
+						<includedValues>EDQM::20031500::Intra-epidermaal</includedValues>
+						<includedValues>EDQM::20031700::Intraglandulair</includedValues>
+						<includedValues>EDQM::20032000::Intralesionaal</includedValues>
+						<includedValues>EDQM::20033000::Intralymfatisch</includedValues>
+						<includedValues>EDQM::20035000::Intramusculair</includedValues>
+						<includedValues>EDQM::20036000::Intra-oculair</includedValues>
+						<includedValues>EDQM::20036500::Intra-ossaal</includedValues>
+						<includedValues>EDQM::20037000::Intrapericardiaal</includedValues>
+						<includedValues>EDQM::20038000::Intraperitoneaal</includedValues>
+						<includedValues>EDQM::20039000::Intrapleuraal</includedValues>
+						<includedValues>EDQM::20039200::Intraportaal</includedValues>
+						<includedValues>EDQM::20039500::Intraprostatisch</includedValues>
+						<includedValues>EDQM::20041000::Intrasternaal</includedValues>
+						<includedValues>EDQM::20042000::Intrathecaal</includedValues>
+						<includedValues>EDQM::20043000::Intratumoraal</includedValues>
+						<includedValues>EDQM::20044000::Intra-uterien</includedValues>
+						<includedValues>EDQM::20045000::Intraveneus</includedValues>
+						<includedValues>EDQM::20046000::Intravesicaal</includedValues>
+						<includedValues>EDQM::20047000::Intravitreaal</includedValues>
+						<includedValues>EDQM::20047500::Iontoforese</includedValues>
+						<includedValues>EDQM::20048000::Laryngofaryngeaal</includedValues>
+						<includedValues>EDQM::20049000::Nasaal</includedValues>
+						<includedValues>EDQM::20051000::Oculair</includedValues>
+						<includedValues>EDQM::20053000::Oraal</includedValues>
+						<includedValues>EDQM::20054000::Oromucosaal</includedValues>
+						<includedValues>EDQM::20055000::Orofaryngeaal</includedValues>
+						<includedValues>EDQM::20057000::Periarticulair</includedValues>
+						<includedValues>EDQM::20058000::Perineuraal</includedValues>
+						<includedValues>EDQM::20059000::Parodontaal</includedValues>
+						<includedValues>EDQM::20059300::Periossaal</includedValues>
+						<includedValues>EDQM::20059400::Peritumoraal</includedValues>
+						<includedValues>EDQM::20059500::Posterieur juxtascleraal</includedValues>
+						<includedValues>EDQM::20061000::Rectaal</includedValues>
+						<includedValues>EDQM::20061500::Retrobulbair</includedValues>
+						<includedValues>EDQM::20062000::Toedieningsweg niet van toepassing</includedValues>
+						<includedValues>EDQM::20063000::Scarificatie van de huid</includedValues>
+						<includedValues>EDQM::20065000::Subconjunctivaal</includedValues>
+						<includedValues>EDQM::20066000::Subcutaan</includedValues>
+						<includedValues>EDQM::20067000::Sublinguaal</includedValues>
+						<includedValues>EDQM::20067500::Submucosaal</includedValues>
+						<includedValues>EDQM::20070000::Transdermaal</includedValues>
+						<includedValues>EDQM::20071000::Urethraal</includedValues>
+						<includedValues>EDQM::20072000::Vaginaal</includedValues>
+						<includedValues>EDQM::20080000::Intracerebroventriculair</includedValues>
+						<includedValues>EDQM::20081000::Subretinaal</includedValues>
+						<includedValues>EDQM::20084000::Intracorneaal</includedValues>
+						<includedValues>EDQM::20086000::Intraputaminaal</includedValues>
+						<includedValues>EDQM::20087000::Extrapleuraal</includedValues>
+						<includedValues>EDQM::20088000::Perilesionaal</includedValues>
+						<includedValues>EDQM::20089000::Cardioplegisch</includedValues>
+						<includedValues>EDQM::20090000::Intradetrusoriaal</includedValues>
+					</constraint>
+				</Rule>
+				<Rule path="/activities[at0001]/description[at0002]/items[at0113]/items[at0016]">
+					<constraint xsi:type="textConstraint" limitToList="false">
+						<includedValues>SNOMED-CT::62014003::Ongewenste reactie op medicatie en/of drugs</includedValues>
+						<includedValues>SNOMED-CT::438833006::Toedienen van medicatie gecontra-indiceerd</includedValues>
+						<includedValues>SNOMED-CT::79899007::Geneesmiddelinteractie</includedValues>
+						<includedValues>SNOMED-CT::58848006::Gebrek aan geneesmiddeleffect</includedValues>
+						<includedValues>SNOMED-CT::112251000146103::Te sterk effect van medicatie</includedValues>
+						<includedValues>SNOMED-CT::112191000146101::Medicatietoedieningsweg voldoet niet</includedValues>
+						<includedValues>SNOMED-CT::183966005::Geen indicatie voor medicamenteuze behandeling</includedValues>
+						<includedValues>SNOMED-CT::112751000146109::Medicatiebeleid veranderd</includedValues>
+						<includedValues>SNOMED-CT::159711000146106::Verzoek van zorgafnemer om behandeling te wijzigen</includedValues>
+						<includedValues>SNOMED-CT::112261000146100::Voortzetten van beleid van vorige zorgverlener</includedValues>
+						<includedValues>SNOMED-CT::305335007::Opname in instelling</includedValues>
+						<includedValues>SNOMED-CT::405613005::Verrichting gepland</includedValues>
+						<includedValues>SNOMED-CT::159691000146109::Foutieve registratie van medicatie</includedValues>
+						<includedValues>SNOMED-CT::182856006::Geneesmiddel niet voorradig</includedValues>
+						<includedValues>SNOMED-CT::160131000146104::Verandering in uitslag van laboratoriumonderzoek</includedValues>
+						<includedValues>SNOMED-CT::160161000146108::Dubbele registratie van medicamenteuze behandeling (vervallen code)</includedValues>
+						<includedValues>SNOMED-CT::180011000146107::Dubbele registratie van medicamenteuze behandeling</includedValues>
+					</constraint>
+				</Rule>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.medication.v2" path="/activities[at0001]/description[at0002]/items" max="1">
+					<Rule path="/items[at0003]" max="0" />
+					<Rule path="/items[at0115]" max="0" />
+					<Rule path="/items[at0127]" max="0" />
+					<Rule path="/items[at0132]" max="0" />
+					<Rule path="/items[at0139]" max="0" />
+					<Rule path="/items[at0142]" max="0" />
+					<Rule path="/items[at0148]" max="0" />
+					<Rule path="/items[at0150]" max="0" />
+					<Rule path="/items[at0151]" max="0" />
+					<Rule path="/items[at0152]" max="0" />
+					<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.medication.v2" path="/items" max="1" />
+				</Items>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.therapeutic_direction.v1" path="/activities[at0001]/description[at0002]/items" max="1">
+					<Rule path="/items[at0066]">
+						<constraint xsi:type="multipleConstraint">
+							<includedTypes>Duration</includedTypes>
+						</constraint>
+					</Rule>
+					<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.dosage.v2" path="/items" max="1">
+						<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.timing_daily.v1" path="/items" max="1" />
+					</Items>
+					<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.timing_nondaily.v1" path="/items" max="1" />
+				</Items>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.medication_supply_amount.v0" path="/activities[at0001]/description[at0002]/items[at0129]/items" max="1">
+					<Rule path="/items[at0142]" max="0" />
+					<Rule path="/items[at0158]" max="0" />
+					<Rule path="/items[at0159]" max="0" />
+					<Rule path="/items[at0161]" max="0" />
+				</Items>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.medication_dosing_detail.v0" path="/activities[at0001]/description[at0002]/items" max="1" />
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.medication_building_block.v0" path="/protocol[at0005]/items" max="1">
+					<Rule path="/items[at0009]" max="0" />
+					<Rule path="/items[at0010]" max="0" />
+				</Items>
+			</Item>
+		</Content>
+		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Medication dispense" max="1">
+			<Item xsi:type="ACTION" archetype_id="openEHR-EHR-ACTION.medication.v1" path="/items" min="1" max="1">
+				<Rule path="/description[at0017]/items[at0021]" max="0" />
+				<Rule path="/description[at0017]/items[at0025]" max="0" />
+				<Rule path="/description[at0017]/items[at0043]" max="0" />
+				<Rule path="/description[at0017]/items[at0140]" max="0" />
+				<Rule path="/description[at0017]/items[at0149]" max="0" />
+				<Rule path="/description[at0017]/items[at0154]" max="0" />
+				<Rule path="/description[at0017]/items[at0155]" max="0" />
+				<Rule path="/description[at0017]/items[at0156]" max="0" />
+				<Rule path="/protocol[at0030]/items[at0103]">
+					<constraint xsi:type="multipleConstraint">
+						<includedTypes>Identifier</includedTypes>
+					</constraint>
+				</Rule>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.medication.v2" path="/description[at0017]/items" max="1">
+					<Rule path="/items[at0003]" max="0" />
+					<Rule path="/items[at0115]" max="0" />
+					<Rule path="/items[at0127]" max="0" />
+					<Rule path="/items[at0133]" max="0" />
+					<Rule path="/items[at0139]" max="0" />
+					<Rule path="/items[at0142]" max="0" />
+					<Rule path="/items[at0148]" max="0" />
+					<Rule path="/items[at0150]" max="0" />
+					<Rule path="/items[at0151]" max="0" />
+					<Rule path="/items[at0152]" max="0" />
+					<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.medication.v2" path="/items" max="1" />
+				</Items>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.medication_supply_amount.v0" path="/description[at0017]/items" max="1">
+					<Rule path="/items[at0158]" max="0" />
+					<Rule path="/items[at0159]" max="0" />
+					<Rule path="/items[at0161]" max="0" />
+				</Items>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.medication_building_block.v0" path="/protocol[at0030]/items" max="1">
+					<Rule path="/items[at0009]" max="0" />
+					<Rule path="/items[at0010]" max="0" />
+				</Items>
+			</Item>
+		</Content>
+		<Context>
+			<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.regional_context.v0" path="/context/other_context[at0001]/items" />
+		</Context>
+	</definition>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-ACTION.medication.v1">
+		<digest id="MD5-CAM-1.0.1">F37648882B3DD5A6D87B8A14F7E02892</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.dosage.v2">
+		<digest id="MD5-CAM-1.0.1">7642B7C6FD3E445EA35DA32279728164</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.medication.v2">
+		<digest id="MD5-CAM-1.0.1">2A670559F0806B97922C78743A81BC46</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.medication_supply_amount.v0">
+		<digest id="MD5-CAM-1.0.1">EE0C097D86C864115F3C4480B21599C4</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.therapeutic_direction.v1">
+		<digest id="MD5-CAM-1.0.1">FA009D15EB58B30E620C8533204F85BE</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.timing_daily.v1">
+		<digest id="MD5-CAM-1.0.1">23070EF3E7FB47E48F7450559058538D</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.timing_nondaily.v1">
+		<digest id="MD5-CAM-1.0.1">95309E1587F2F9A3D1845B07B1011799</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+		<digest id="MD5-CAM-1.0.1">3B0765A6B395C9D01595FDF2D440E6CB</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-INSTRUCTION.medication_order.v3">
+		<digest id="MD5-CAM-1.0.1">07222CF9D1D4B1180BCF7C0F9B16D502</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-SECTION.adhoc.v1">
+		<digest id="MD5-CAM-1.0.1">9FC6BA2D63BE451F034CE25153F4E298</digest>
+	</integrity_checks>
+</template>

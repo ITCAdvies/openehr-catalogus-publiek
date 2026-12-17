@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <template xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="openEHR/v1/Template">
 	<id>3e5c5753-5859-54a5-be25-3bf66d97d9d9</id>
-	<name>nl.itcadvies::openEHR-EHR-COMPOSITION.feeding_tube_system.v4.0.0</name>
+	<name>nl.itcadvies::openEHR-EHR-COMPOSITION.feeding_tube_system.v4.1.0</name>
 	<description>
 		<original_author>
 			<item><key>name</key><value>Operationele Data Catalogus</value></item>
@@ -27,7 +27,7 @@
 			<item><key>original_publisher</key><value>ITCAdvies</value></item>
 			<item><key>custodian_namespace</key><value>nl.itcadvies</value></item>
 			<item><key>licence</key><value>This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</value></item>
-			<item><key>references</key><value>Data element Feeding tube system version 0.1.0 in the Data Catalogue, proof of concept by ITCAdvies (Zibs (aanvulling 2024)); Nictiz zib SondeSysteem (2024); Regional CDR Standards Framework (ITCAdvies), agreements AF-35 and AF-48.</value></item>
+			<item><key>references</key><value>Data element Feeding tube system version 0.2.0 in the Data Catalogue, proof of concept by ITCAdvies (Zibs (aanvulling 2024)); Nictiz zib SondeSysteem (2024); Regional CDR Standards Framework (ITCAdvies), agreements AF-35 and AF-48.</value></item>
 			<item><key>purpose_nl</key><value>Een sondesysteem is een sonde voor het toedienen van voeding, vocht of medicatie in het maag-darmkanaal of het afzuigen van maaginhoud, met het type sonde, de plaatsingsdatum en de entreelocatie.</value></item>
 			<item><key>use_nl</key><value>Gegenereerd door de Operationele Data Catalogus (ITCAdvies) uit de mapping van het data-element Sondesysteem.</value></item>
 			<item><key>misuse_nl</key><value>Niet voor gegevens buiten de definitie van het data-element Sondesysteem; gebruik voor andere toepassingen de onderliggende archetypes uit de CKM.</value></item>
@@ -71,6 +71,20 @@
 						<includedValues>SNOMED-CT::773725001::Nasoduodenale voedingssonde</includedValues>
 					</constraint>
 				</Rule>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.catheter_tube.v0" path="/items" max="1">
+					<Rule path="/items[at0001]" max="0" />
+					<Rule path="/items[at0008]" max="0" />
+					<Rule path="/items[at0009]" max="0" />
+					<Rule path="/items[at0010]" max="0" />
+					<Rule path="/items[at0038]" max="0" />
+					<Rule path="/items[at0044]" max="0" />
+					<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.catheter_lumen.v0" path="/items" max="1">
+						<Rule path="/items[at0012]" max="0" />
+						<Rule path="/items[at0013]" max="0" />
+						<Rule path="/items[at0015]" max="0" />
+						<Rule path="/items[at0022]" max="0" />
+					</Items>
+				</Items>
 			</Items>
 			<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.anatomical_location.v1" path="/data[at0001]/items[at0022]/items" max="1">
 				<Rule path="/items[at0023]" max="0" />
@@ -128,6 +142,12 @@
 	</definition>
 	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.anatomical_location.v1">
 		<digest id="MD5-CAM-1.0.1">61B86EA63636A66BAA3EA9EAC6B0BE58</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.catheter_lumen.v0">
+		<digest id="MD5-CAM-1.0.1">624491A86B8058E11B74B058CE22A80B</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.catheter_tube.v0">
+		<digest id="MD5-CAM-1.0.1">57DE05F2DCF0720EE5048F45C0CBEE27</digest>
 	</integrity_checks>
 	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.device.v1">
 		<digest id="MD5-CAM-1.0.1">B4AF4C8AA2F8BFB7EC593F747120036D</digest>

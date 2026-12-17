@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <template xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="openEHR/v1/Template">
 	<id>c7f4b916-dce5-5f94-9772-8fac3b3691ec</id>
-	<name>nl.itcadvies::openEHR-EHR-COMPOSITION.bowel_function.v1.0.0</name>
+	<name>nl.itcadvies::openEHR-EHR-COMPOSITION.bowel_function.v1.1.0</name>
 	<description>
 		<original_author>
 			<item><key>name</key><value>Operationele Data Catalogus</value></item>
@@ -27,7 +27,7 @@
 			<item><key>original_publisher</key><value>ITCAdvies</value></item>
 			<item><key>custodian_namespace</key><value>nl.itcadvies</value></item>
 			<item><key>licence</key><value>This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</value></item>
-			<item><key>references</key><value>Data element Bowel function version 0.1.0 in the Data Catalogue, proof of concept by ITCAdvies (Zibs (aanvulling 2024)); Nictiz zib Darmfunctie (2024); Regional CDR Standards Framework (ITCAdvies), agreements AF-35 and AF-48.</value></item>
+			<item><key>references</key><value>Data element Bowel function version 0.2.0 in the Data Catalogue, proof of concept by ITCAdvies (Zibs (aanvulling 2024)); Nictiz zib Darmfunctie (2024); Regional CDR Standards Framework (ITCAdvies), agreements AF-35 and AF-48.</value></item>
 			<item><key>purpose_nl</key><value>De darmfunctie beschrijft de defecatie: de continentie voor ontlasting, de frequentie, de consistentie (Bristol-stoelgangschaal) en de kleur van de ontlasting, en het gebruikte incontinentiemateriaal.</value></item>
 			<item><key>use_nl</key><value>Gegenereerd door de Operationele Data Catalogus (ITCAdvies) uit de mapping van het data-element Darmfunctie.</value></item>
 			<item><key>misuse_nl</key><value>Niet voor gegevens buiten de definitie van het data-element Darmfunctie; gebruik voor andere toepassingen de onderliggende archetypes uit de CKM.</value></item>
@@ -61,6 +61,21 @@
 						<includedValues>zib-DefecatieConsistentie::Type5::Zachte keutels met duidelijke randen</includedValues>
 						<includedValues>zib-DefecatieConsistentie::Type6::Zachte stukjes met gehavende randen</includedValues>
 						<includedValues>zib-DefecatieConsistentie::Type7::Helemaal vloeibaar</includedValues>
+					</constraint>
+				</Rule>
+			</Items>
+			<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.timing_daily.v1" path="/protocol[at0008]/items" max="1">
+				<Rule path="/items[at0004]" max="0" />
+				<Rule path="/items[at0014]" max="0" />
+				<Rule path="/items[at0023]" max="0" />
+				<Rule path="/items[at0024]" max="0" />
+				<Rule path="/items[at0025]" max="0" />
+				<Rule path="/items[at0027]" max="0" />
+				<Rule path="/items[at0035]" max="0" />
+				<Rule path="/items[at0039]" max="0" />
+				<Rule path="/items[at0003]">
+					<constraint xsi:type="multipleConstraint">
+						<includedTypes>Quantity</includedTypes>
 					</constraint>
 				</Rule>
 			</Items>
@@ -110,6 +125,9 @@
 	</integrity_checks>
 	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.exam_faeces.v0">
 		<digest id="MD5-CAM-1.0.1">C693920AD0ABB8AEA17983C7564BBB17</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.timing_daily.v1">
+		<digest id="MD5-CAM-1.0.1">23070EF3E7FB47E48F7450559058538D</digest>
 	</integrity_checks>
 	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
 		<digest id="MD5-CAM-1.0.1">3B0765A6B395C9D01595FDF2D440E6CB</digest>

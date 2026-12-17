@@ -5,5 +5,5 @@ in de indeling van Archetype Designer (local/templates/, local/archetypes/). Pro
 
 Deze repository wordt elke dag automatisch bijgewerkt uit de catalogus; wijzigingen hier worden overschreven.
 
-- 199 templates: data-elementen, usecase templates en vragenlijsten
-- 163 archetypes
+- 204 templates: data-elementen, usecase templates en vragenlijsten
+- 164 archetypes

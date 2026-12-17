@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <template xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="openEHR/v1/Template">
 	<id>75c8bd0f-5d4d-51dc-96db-debf6f21dada</id>
-	<name>ITCAdvies Geboortezorg - Maternity care.v12</name>
+	<name>ITCAdvies Geboortezorg - Maternity care.v13</name>
 	<description>
 		<original_author>
 			<item><key>name</key><value>Operationele Data Catalogus</value></item>
@@ -19,7 +19,7 @@
 				<item>ITCAdvies</item>
 				<item>Operational Data Catalogue</item>
 			</keywords>
-			<use>Process template of the use case Geboortezorg (Maternity period at home), composed by the Data Catalogue (ITCAdvies) from the templates of the data elements Maternity care, Postnatal check mother, Barthel index, Body temperature, Pulse rate, Blood pressure, Bowel function, Wound, Care for child, Infant feeding pattern, Infant behaviour, Body weight. Each data element is an optional section; within it the paths equal those of the template of the data element. Building blocks (data element templates, taken over unchanged): Maternity care (nl.itcadvies::openEHR-EHR-COMPOSITION.maternity_care.v1.0.0); Postnatal check mother (nl.itcadvies::openEHR-EHR-COMPOSITION.postnatal_check_mother.v2.1.0); Barthel index (nl.itcadvies::openEHR-EHR-COMPOSITION.barthel_index.v1.1.0); Body temperature (nl.itcadvies::openEHR-EHR-COMPOSITION.body_temperature.v2.0.0); Pulse rate (nl.itcadvies::openEHR-EHR-COMPOSITION.pulse_rate.v2.0.0); Blood pressure (nl.itcadvies::openEHR-EHR-COMPOSITION.blood_pressure.v1.1.0); Bowel function (nl.itcadvies::openEHR-EHR-COMPOSITION.bowel_function.v1.0.0); Wound (nl.itcadvies::openEHR-EHR-COMPOSITION.wound.v5.2.0); Care for child (nl.itcadvies::openEHR-EHR-COMPOSITION.care_for_child.v2.1.0); Infant feeding pattern (nl.itcadvies::openEHR-EHR-COMPOSITION.infant_feeding_pattern.v1.0.0); Infant behaviour (nl.itcadvies::openEHR-EHR-COMPOSITION.infant_behaviour.v2.0.0); Body weight (nl.itcadvies::openEHR-EHR-COMPOSITION.body_weight.v2.0.0). This use case does not narrow them.</use>
+			<use>Process template of the use case Geboortezorg (Maternity period at home), composed by the Data Catalogue (ITCAdvies) from the templates of the data elements Maternity care, Postnatal check mother, Barthel index, Body temperature, Pulse rate, Blood pressure, Bowel function, Wound, Care for child, Infant feeding pattern, Infant behaviour, Body weight. Each data element is an optional section; within it the paths equal those of the template of the data element. Building blocks (data element templates, taken over unchanged): Maternity care (nl.itcadvies::openEHR-EHR-COMPOSITION.maternity_care.v1.0.0); Postnatal check mother (nl.itcadvies::openEHR-EHR-COMPOSITION.postnatal_check_mother.v2.1.0); Barthel index (nl.itcadvies::openEHR-EHR-COMPOSITION.barthel_index.v1.1.0); Body temperature (nl.itcadvies::openEHR-EHR-COMPOSITION.body_temperature.v2.0.0); Pulse rate (nl.itcadvies::openEHR-EHR-COMPOSITION.pulse_rate.v2.0.0); Blood pressure (nl.itcadvies::openEHR-EHR-COMPOSITION.blood_pressure.v1.1.0); Bowel function (nl.itcadvies::openEHR-EHR-COMPOSITION.bowel_function.v1.1.0); Wound (nl.itcadvies::openEHR-EHR-COMPOSITION.wound.v5.2.0); Care for child (nl.itcadvies::openEHR-EHR-COMPOSITION.care_for_child.v2.1.0); Infant feeding pattern (nl.itcadvies::openEHR-EHR-COMPOSITION.infant_feeding_pattern.v1.0.0); Infant behaviour (nl.itcadvies::openEHR-EHR-COMPOSITION.infant_behaviour.v2.0.0); Body weight (nl.itcadvies::openEHR-EHR-COMPOSITION.body_weight.v2.0.0). This use case does not narrow them.</use>
 			<misuse>Not for data outside this process step; for a single data element use the template of that data element.</misuse>
 			<copyright>© ITCAdvies</copyright>
 		</details>
@@ -31,7 +31,7 @@
 			<item><key>licence</key><value>This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</value></item>
 			<item><key>references</key><value>Use case Geboortezorg in the Data Catalogue, proof of concept by ITCAdvies; process step: Maternity period at home; building blocks: the templates of the data elements Maternity care, Postnatal check mother, Barthel index, Body temperature, Pulse rate, Blood pressure, Bowel function, Wound, Care for child, Infant feeding pattern, Infant behaviour, Body weight; Regional CDR Standards Framework (ITCAdvies), agreements AF-35 and AF-48.</value></item>
 			<item><key>purpose_nl</key><value>Wat de kraamverzorgende dagelijks vastlegt: de kraamzorg, de kraamcontrole van de moeder (temperatuur, pols, bloeddruk, darmfunctie, wond, en de Barthel-index als de zelfredzaamheid anders is dan verwacht), de zorg voor het kind, en bij het kind de voeding, het gedrag, de temperatuur en het gewicht (FO 2.5.4: Kraamweek).</value></item>
-			<item><key>use_nl</key><value>Procestemplate van de usecase Geboortezorg (Kraamperiode thuis), door de Operationele Data Catalogus (ITCAdvies) samengesteld uit de templates van de data-elementen Kraamzorg, Kraamcontrole moeder, Barthel-index, Lichaamstemperatuur, Polsfrequentie, Bloeddruk, Darmfunctie, Wond, Zorg voor kind, Voedingspatroon zuigeling, Gedrag zuigeling, Lichaamsgewicht. Elk data-element is een optionele sectie; daarbinnen zijn de paden gelijk aan die in de template van het data-element. Bouwstenen (templates van de data-elementen, ongewijzigd overgenomen): Kraamzorg (nl.itcadvies::openEHR-EHR-COMPOSITION.maternity_care.v1.0.0); Kraamcontrole moeder (nl.itcadvies::openEHR-EHR-COMPOSITION.postnatal_check_mother.v2.1.0); Barthel-index (nl.itcadvies::openEHR-EHR-COMPOSITION.barthel_index.v1.1.0); Lichaamstemperatuur (nl.itcadvies::openEHR-EHR-COMPOSITION.body_temperature.v2.0.0); Polsfrequentie (nl.itcadvies::openEHR-EHR-COMPOSITION.pulse_rate.v2.0.0); Bloeddruk (nl.itcadvies::openEHR-EHR-COMPOSITION.blood_pressure.v1.1.0); Darmfunctie (nl.itcadvies::openEHR-EHR-COMPOSITION.bowel_function.v1.0.0); Wond (nl.itcadvies::openEHR-EHR-COMPOSITION.wound.v5.2.0); Zorg voor kind (nl.itcadvies::openEHR-EHR-COMPOSITION.care_for_child.v2.1.0); Voedingspatroon zuigeling (nl.itcadvies::openEHR-EHR-COMPOSITION.infant_feeding_pattern.v1.0.0); Gedrag zuigeling (nl.itcadvies::openEHR-EHR-COMPOSITION.infant_behaviour.v2.0.0); Lichaamsgewicht (nl.itcadvies::openEHR-EHR-COMPOSITION.body_weight.v2.0.0). Deze usecase perkt ze niet in.</value></item>
+			<item><key>use_nl</key><value>Procestemplate van de usecase Geboortezorg (Kraamperiode thuis), door de Operationele Data Catalogus (ITCAdvies) samengesteld uit de templates van de data-elementen Kraamzorg, Kraamcontrole moeder, Barthel-index, Lichaamstemperatuur, Polsfrequentie, Bloeddruk, Darmfunctie, Wond, Zorg voor kind, Voedingspatroon zuigeling, Gedrag zuigeling, Lichaamsgewicht. Elk data-element is een optionele sectie; daarbinnen zijn de paden gelijk aan die in de template van het data-element. Bouwstenen (templates van de data-elementen, ongewijzigd overgenomen): Kraamzorg (nl.itcadvies::openEHR-EHR-COMPOSITION.maternity_care.v1.0.0); Kraamcontrole moeder (nl.itcadvies::openEHR-EHR-COMPOSITION.postnatal_check_mother.v2.1.0); Barthel-index (nl.itcadvies::openEHR-EHR-COMPOSITION.barthel_index.v1.1.0); Lichaamstemperatuur (nl.itcadvies::openEHR-EHR-COMPOSITION.body_temperature.v2.0.0); Polsfrequentie (nl.itcadvies::openEHR-EHR-COMPOSITION.pulse_rate.v2.0.0); Bloeddruk (nl.itcadvies::openEHR-EHR-COMPOSITION.blood_pressure.v1.1.0); Darmfunctie (nl.itcadvies::openEHR-EHR-COMPOSITION.bowel_function.v1.1.0); Wond (nl.itcadvies::openEHR-EHR-COMPOSITION.wound.v5.2.0); Zorg voor kind (nl.itcadvies::openEHR-EHR-COMPOSITION.care_for_child.v2.1.0); Voedingspatroon zuigeling (nl.itcadvies::openEHR-EHR-COMPOSITION.infant_feeding_pattern.v1.0.0); Gedrag zuigeling (nl.itcadvies::openEHR-EHR-COMPOSITION.infant_behaviour.v2.0.0); Lichaamsgewicht (nl.itcadvies::openEHR-EHR-COMPOSITION.body_weight.v2.0.0). Deze usecase perkt ze niet in.</value></item>
 			<item><key>misuse_nl</key><value>Niet voor gegevens buiten deze processtap; gebruik voor één data-element de template van dat data-element.</value></item>
 		</other_details>
 	</description>
@@ -250,6 +250,21 @@
 							<includedValues>zib-DefecatieConsistentie::Type5::Zachte keutels met duidelijke randen</includedValues>
 							<includedValues>zib-DefecatieConsistentie::Type6::Zachte stukjes met gehavende randen</includedValues>
 							<includedValues>zib-DefecatieConsistentie::Type7::Helemaal vloeibaar</includedValues>
+						</constraint>
+					</Rule>
+				</Items>
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.timing_daily.v1" path="/protocol[at0008]/items" max="1">
+					<Rule path="/items[at0004]" max="0" />
+					<Rule path="/items[at0014]" max="0" />
+					<Rule path="/items[at0023]" max="0" />
+					<Rule path="/items[at0024]" max="0" />
+					<Rule path="/items[at0025]" max="0" />
+					<Rule path="/items[at0027]" max="0" />
+					<Rule path="/items[at0035]" max="0" />
+					<Rule path="/items[at0039]" max="0" />
+					<Rule path="/items[at0003]">
+						<constraint xsi:type="multipleConstraint">
+							<includedTypes>Quantity</includedTypes>
 						</constraint>
 					</Rule>
 				</Items>
@@ -598,6 +613,9 @@
 	</integrity_checks>
 	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.media_file.v1">
 		<digest id="MD5-CAM-1.0.1">619A905601290A99C5F1601986DCEF64</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.timing_daily.v1">
+		<digest id="MD5-CAM-1.0.1">23070EF3E7FB47E48F7450559058538D</digest>
 	</integrity_checks>
 	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
 		<digest id="MD5-CAM-1.0.1">3B0765A6B395C9D01595FDF2D440E6CB</digest>
