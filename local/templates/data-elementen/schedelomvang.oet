@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <template xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="openEHR/v1/Template">
 	<id>ca5f91fa-284e-5ae2-9123-66e82e95971c</id>
-	<name>nl.itcadvies::openEHR-EHR-COMPOSITION.head_circumference.v2.0.0</name>
+	<name>nl.itcadvies::openEHR-EHR-COMPOSITION.head_circumference.v2.1.0</name>
 	<description>
 		<original_author>
 			<item><key>name</key><value>Operationele Data Catalogus</value></item>
@@ -27,7 +27,7 @@
 			<item><key>original_publisher</key><value>ITCAdvies</value></item>
 			<item><key>custodian_namespace</key><value>nl.itcadvies</value></item>
 			<item><key>licence</key><value>This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</value></item>
-			<item><key>references</key><value>Data element Head circumference version 0.1.0 in the Data Catalogue, proof of concept by ITCAdvies (Zibs (aanvulling 2024)); Nictiz zib Schedelomvang (2024); Regional CDR Standards Framework (ITCAdvies), agreements AF-35 and AF-48.</value></item>
+			<item><key>references</key><value>Data element Head circumference version 0.2.0 in the Data Catalogue, proof of concept by ITCAdvies (Zibs (aanvulling 2024)); Nictiz zib Schedelomvang (2024); Regional CDR Standards Framework (ITCAdvies), agreements AF-35 and AF-48.</value></item>
 			<item><key>purpose_nl</key><value>De schedelomvang is de grootste omtrek van het hoofd, gemeten boven de wenkbrauwen en over het achterhoofd (fronto-occipitale omtrek).</value></item>
 			<item><key>use_nl</key><value>Gegenereerd door de Operationele Data Catalogus (ITCAdvies) uit de mapping van het data-element Schedelomvang.</value></item>
 			<item><key>misuse_nl</key><value>Niet voor gegevens buiten de definitie van het data-element Schedelomvang; gebruik voor andere toepassingen de onderliggende archetypes uit de CKM.</value></item>
@@ -36,6 +36,17 @@
 	<definition xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
 		<Content xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.head_circumference.v1" path="/content" min="1" max="1">
 			<Rule path="/data[at0001]/events[at0011]" max="0" />
+			<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.observation_supplement.v0" path="/protocol[at0005]/items" max="1">
+				<Rule path="/items[at0002]" max="0" />
+				<Rule path="/items[at0003]" max="0" />
+				<Rule path="/items[at0004]" max="0" />
+				<Rule path="/items[at0001]">
+					<constraint xsi:type="textConstraint">
+						<includedValues>SNOMED-CT::31551000146109::Bepalen van schedelomtrek met meetlint</includedValues>
+						<includedValues>SNOMED-CT::31561000146107::Bepalen van schedelomtrek met echografie</includedValues>
+					</constraint>
+				</Rule>
+			</Items>
 			<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.device.v1" path="/protocol[at0005]/items" max="1">
 				<Rule path="/items[at0002]" max="0" />
 				<Rule path="/items[at0004]" max="0" />

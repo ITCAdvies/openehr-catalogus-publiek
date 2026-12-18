@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <template xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="openEHR/v1/Template">
 	<id>b47353bb-5467-5bb9-b1c1-64f002d7d461</id>
-	<name>nl.itcadvies::openEHR-EHR-COMPOSITION.refraction.v2.0.0</name>
+	<name>nl.itcadvies::openEHR-EHR-COMPOSITION.refraction.v2.1.0</name>
 	<description>
 		<original_author>
 			<item><key>name</key><value>Operationele Data Catalogus</value></item>
@@ -27,7 +27,7 @@
 			<item><key>original_publisher</key><value>ITCAdvies</value></item>
 			<item><key>custodian_namespace</key><value>nl.itcadvies</value></item>
 			<item><key>licence</key><value>This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</value></item>
-			<item><key>references</key><value>Data element Refraction version 0.1.0 in the Data Catalogue, proof of concept by ITCAdvies (Zibs (aanvulling 2024)); Nictiz zib Refractie (2024); Regional CDR Standards Framework (ITCAdvies), agreements AF-35 and AF-48.</value></item>
+			<item><key>references</key><value>Data element Refraction version 0.2.0 in the Data Catalogue, proof of concept by ITCAdvies (Zibs (aanvulling 2024)); Nictiz zib Refractie (2024); Regional CDR Standards Framework (ITCAdvies), agreements AF-35 and AF-48.</value></item>
 			<item><key>purpose_nl</key><value>De refractiemeting bepaalt de brekingsafwijking van het oog en de benodigde correctie: de sferische en cilindrische sterkte (dioptrieën), de asrichting van de cilinder (graden), het prisma en de leesadditie.</value></item>
 			<item><key>use_nl</key><value>Gegenereerd door de Operationele Data Catalogus (ITCAdvies) uit de mapping van het data-element Refractie.</value></item>
 			<item><key>misuse_nl</key><value>Niet voor gegevens buiten de definitie van het data-element Refractie; gebruik voor andere toepassingen de onderliggende archetypes uit de CKM.</value></item>
@@ -48,6 +48,18 @@
 			<Rule path="/data[at0001]/events[at0134]/state[at0041]/items[at0216]" max="0" />
 			<Rule path="/data[at0001]/events[at0134]/state[at0041]/items[at0217]" max="0" />
 			<Rule path="/data[at0001]/events[at0134]/state[at0041]/items[at0244]" max="0" />
+			<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.refraction_details.v0" path="/protocol[at0020]/items" max="1">
+				<Rule path="/items[at0004]" max="0" />
+				<Rule path="/items[at0005]" max="0" />
+				<Rule path="/items[at0006]" max="0" />
+				<Rule path="/items[at0015]" max="0" />
+				<Rule path="/items[at0016]" max="0" />
+				<Rule path="/items[at0008]">
+					<constraint xsi:type="multipleConstraint">
+						<includedTypes>Quantity</includedTypes>
+					</constraint>
+				</Rule>
+			</Items>
 			<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.device.v1" path="/data[at0001]/events[at0134]/state[at0041]/items" max="1">
 				<Rule path="/items[at0002]" max="0" />
 				<Rule path="/items[at0004]" max="0" />
@@ -67,6 +79,9 @@
 	</definition>
 	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.device.v1">
 		<digest id="MD5-CAM-1.0.1">B4AF4C8AA2F8BFB7EC593F747120036D</digest>
+	</integrity_checks>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.refraction_details.v0">
+		<digest id="MD5-CAM-1.0.1">7AEF92C688CD13F85B78F9C263160847</digest>
 	</integrity_checks>
 	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
 		<digest id="MD5-CAM-1.0.1">3B0765A6B395C9D01595FDF2D440E6CB</digest>

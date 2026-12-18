@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <template xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="openEHR/v1/Template">
 	<id>b434e887-2de2-5280-a1c8-b62fcf2c2724</id>
-	<name>ITCAdvies Huisartswaarneming - Process the locum report.v2</name>
+	<name>ITCAdvies Huisartswaarneming - Process the locum report.v3</name>
 	<description>
 		<original_author>
 			<item><key>name</key><value>Operationele Data Catalogus</value></item>
@@ -19,7 +19,7 @@
 				<item>ITCAdvies</item>
 				<item>Operational Data Catalogue</item>
 			</keywords>
-			<use>Process template of the use case Huisartswaarneming (Process the locum report in the record (regular GP)), composed by the Data Catalogue (ITCAdvies) from the templates of the data elements SOAP report, Problem. Each data element is an optional section; within it the paths equal those of the template of the data element. Building blocks (data element templates, taken over unchanged): SOAP report (nl.itcadvies::openEHR-EHR-COMPOSITION.soap_report.v1.0.0); Problem (nl.itcadvies::openEHR-EHR-COMPOSITION.problem.v3.1.0). This use case does not narrow them.</use>
+			<use>Process template of the use case Huisartswaarneming (Process the locum report in the record (regular GP)), composed by the Data Catalogue (ITCAdvies) from the templates of the data elements SOAP report, Problem. Each data element is an optional section; within it the paths equal those of the template of the data element. Building blocks (data element templates, taken over unchanged): SOAP report (nl.itcadvies::openEHR-EHR-COMPOSITION.soap_report.v1.1.0); Problem (nl.itcadvies::openEHR-EHR-COMPOSITION.problem.v3.1.0). This use case does not narrow them.</use>
 			<misuse>Not for data outside this process step; for a single data element use the template of that data element.</misuse>
 			<copyright>© ITCAdvies</copyright>
 		</details>
@@ -31,16 +31,40 @@
 			<item><key>licence</key><value>This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</value></item>
 			<item><key>references</key><value>Use case Huisartswaarneming in the Data Catalogue, proof of concept by ITCAdvies; process step: Process the locum report in the record (regular GP); building blocks: the templates of the data elements SOAP report, Problem; Regional CDR Standards Framework (ITCAdvies), agreements AF-35 and AF-48.</value></item>
 			<item><key>purpose_nl</key><value>Wat de vaste arts na ontvangst van het waarneembericht (Ontvangen WRB, HWG-WRO) in het eigen dossier vastlegt: de journaalregels van de waarneming als SOEP-verslag en het episodevoorstel, overgenomen of gekoppeld aan een eigen episode (probleem).</value></item>
-			<item><key>use_nl</key><value>Procestemplate van de usecase Huisartswaarneming (Waarneembericht verwerken in het dossier (vaste arts)), door de Operationele Data Catalogus (ITCAdvies) samengesteld uit de templates van de data-elementen SOEP-verslag, Probleem. Elk data-element is een optionele sectie; daarbinnen zijn de paden gelijk aan die in de template van het data-element. Bouwstenen (templates van de data-elementen, ongewijzigd overgenomen): SOEP-verslag (nl.itcadvies::openEHR-EHR-COMPOSITION.soap_report.v1.0.0); Probleem (nl.itcadvies::openEHR-EHR-COMPOSITION.problem.v3.1.0). Deze usecase perkt ze niet in.</value></item>
+			<item><key>use_nl</key><value>Procestemplate van de usecase Huisartswaarneming (Waarneembericht verwerken in het dossier (vaste arts)), door de Operationele Data Catalogus (ITCAdvies) samengesteld uit de templates van de data-elementen SOEP-verslag, Probleem. Elk data-element is een optionele sectie; daarbinnen zijn de paden gelijk aan die in de template van het data-element. Bouwstenen (templates van de data-elementen, ongewijzigd overgenomen): SOEP-verslag (nl.itcadvies::openEHR-EHR-COMPOSITION.soap_report.v1.1.0); Probleem (nl.itcadvies::openEHR-EHR-COMPOSITION.problem.v3.1.0). Deze usecase perkt ze niet in.</value></item>
 			<item><key>misuse_nl</key><value>Niet voor gegevens buiten deze processtap; gebruik voor één data-element de template van dat data-element.</value></item>
 		</other_details>
 	</description>
 	<definition xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
 		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="SOAP report" max="1">
-			<Item xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.clinical_synopsis.v1" path="/items" name="Subjective" min="1" max="1" />
-			<Item xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.clinical_synopsis.v1" path="/items" name="Objective" min="1" max="1" />
-			<Item xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.clinical_synopsis.v1" path="/items" name="Evaluation" min="1" max="1" />
-			<Item xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.clinical_synopsis.v1" path="/items" name="Plan" min="1" max="1" />
+			<Item xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.clinical_synopsis.v1" path="/items" name="Subjective" min="1" max="1">
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.observation_supplement.v0" path="/protocol[at0003]/items" max="1">
+					<Rule path="/items[at0001]" max="0" />
+					<Rule path="/items[at0002]" max="0" />
+					<Rule path="/items[at0004]" max="0" />
+				</Items>
+			</Item>
+			<Item xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.clinical_synopsis.v1" path="/items" name="Objective" min="1" max="1">
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.observation_supplement.v0" path="/protocol[at0003]/items" max="1">
+					<Rule path="/items[at0001]" max="0" />
+					<Rule path="/items[at0002]" max="0" />
+					<Rule path="/items[at0004]" max="0" />
+				</Items>
+			</Item>
+			<Item xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.clinical_synopsis.v1" path="/items" name="Evaluation" min="1" max="1">
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.observation_supplement.v0" path="/protocol[at0003]/items" max="1">
+					<Rule path="/items[at0001]" max="0" />
+					<Rule path="/items[at0002]" max="0" />
+					<Rule path="/items[at0004]" max="0" />
+				</Items>
+			</Item>
+			<Item xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.clinical_synopsis.v1" path="/items" name="Plan" min="1" max="1">
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.observation_supplement.v0" path="/protocol[at0003]/items" max="1">
+					<Rule path="/items[at0001]" max="0" />
+					<Rule path="/items[at0002]" max="0" />
+					<Rule path="/items[at0004]" max="0" />
+				</Items>
+			</Item>
 		</Content>
 		<Content xsi:type="SECTION" archetype_id="openEHR-EHR-SECTION.adhoc.v1" path="/content" name="Problem" max="1">
 			<Item xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.problem_diagnosis.v1" path="/items">

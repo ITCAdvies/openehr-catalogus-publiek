@@ -1,0 +1,115 @@
+archetype (adl_version=1.4; uid=37c4a09d-48d0-5b56-82b0-4f60cf1da795)
+	openEHR-EHR-CLUSTER.line_status.v0
+
+concept
+	[at0000]	-- Line status
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Operationele Data Catalogus (Claude)">
+				["organisation"] = <"ITCAdvies">
+			>
+			accreditation = <"Vastgesteld door Igor Schoonbrood op 2026-12-17">
+		>
+	>
+description
+	original_author = <
+		["name"] = <"Operationele Data Catalogus">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-12-17">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record whether an infusion line or lumen is in use (running) or capped.">
+			use = <"Use in the slot Additional details of CLUSTER.catheter_tube, for the line that the catheter tube describes. The Dutch zib Infuus records the line status per lumen; when a catheter has several lumens with a different status, use one catheter tube per lumen or record the status per lumen when CLUSTER.catheter_lumen provides it.">
+			keywords = <"line status", "infusion", "running", "capped", "lumen", "catheter">
+			misuse = <"Not to be used for whether the catheter is in place or removed: use the status of the device summary. Not to be used for the fluid that runs through the line.">
+			copyright = <"© ITCAdvies">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Vastleggen of een infuuslijn of lumen in gebruik is (lopend) of afgedopt.">
+			use = <"Gebruiken in het slot Additional details van CLUSTER.catheter_tube, voor de lijn die de katheterslang beschrijft. De zib Infuus legt de lijnstatus per lumen vast; heeft een katheter meer lumen met een verschillende status, gebruik dan één katheterslang per lumen of leg de status per lumen vast zodra CLUSTER.catheter_lumen dat biedt.">
+			keywords = <"lijnstatus", "infuus", "lopend", "afgedopt", "lumen", "katheter">
+			misuse = <"Niet gebruiken voor de vraag of de katheter geplaatst of verwijderd is: gebruik daarvoor de status van de hulpmiddelsamenvatting. Niet gebruiken voor de vloeistof die door de lijn loopt.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["references"] = <"Zib Infuus 2024 (Nictiz): LijnStatus, value set LijnStatusCodelijst (2.16.840.1.113883.2.4.3.11.60.40.2.10.2.3) with the codes LNP (Running) and DOP (Capped) of the code system LijnStatus (2.16.840.1.113883.2.4.3.11.60.40.4.12.1). CLUSTER.catheter_tube.v0 and CLUSTER.catheter_lumen.v0 (international CKM) have no element for the status (checked 17-12-2026). Operationele Data Catalogus, proposal variables without an openEHR path, step 3 (17-12-2026).">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	CLUSTER[at0000] matches {	-- Line status
+		items cardinality matches {1..*; unordered} matches {
+			ELEMENT[at0001] occurrences matches {0..1} matches {	-- Status
+				value matches {
+					DV_CODED_TEXT matches {
+						defining_code matches {
+							[local::
+							at0002, 	-- Running
+							at0003]	-- Capped
+						}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	terminologies_available = <"SNOMED-CT", ...>
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Line status">
+					description = <"Whether an infusion line or lumen is in use or capped.">
+				>
+				["at0001"] = <
+					text = <"Status">
+					description = <"The status of the line.">
+				>
+				["at0002"] = <
+					text = <"Running">
+					description = <"Fluid or medication is running through the line.">
+				>
+				["at0003"] = <
+					text = <"Capped">
+					description = <"The line is capped and not in use.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Lijnstatus">
+					description = <"Of een infuuslijn of lumen in gebruik is of afgedopt.">
+				>
+				["at0001"] = <
+					text = <"Status">
+					description = <"De status van de lijn.">
+				>
+				["at0002"] = <
+					text = <"Lopend">
+					description = <"Er loopt vloeistof of medicatie door de lijn.">
+				>
+				["at0003"] = <
+					text = <"Afgedopt">
+					description = <"De lijn is afgedopt en niet in gebruik.">
+				>
+			>
+		>
+	>

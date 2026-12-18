@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <template xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="openEHR/v1/Template">
 	<id>3f1cb795-066d-5729-9bfb-f6fb7e72e4a1</id>
-	<name>nl.itcadvies::openEHR-EHR-COMPOSITION.fluid_balance.v1.1.0</name>
+	<name>nl.itcadvies::openEHR-EHR-COMPOSITION.fluid_balance.v1.2.0</name>
 	<description>
 		<original_author>
 			<item><key>name</key><value>Operationele Data Catalogus</value></item>
@@ -27,7 +27,7 @@
 			<item><key>original_publisher</key><value>ITCAdvies</value></item>
 			<item><key>custodian_namespace</key><value>nl.itcadvies</value></item>
 			<item><key>licence</key><value>This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</value></item>
-			<item><key>references</key><value>Data element Fluid balance version 0.1.0 in the Data Catalogue, proof of concept by ITCAdvies (Zibs (aanvulling 2024)); Nictiz zib Vochtbalans (2024); Regional CDR Standards Framework (ITCAdvies), agreements AF-35 and AF-48.</value></item>
+			<item><key>references</key><value>Data element Fluid balance version 0.2.0 in the Data Catalogue, proof of concept by ITCAdvies (Zibs (aanvulling 2024)); Nictiz zib Vochtbalans (2024); Regional CDR Standards Framework (ITCAdvies), agreements AF-35 and AF-48.</value></item>
 			<item><key>purpose_nl</key><value>De vochtbalans is het verschil tussen de totale vochtinname en de totale vochtuitscheiding van een patiënt in een bepaalde periode.</value></item>
 			<item><key>use_nl</key><value>Gegenereerd door de Operationele Data Catalogus (ITCAdvies) uit de mapping van het data-element Vochtbalans.</value></item>
 			<item><key>misuse_nl</key><value>Niet voor gegevens buiten de definitie van het data-element Vochtbalans; gebruik voor andere toepassingen de onderliggende archetypes uit de CKM.</value></item>
@@ -38,6 +38,11 @@
 			<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0004]" max="0" />
 			<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0007]" max="0" />
 			<Rule path="/data[at0001]/events[at0008]" max="0" />
+			<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.observation_supplement.v0" path="/protocol[at0009]/items" max="1">
+				<Rule path="/items[at0001]" max="0" />
+				<Rule path="/items[at0002]" max="0" />
+				<Rule path="/items[at0003]" max="0" />
+			</Items>
 		</Content>
 		<Context>
 			<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.regional_context.v0" path="/context/other_context[at0001]/items" />

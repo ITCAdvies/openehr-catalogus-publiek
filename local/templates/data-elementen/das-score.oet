@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <template xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="openEHR/v1/Template">
 	<id>db7cb2a3-d3e2-5cf0-b18f-40a0511f6332</id>
-	<name>nl.itcadvies::openEHR-EHR-COMPOSITION.disease_activity_score.v1.0.0</name>
+	<name>nl.itcadvies::openEHR-EHR-COMPOSITION.disease_activity_score.v1.1.0</name>
 	<description>
 		<original_author>
 			<item><key>name</key><value>Operationele Data Catalogus</value></item>
@@ -27,7 +27,7 @@
 			<item><key>original_publisher</key><value>ITCAdvies</value></item>
 			<item><key>custodian_namespace</key><value>nl.itcadvies</value></item>
 			<item><key>licence</key><value>This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</value></item>
-			<item><key>references</key><value>Data element Disease Activity Score version 0.1.0 in the Data Catalogue, proof of concept by ITCAdvies (Zibs (aanvulling 2024)); Nictiz zib DAS (2024); Regional CDR Standards Framework (ITCAdvies), agreements AF-35 and AF-48.</value></item>
+			<item><key>references</key><value>Data element Disease Activity Score version 0.2.0 in the Data Catalogue, proof of concept by ITCAdvies (Zibs (aanvulling 2024)); Nictiz zib DAS (2024); Regional CDR Standards Framework (ITCAdvies), agreements AF-35 and AF-48.</value></item>
 			<item><key>purpose_nl</key><value>De Disease Activity Score (DAS) is een gecombineerde index voor de ziekteactiviteit bij reumatoïde artritis, uit het aantal pijnlijke en gezwollen gewrichten, een ontstekingswaarde in het bloed (BSE of CRP) en de algemene gezondheid zoals de patiënt die ervaart.</value></item>
 			<item><key>use_nl</key><value>Gegenereerd door de Operationele Data Catalogus (ITCAdvies) uit de mapping van het data-element DAS (Disease Activity Score).</value></item>
 			<item><key>misuse_nl</key><value>Niet voor gegevens buiten de definitie van het data-element DAS (Disease Activity Score); gebruik voor andere toepassingen de onderliggende archetypes uit de CKM.</value></item>
@@ -36,11 +36,43 @@
 	<definition xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
 		<Content xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.das28.v0" path="/content" min="1" max="1">
 			<Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0015]" max="0" />
+			<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.observation_supplement.v0" path="/protocol[at0009]/items" max="1">
+				<Rule path="/items[at0003]" max="0" />
+				<Rule path="/items[at0004]" max="0" />
+				<Rule path="/items[at0001]">
+					<constraint xsi:type="textConstraint" limitToList="false">
+						<includedValues>SNOMED-CT::117651000146103::DAS28 - CRP</includedValues>
+						<includedValues>SNOMED-CT::117661000146100::DAS28 - BSE</includedValues>
+						<includedValues>SNOMED-CT::117681000146108::DAS44 - CRP</includedValues>
+						<includedValues>SNOMED-CT::117691000146105::DAS44 - BSE</includedValues>
+					</constraint>
+				</Rule>
+			</Items>
+			<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.joint_finding.v0" path="/protocol[at0009]/items" max="1">
+				<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.anatomical_location.v1" path="/items" max="1">
+					<Rule path="/items[at0001]">
+						<constraint xsi:type="textConstraint" limitToList="false">
+							<includedValues>SNOMED-CT::53620006::Kaakgewricht</includedValues>
+							<includedValues>SNOMED-CT::7844006::Sternoclaviculair gewricht</includedValues>
+							<includedValues>SNOMED-CT::85856004::Acromioclaviculair gewricht</includedValues>
+							<includedValues>SNOMED-CT::85537004::Schoudergewricht</includedValues>
+							<includedValues>SNOMED-CT::16953009::Ellebooggewricht</includedValues>
+							<includedValues>SNOMED-CT::74670003::Polsgewricht</includedValues>
+							<includedValues>SNOMED-CT::24136001::Heupgewricht</includedValues>
+							<includedValues>SNOMED-CT::49076000::Kniegewricht</includedValues>
+							<includedValues>SNOMED-CT::70258002::Enkelgewricht</includedValues>
+						</constraint>
+					</Rule>
+				</Items>
+			</Items>
 		</Content>
 		<Context>
 			<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.regional_context.v0" path="/context/other_context[at0001]/items" />
 		</Context>
 	</definition>
+	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-CLUSTER.anatomical_location.v1">
+		<digest id="MD5-CAM-1.0.1">61B86EA63636A66BAA3EA9EAC6B0BE58</digest>
+	</integrity_checks>
 	<integrity_checks xsi:type="ArchetypeIntegrity" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
 		<digest id="MD5-CAM-1.0.1">3B0765A6B395C9D01595FDF2D440E6CB</digest>
 	</integrity_checks>

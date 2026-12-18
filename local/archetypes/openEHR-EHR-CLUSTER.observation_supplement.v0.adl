@@ -1,0 +1,132 @@
+archetype (adl_version=1.4; uid=26790573-dfca-57e3-9f6c-bee3b381858e)
+	openEHR-EHR-CLUSTER.observation_supplement.v0
+
+concept
+	[at0000]	-- Observation supplement
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Operationele Data Catalogus (Claude)">
+				["organisation"] = <"ITCAdvies">
+			>
+			accreditation = <"Vastgesteld door Igor Schoonbrood op 2026-12-17">
+		>
+	>
+description
+	original_author = <
+		["name"] = <"Operationele Data Catalogus">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-12-17">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record a method, a formula, a code or a comment for an observation or evaluation whose ENTRY archetype has no element for it.">
+			use = <"Use in the slot Extension of an ENTRY archetype (usually in the protocol), only for data that the ENTRY archetype itself does not provide. Method records how the result was obtained (for example the measuring method of the head circumference, or DAS28-CRP versus DAS44-ESR); a template can bind it to a value set, coding with an external terminology such as SNOMED CT is preferred. Formula records the calculation used, as text. Code records a classification of the whole entry, for example an ICPC code for each line of a SOAP report; a template can bind it to a terminology. Comment records additional narrative about the whole entry. One instance per entry.">
+			keywords = <"method", "formula", "comment", "code", "extension", "supplement">
+			misuse = <"Not to be used for data that the ENTRY archetype already contains, such as its own Method, Comment or Device elements. Not to be used to record a result or a finding: use the ENTRY archetype or a dedicated CLUSTER archetype. To be replaced by elements in the ENTRY archetype when the international CKM adds them.">
+			copyright = <"© ITCAdvies">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Vastleggen van een methode, een formule, een code of een toelichting bij een meting of evaluatie waarvan het ENTRY-archetype er geen element voor heeft.">
+			use = <"Gebruiken in het slot Extension van een ENTRY-archetype (meestal in het protocol), alleen voor gegevens die het ENTRY-archetype zelf niet biedt. Methode legt vast hoe de uitkomst is verkregen (bijvoorbeeld de meetmethode van de schedelomvang, of DAS28-CRP tegenover DAS44-BSE); een template kan er een waardelijst aan koppelen, codering met een externe terminologie zoals SNOMED CT heeft de voorkeur. Formule legt de gebruikte berekening vast, als tekst. Code legt een classificatie van de hele entry vast, bijvoorbeeld een ICPC-code per regel van een SOEP-verslag; een template kan er een terminologie aan koppelen. Toelichting legt een aanvullende beschrijving van de hele entry vast. Eén exemplaar per entry.">
+			keywords = <"methode", "formule", "toelichting", "code", "uitbreiding", "aanvulling">
+			misuse = <"Niet gebruiken voor gegevens die het ENTRY-archetype al bevat, zoals zijn eigen elementen Method, Comment of Device. Niet gebruiken om een uitkomst of bevinding vast te leggen: gebruik daarvoor het ENTRY-archetype of een eigen CLUSTER-archetype. Te vervangen door elementen in het ENTRY-archetype zodra de internationale CKM ze toevoegt.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["references"] = <"Zibs 2024 (Nictiz): Apgarscore Toelichting, Vochtbalans Toelichting, Schedelomvang SchedelomvangMeetmethode, DAS DASMethode and DASFormule, SOEPVerslag SOEPRegelCode. OBSERVATION.apgar.v2, OBSERVATION.fluid_balance.v1, OBSERVATION.head_circumference.v1, OBSERVATION.das28.v0 and EVALUATION.clinical_synopsis.v1 (international CKM) have no element for these data (checked 17-12-2026). Operationele Data Catalogus, proposal variables without an openEHR path, step 3 (17-12-2026).">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	CLUSTER[at0000] matches {	-- Observation supplement
+		items cardinality matches {1..*; unordered} matches {
+			ELEMENT[at0001] occurrences matches {0..1} matches {	-- Method
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
+			ELEMENT[at0002] occurrences matches {0..1} matches {	-- Formula
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
+			ELEMENT[at0003] occurrences matches {0..*} matches {	-- Code
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
+			ELEMENT[at0004] occurrences matches {0..1} matches {	-- Comment
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
+		}
+	}
+
+ontology
+	terminologies_available = <"SNOMED-CT", ...>
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Observation supplement">
+					description = <"A method, formula, code or comment for an observation or evaluation whose ENTRY archetype has no element for it.">
+				>
+				["at0001"] = <
+					text = <"Method">
+					description = <"How the result was obtained, for example the measuring method or the variant of a score.">
+				>
+				["at0002"] = <
+					text = <"Formula">
+					description = <"The formula used to calculate the result.">
+				>
+				["at0003"] = <
+					text = <"Code">
+					description = <"A code that classifies the whole entry, for example an ICPC code.">
+				>
+				["at0004"] = <
+					text = <"Comment">
+					description = <"Additional narrative about the whole entry not captured in other fields.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Aanvulling op een meting">
+					description = <"Een methode, formule, code of toelichting bij een meting of evaluatie waarvan het ENTRY-archetype er geen element voor heeft.">
+				>
+				["at0001"] = <
+					text = <"Methode">
+					description = <"Hoe de uitkomst is verkregen, bijvoorbeeld de meetmethode of de variant van een score.">
+				>
+				["at0002"] = <
+					text = <"Formule">
+					description = <"De formule waarmee de uitkomst is berekend.">
+				>
+				["at0003"] = <
+					text = <"Code">
+					description = <"Een code die de hele entry classificeert, bijvoorbeeld een ICPC-code.">
+				>
+				["at0004"] = <
+					text = <"Toelichting">
+					description = <"Aanvullende beschrijving van de hele entry die niet in andere velden is vastgelegd.">
+				>
+			>
+		>
+	>

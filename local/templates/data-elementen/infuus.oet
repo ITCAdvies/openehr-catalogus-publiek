@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <template xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="openEHR/v1/Template">
 	<id>62f14577-31ba-509f-9a01-88860e36ab53</id>
-	<name>nl.itcadvies::openEHR-EHR-COMPOSITION.infusion.v4.1.0</name>
+	<name>nl.itcadvies::openEHR-EHR-COMPOSITION.infusion.v4.2.0</name>
 	<description>
 		<original_author>
 			<item><key>name</key><value>Operationele Data Catalogus</value></item>
@@ -27,7 +27,7 @@
 			<item><key>original_publisher</key><value>ITCAdvies</value></item>
 			<item><key>custodian_namespace</key><value>nl.itcadvies</value></item>
 			<item><key>licence</key><value>This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</value></item>
-			<item><key>references</key><value>Data element Infusion version 0.2.0 in the Data Catalogue, proof of concept by ITCAdvies (Zibs (aanvulling 2024)); Nictiz zib Infuus (2024); Regional CDR Standards Framework (ITCAdvies), agreements AF-35 and AF-48.</value></item>
+			<item><key>references</key><value>Data element Infusion version 0.3.0 in the Data Catalogue, proof of concept by ITCAdvies (Zibs (aanvulling 2024)); Nictiz zib Infuus (2024); Regional CDR Standards Framework (ITCAdvies), agreements AF-35 and AF-48.</value></item>
 			<item><key>purpose_nl</key><value>Een infuus is een systeem om vloeistof, voeding of medicatie langdurig toe te dienen via een katheter in een bloedvat, onder de huid of epiduraal, met de katheter, de lumina of lijnen en de toegediende vloeistof.</value></item>
 			<item><key>use_nl</key><value>Gegenereerd door de Operationele Data Catalogus (ITCAdvies) uit de mapping van het data-element Infuus.</value></item>
 			<item><key>misuse_nl</key><value>Niet voor gegevens buiten de definitie van het data-element Infuus; gebruik voor andere toepassingen de onderliggende archetypes uit de CKM.</value></item>
@@ -89,6 +89,7 @@
 							</constraint>
 						</Rule>
 					</Items>
+					<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.line_status.v0" path="/items" max="1" />
 				</Items>
 			</Items>
 			<Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.anatomical_location.v1" path="/data[at0001]/items[at0022]/items" max="1">

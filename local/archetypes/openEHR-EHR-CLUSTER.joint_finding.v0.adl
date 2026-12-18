@@ -1,0 +1,122 @@
+archetype (adl_version=1.4; uid=8cc6fdbd-a92c-5e44-9ff0-d9f4f93777c5)
+	openEHR-EHR-CLUSTER.joint_finding.v0
+
+concept
+	[at0000]	-- Joint finding
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Operationele Data Catalogus (Claude)">
+				["organisation"] = <"ITCAdvies">
+			>
+			accreditation = <"Vastgesteld door Igor Schoonbrood op 2026-12-17">
+		>
+	>
+description
+	original_author = <
+		["name"] = <"Operationele Data Catalogus">
+		["organisation"] = <"ITCAdvies">
+		["email"] = <"igor.schoonbrood@itcadvies.nl">
+		["date"] = <"2026-12-17">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record, for one joint, whether it is swollen and whether it is tender, as part of a joint count for a disease activity score.">
+			use = <"Use in the slot Extension of a disease activity score such as OBSERVATION.das28, one instance per assessed joint. The joint itself, with its laterality, is recorded in CLUSTER.anatomical_location. The totals (number of swollen and tender joints) stay in the score archetype.">
+			keywords = <"joint", "swollen joint", "tender joint", "joint count", "DAS28", "DAS44", "rheumatoid arthritis">
+			misuse = <"Not to be used for a full examination of a joint (range of motion, deformity, crepitus): use OBSERVATION.exam with CLUSTER.exam. Not to be used for the totals of the joint count.">
+			copyright = <"© ITCAdvies">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Vastleggen of één gewricht gezwollen is en of het pijnlijk is, als onderdeel van een gewrichtstelling voor een ziekteactiviteitsscore.">
+			use = <"Gebruiken in het slot Extension van een ziekteactiviteitsscore zoals OBSERVATION.das28, één exemplaar per beoordeeld gewricht. Het gewricht zelf, met de lateraliteit, staat in CLUSTER.anatomical_location. De totalen (aantal gezwollen en pijnlijke gewrichten) blijven in het score-archetype.">
+			keywords = <"gewricht", "gezwollen gewricht", "pijnlijk gewricht", "gewrichtstelling", "DAS28", "DAS44", "reumatoïde artritis">
+			misuse = <"Niet gebruiken voor een volledig onderzoek van een gewricht (bewegingsuitslag, standsafwijking, crepitatie): gebruik daarvoor OBSERVATION.exam met CLUSTER.exam. Niet gebruiken voor de totalen van de gewrichtstelling.">
+			copyright = <"© ITCAdvies">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["custodian_organisation"] = <"ITCAdvies">
+		["original_namespace"] = <"nl.itcadvies">
+		["original_publisher"] = <"ITCAdvies">
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_namespace"] = <"nl.itcadvies">
+		["references"] = <"Zib DAS 2024 (Nictiz), group AangedaanGewricht: Locatie, Gezwollen and Pijnlijk. OBSERVATION.das28.v0 (international CKM) only counts the joints; CLUSTER.exam.v2 has no swollen or tender element (checked 17-12-2026). Operationele Data Catalogus, proposal variables without an openEHR path, step 3 (17-12-2026).">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	CLUSTER[at0000] matches {	-- Joint finding
+		items cardinality matches {1..*; unordered} matches {
+			allow_archetype CLUSTER[at0001] occurrences matches {0..1} matches {	-- Joint
+				include
+					archetype_id/value matches {/openEHR-EHR-CLUSTER\.anatomical_location(-[a-zA-Z0-9_]+)*\.v1/}
+			}
+			ELEMENT[at0002] occurrences matches {0..1} matches {	-- Swollen
+				value matches {
+					DV_BOOLEAN matches {
+						value matches {True, False}
+					}
+				}
+			}
+			ELEMENT[at0003] occurrences matches {0..1} matches {	-- Tender
+				value matches {
+					DV_BOOLEAN matches {
+						value matches {True, False}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	terminologies_available = <"SNOMED-CT", ...>
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Joint finding">
+					description = <"Whether one joint is swollen and whether it is tender.">
+				>
+				["at0001"] = <
+					text = <"Joint">
+					description = <"The joint that was assessed, with its laterality.">
+				>
+				["at0002"] = <
+					text = <"Swollen">
+					description = <"Is the joint swollen?">
+				>
+				["at0003"] = <
+					text = <"Tender">
+					description = <"Is the joint tender on pressure or movement?">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Gewrichtsbevinding">
+					description = <"Of één gewricht gezwollen is en of het pijnlijk is.">
+				>
+				["at0001"] = <
+					text = <"Gewricht">
+					description = <"Het beoordeelde gewricht, met de lateraliteit.">
+				>
+				["at0002"] = <
+					text = <"Gezwollen">
+					description = <"Is het gewricht gezwollen?">
+				>
+				["at0003"] = <
+					text = <"Pijnlijk">
+					description = <"Is het gewricht pijnlijk bij druk of beweging?">
+				>
+			>
+		>
+	>
