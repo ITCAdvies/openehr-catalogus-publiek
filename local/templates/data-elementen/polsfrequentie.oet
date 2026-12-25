@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <template xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="openEHR/v1/Template">
 	<id>944f84e7-0915-56b7-bd20-eeed9424bfea</id>
-	<name>nl.itcadvies::openEHR-EHR-COMPOSITION.pulse_rate.v2.0.0</name>
+	<name>nl.itcadvies::openEHR-EHR-COMPOSITION.pulse_rate.v2.0.1</name>
 	<description>
 		<original_author>
 			<item><key>name</key><value>Operationele Data Catalogus</value></item>

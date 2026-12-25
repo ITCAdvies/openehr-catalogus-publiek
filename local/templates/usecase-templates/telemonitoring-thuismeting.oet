@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <template xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="openEHR/v1/Template">
 	<id>1bd2834b-2d85-508f-9800-f21081b5260b</id>
-	<name>ITCAdvies Telemonitoring - Home measurement.v4</name>
+	<name>ITCAdvies Telemonitoring - Home measurement.v5</name>
 	<description>
 		<original_author>
 			<item><key>name</key><value>Operationele Data Catalogus</value></item>
@@ -19,7 +19,7 @@
 				<item>ITCAdvies</item>
 				<item>Operational Data Catalogue</item>
 			</keywords>
-			<use>Process template of the use case Telemonitoring (The patient measures at home), composed by the Data Catalogue (ITCAdvies) from the templates of the data elements Blood pressure, Pulse rate, Body weight, Body temperature. Each data element is an optional section; within it the paths equal those of the template of the data element. Building blocks (data element templates, taken over unchanged): Blood pressure (nl.itcadvies::openEHR-EHR-COMPOSITION.blood_pressure.v1.1.0); Pulse rate (nl.itcadvies::openEHR-EHR-COMPOSITION.pulse_rate.v2.0.0); Body weight (nl.itcadvies::openEHR-EHR-COMPOSITION.body_weight.v2.0.0); Body temperature (nl.itcadvies::openEHR-EHR-COMPOSITION.body_temperature.v2.0.0). This use case does not narrow them.</use>
+			<use>Process template of the use case Telemonitoring (The patient measures at home), composed by the Data Catalogue (ITCAdvies) from the templates of the data elements Blood pressure, Pulse rate, Body weight, Body temperature. Each data element is an optional section; within it the paths equal those of the template of the data element. Building blocks (data element templates, taken over unchanged): Blood pressure (nl.itcadvies::openEHR-EHR-COMPOSITION.blood_pressure.v1.1.0); Pulse rate (nl.itcadvies::openEHR-EHR-COMPOSITION.pulse_rate.v2.0.1); Body weight (nl.itcadvies::openEHR-EHR-COMPOSITION.body_weight.v2.0.0); Body temperature (nl.itcadvies::openEHR-EHR-COMPOSITION.body_temperature.v2.0.0). This use case does not narrow them.</use>
 			<misuse>Not for data outside this process step; for a single data element use the template of that data element.</misuse>
 			<copyright>© ITCAdvies</copyright>
 		</details>
@@ -31,7 +31,7 @@
 			<item><key>licence</key><value>This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</value></item>
 			<item><key>references</key><value>Use case Telemonitoring in the Data Catalogue, proof of concept by ITCAdvies; process step: The patient measures at home; building blocks: the templates of the data elements Blood pressure, Pulse rate, Body weight, Body temperature; Regional CDR Standards Framework (ITCAdvies), agreements AF-35 and AF-48.</value></item>
 			<item><key>purpose_nl</key><value>Eén meetmoment van de patiënt thuis met de algemene vitale waarden: bloeddruk, pols, gewicht en temperatuur. Aandoeningsspecifieke metingen (zoals klachten bij hartfalen of een wandeltest) komen uit het zorgpad en worden elk met hun eigen template vastgelegd.</value></item>
-			<item><key>use_nl</key><value>Procestemplate van de usecase Telemonitoring (De patiënt meet thuis), door de Operationele Data Catalogus (ITCAdvies) samengesteld uit de templates van de data-elementen Bloeddruk, Polsfrequentie, Lichaamsgewicht, Lichaamstemperatuur. Elk data-element is een optionele sectie; daarbinnen zijn de paden gelijk aan die in de template van het data-element. Bouwstenen (templates van de data-elementen, ongewijzigd overgenomen): Bloeddruk (nl.itcadvies::openEHR-EHR-COMPOSITION.blood_pressure.v1.1.0); Polsfrequentie (nl.itcadvies::openEHR-EHR-COMPOSITION.pulse_rate.v2.0.0); Lichaamsgewicht (nl.itcadvies::openEHR-EHR-COMPOSITION.body_weight.v2.0.0); Lichaamstemperatuur (nl.itcadvies::openEHR-EHR-COMPOSITION.body_temperature.v2.0.0). Deze usecase perkt ze niet in.</value></item>
+			<item><key>use_nl</key><value>Procestemplate van de usecase Telemonitoring (De patiënt meet thuis), door de Operationele Data Catalogus (ITCAdvies) samengesteld uit de templates van de data-elementen Bloeddruk, Polsfrequentie, Lichaamsgewicht, Lichaamstemperatuur. Elk data-element is een optionele sectie; daarbinnen zijn de paden gelijk aan die in de template van het data-element. Bouwstenen (templates van de data-elementen, ongewijzigd overgenomen): Bloeddruk (nl.itcadvies::openEHR-EHR-COMPOSITION.blood_pressure.v1.1.0); Polsfrequentie (nl.itcadvies::openEHR-EHR-COMPOSITION.pulse_rate.v2.0.1); Lichaamsgewicht (nl.itcadvies::openEHR-EHR-COMPOSITION.body_weight.v2.0.0); Lichaamstemperatuur (nl.itcadvies::openEHR-EHR-COMPOSITION.body_temperature.v2.0.0). Deze usecase perkt ze niet in.</value></item>
 			<item><key>misuse_nl</key><value>Niet voor gegevens buiten deze processtap; gebruik voor één data-element de template van dat data-element.</value></item>
 		</other_details>
 	</description>
